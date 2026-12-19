@@ -2,10 +2,10 @@
 
 namespace App\Livewire\Settings;
 
+use App\Support\SessionRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
 use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
@@ -101,13 +101,11 @@ class Security extends Component
     /**
      * End one of the user's other web sessions.
      */
-    public function endSession(string $sessionId): void
+    public function endSession(SessionRegistry $registry, string $sessionId): void
     {
-        DB::table(config('session.table', 'sessions'))
-            ->where('id', $sessionId)
-            ->where('user_id', Auth::id())
-            ->where('id', '!=', session()->getId())
-            ->delete();
+        if ($sessionId !== session()->getId()) {
+            $registry->end((int) Auth::id(), $sessionId);
+        }
 
         unset($this->sessions);
     }
@@ -128,17 +126,15 @@ class Security extends Component
     #[Computed]
     public function sessions(): Collection
     {
-        return DB::table(config('session.table', 'sessions'))
-            ->where('user_id', Auth::id())
-            ->orderByDesc('last_activity')
-            ->get()
-            ->map(fn (object $session): object => (object) [
-                'id' => $session->id,
-                'ip_address' => $session->ip_address,
-                'agent' => $this->describeAgent((string) $session->user_agent),
-                'last_active' => now()->setTimestamp($session->last_activity)->diffForHumans(),
-                'current' => $session->id === session()->getId(),
-            ]);
+        return collect(app(SessionRegistry::class)->sessionsOf((int) Auth::id(), session()->getId()))
+            ->map(fn (array $session, string $id): object => (object) [
+                'id' => $id,
+                'ip_address' => $session['ip_address'],
+                'agent' => $this->describeAgent($session['user_agent']),
+                'last_active' => now()->setTimestamp($session['last_activity'])->diffForHumans(),
+                'current' => $id === session()->getId(),
+            ])
+            ->values();
     }
 
     /**

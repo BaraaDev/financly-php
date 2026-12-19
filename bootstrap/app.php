@@ -3,6 +3,7 @@
 use App\Exceptions\StaleTransaction;
 use App\Http\Middleware\EnsureWorkspaceMember;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\TrackUserSession;
 use App\Http\Resources\TransactionResource;
 use App\Ledger\Exceptions\InvalidPostingAccount;
 use App\Ledger\Exceptions\LedgerException;
@@ -27,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'workspace.member' => EnsureWorkspaceMember::class,
         ]);
 
-        $middleware->web(append: [SetLocale::class]);
+        $middleware->web(append: [SetLocale::class, TrackUserSession::class]);
         $middleware->api(append: [SetLocale::class]);
 
         // Resolve the workspace before route model binding, so nested bindings are scoped to it.

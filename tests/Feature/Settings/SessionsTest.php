@@ -2,19 +2,18 @@
 
 use App\Livewire\Settings\Security;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
+use App\Support\SessionRegistry;
 use Livewire\Livewire;
 
 function insertSession(User $user, string $id, string $agent): void
 {
-    DB::table('sessions')->insert([
-        'id' => $id,
-        'user_id' => $user->id,
-        'ip_address' => '10.0.0.1',
-        'user_agent' => $agent,
-        'payload' => '',
-        'last_activity' => now()->timestamp,
-    ]);
+    sessionHandler()->write($id, 'payload');
+    app(SessionRegistry::class)->record($user->id, $id, '10.0.0.1', $agent);
+}
+
+function sessionHandler(): SessionHandlerInterface
+{
+    return app('session')->driver()->getHandler();
 }
 
 it('lists web sessions and mobile devices', function () {
@@ -36,7 +35,8 @@ it('ends another web session', function () {
 
     Livewire::test(Security::class)->call('endSession', 'session-a');
 
-    expect(DB::table('sessions')->where('id', 'session-a')->exists())->toBeFalse();
+    expect(sessionHandler()->read('session-a'))->toBe('')
+        ->and(app(SessionRegistry::class)->sessionsOf($user->id))->toBe([]);
 });
 
 it('signs a mobile device out by revoking its token', function () {
@@ -60,6 +60,26 @@ it('cannot end sessions or devices of another user', function () {
         ->call('endSession', 'other-session')
         ->call('revokeDevice', $token->accessToken->id);
 
-    expect(DB::table('sessions')->where('id', 'other-session')->exists())->toBeTrue()
+    expect(sessionHandler()->read('other-session'))->toBe('payload')
         ->and($other->tokens()->count())->toBe(1);
+});
+
+it('does not list sessions that ended or expired elsewhere', function () {
+    $user = User::factory()->withPersonalWorkspace()->create();
+    insertSession($user, 'live-session', 'Firefox');
+    insertSession($user, 'gone-session', 'Chrome');
+    sessionHandler()->destroy('gone-session');
+    $this->actingAs($user);
+
+    Livewire::test(Security::class)
+        ->assertSee('Firefox')
+        ->assertDontSee('Chrome');
+});
+
+it('records the signed-in user\'s session when they browse', function () {
+    $user = User::factory()->withPersonalWorkspace()->create();
+
+    $this->actingAs($user)->get(route('settings.security'))->assertOk();
+
+    expect(app(SessionRegistry::class)->sessionsOf($user->id, session()->getId()))->toHaveKey(session()->getId());
 });

@@ -7,8 +7,11 @@ use App\Http\Middleware\SetLocale;
 use App\Models\User;
 use App\Support\CurrentWorkspace;
 use App\Support\Search\ConceptEmbedder;
+use App\Support\SessionRegistry;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -42,6 +45,12 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         $this->registerWorkspacePermissionGate();
+
+        Event::listen(function (Logout $event): void {
+            if ($event->user !== null && request()->hasSession()) {
+                app(SessionRegistry::class)->forget((int) $event->user->getAuthIdentifier(), request()->session()->getId());
+            }
+        });
     }
 
     /**
