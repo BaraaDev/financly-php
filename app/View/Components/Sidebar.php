@@ -31,12 +31,12 @@ class Sidebar extends Component
      * Names the desktop sidebar kept across wire:navigate visits. Anything the sidebar shows changes the name,
      * so a new workspace, language, role or set of links draws it afresh, while plain page visits reuse it.
      */
-    public static function persistKey(bool $bare = false): string
+    public static function persistKey(string $name = 'sidebar', bool $bare = false): string
     {
         $sidebar = new self;
         $links = array_map(fn (array $group): array => [$group['title'], array_column($group['items'], 'url')], $sidebar->groups);
 
-        return 'sidebar-'.md5((string) json_encode([
+        return $name.'-'.md5((string) json_encode([
             app()->getLocale(),
             $bare,
             auth()->user()?->name,

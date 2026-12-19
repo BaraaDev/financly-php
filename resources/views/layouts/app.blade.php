@@ -35,17 +35,19 @@
 <body class="min-h-screen bg-canvas font-sans text-ink">
     <x-workspace-strip :workspace="$workspace" />
 
-    <div x-data="{ menuOpen: false }" x-on:open-menu.window="menuOpen = true" x-on:keydown.escape.window="menuOpen = false" class="flex min-h-[calc(100vh-4px)]">
+    <div class="flex min-h-[calc(100vh-4px)]">
         {{-- Desktop sidebar (pages may opt out with the "bare" layout flag, e.g. onboarding, artboard 34) --}}
         {{-- Kept as it is across wire:navigate visits, so only the page changes; the current link is marked in the browser (wire:current). --}}
-        @persist(\App\View\Components\Sidebar::persistKey($bare ?? false))
+        @persist(\App\View\Components\Sidebar::persistKey(bare: $bare ?? false))
             <aside @class(['hidden w-[264px] shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto', 'lg:block' => ! ($bare ?? false)])>
                 <x-sidebar />
             </aside>
         @endpersist
 
         {{-- Phone and tablet: the rest of the menu is a sheet that rises from the bottom, opened by the last tab of the bottom bar or by the avatar. --}}
-        <div x-show="menuOpen" x-cloak class="fixed inset-0 z-40 lg:hidden">
+        {{-- Kept across wire:navigate visits like the desktop sidebar; a visit closes it. --}}
+        @persist(\App\View\Components\Sidebar::persistKey(name: 'menu'))
+        <div x-data="{ menuOpen: false }" x-on:open-menu.window="menuOpen = true" x-on:keydown.escape.window="menuOpen = false" x-on:livewire:navigate.document="menuOpen = false" x-show="menuOpen" x-cloak class="fixed inset-0 z-40 lg:hidden">
             <div x-show="menuOpen" x-transition.opacity.duration.200ms class="absolute inset-0 bg-black/40 backdrop-blur-sm" x-on:click="menuOpen = false"></div>
             <aside
                 data-menu-sheet
@@ -66,6 +68,7 @@
                 </div>
             </aside>
         </div>
+        @endpersist
 
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- The phone's top bar: where you are, and the avatar that opens the menu (language, appearance and sign-out live there). --}}
@@ -86,7 +89,7 @@
                     @endisset
                 </div>
 
-                <button type="button" x-on:click="menuOpen = true" x-bind:aria-expanded="menuOpen" aria-label="{{ __('nav.open_menu') }}" class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-on-accent shadow-soft transition-transform active:scale-95">
+                <button type="button" x-data x-on:click="$dispatch('open-menu')" aria-label="{{ __('nav.open_menu') }}" class="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-on-accent shadow-soft transition-transform active:scale-95">
                     {{ mb_substr(auth()->user()->name, 0, 1) }}
                 </button>
             </header>
