@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title.' · ' : '' }}Financly</title>
-    {{-- wire:navigate swaps pages without reloading, so the appearance is re-applied after every navigation. --}}
+    {{-- wire:navigate swaps pages without reloading, so the appearance is re-applied on every navigation. --}}
     <script data-navigate-once>
         window.applyAppearance = () => {
             const appearance = document.documentElement.dataset.appearance;
@@ -25,6 +25,8 @@
             document.querySelector('meta[name="theme-color"]').content = dark ? '#0D0E10' : '#E9EAED';
         };
         window.applyAppearance();
+        {{-- The swap copies the server's <html> attributes, which drop "dark" in system mode: apply it again before the new page is painted. --}}
+        document.addEventListener('livewire:navigating', (event) => event.detail.onSwap(window.applyAppearance));
         document.addEventListener('livewire:navigated', window.applyAppearance);
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
