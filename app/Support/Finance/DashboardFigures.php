@@ -52,9 +52,10 @@ class DashboardFigures
         $balances = $calculator->all();
         $active = $balances->reject(fn (AccountBalance $balance): bool => $balance->account->isArchived());
 
-        $chart = self::monthlyIncomeAndExpenses($workspace, $month->subMonths(5), $month);
-        $current = end($chart);
-        $previous = self::monthlyIncomeAndExpenses($workspace, $month->subMonth(), $month->subMonth())[0];
+        $movements = self::categoryMovements($workspace, $month->subMonths(5)->startOfMonth(), $month->endOfMonth());
+        $chart = self::pointsPerMonth($workspace, $movements, $month->subMonths(5), $month);
+        $current = $chart[5];
+        $previous = $chart[4];
 
         $net = $current['income']->minus($current['expenses']);
         $sixMonthExpenses = array_reduce($chart, fn (Money $sum, array $point): Money => $sum->plus($point['expenses']), Money::zero($currency));
@@ -88,7 +89,7 @@ class DashboardFigures
                 ? (string) $net->getAmount()->multipliedBy(100)->dividedBy($current['income']->getAmount(), 1, RoundingMode::HalfEven)
                 : null,
             'average_expenses_6m' => $sixMonthExpenses->dividedBy(6, RoundingMode::HalfEven),
-            'top_categories' => self::topCategories($workspace, $month),
+            'top_categories' => self::topCategoriesFrom($workspace, $movements->where('month', $month->format('Y-m'))),
             'accounts' => $active->values(),
             'latest_transactions' => Transaction::query()
                 ->withoutGlobalScope('workspace')
@@ -140,9 +141,16 @@ class DashboardFigures
      */
     public static function monthlyIncomeAndExpenses(Workspace $workspace, CarbonImmutable $first, CarbonImmutable $last): array
     {
-        $rows = self::categoryMovements($workspace, $first->startOfMonth(), $last->endOfMonth())
-            ->groupBy('month');
+        return self::pointsPerMonth($workspace, self::categoryMovements($workspace, $first->startOfMonth(), $last->endOfMonth()), $first, $last);
+    }
 
+    /**
+     * @param  Collection<int, object{month: string, ledger_account_id: int, type: string, net: int}>  $movements
+     * @return list<array{month: CarbonImmutable, income: Money, expenses: Money}>
+     */
+    private static function pointsPerMonth(Workspace $workspace, Collection $movements, CarbonImmutable $first, CarbonImmutable $last): array
+    {
+        $rows = $movements->groupBy('month');
         $points = [];
 
         for ($month = $first->startOfMonth(); $month->lte($last); $month = $month->addMonth()) {
@@ -165,7 +173,16 @@ class DashboardFigures
      */
     public static function topCategories(Workspace $workspace, CarbonImmutable $month): array
     {
-        $byAccount = self::categoryMovements($workspace, $month->startOfMonth(), $month->endOfMonth())
+        return self::topCategoriesFrom($workspace, self::categoryMovements($workspace, $month->startOfMonth(), $month->endOfMonth()));
+    }
+
+    /**
+     * @param  Collection<int, object{month: string, ledger_account_id: int, type: string, net: int}>  $movements  one month's movements
+     * @return list<array{category: Category, value: Money}>
+     */
+    private static function topCategoriesFrom(Workspace $workspace, Collection $movements): array
+    {
+        $byAccount = $movements
             ->where('type', LedgerAccountType::Expense->value)
             ->pluck('net', 'ledger_account_id');
 
@@ -192,7 +209,7 @@ class DashboardFigures
      */
     private static function categoryMovements(Workspace $workspace, CarbonImmutable $from, CarbonImmutable $to): Collection
     {
-        $categoryAccounts = Category::query()->withoutGlobalScope('workspace')->where('workspace_id', $workspace->id)->pluck('ledger_account_id');
+        $categoryAccounts = Category::query()->withoutGlobalScope('workspace')->where('workspace_id', $workspace->id)->select('ledger_account_id');
 
         return JournalLine::query()
             ->join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')

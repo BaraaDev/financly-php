@@ -75,11 +75,11 @@ class MoneyFormatter
     }
 
     /**
-     * The currency label in the current language: "ج.م" or "EGP".
+     * The currency label in the current language: "ج.م" or "EGP". Each currency is read once per request.
      */
     public static function currencyLabel(string $code): string
     {
-        $currency = Currency::query()->find($code);
+        $currency = once(fn (): ?Currency => Currency::query()->find($code));
 
         return $currency?->symbol() ?? $code;
     }

@@ -192,14 +192,26 @@ class DebtSummary
     public static function counts(Builder $scope): array
     {
         $today = Clock::today();
+        $overdue = (clone $scope)->tap(fn (Builder $query) => self::whereOverdue($query, $today))->toBase()->select('debts.id');
+        $paid = (clone $scope)->tap(fn (Builder $query) => self::wherePaid($query))->toBase()->select('debts.id');
+
+        // One query instead of six: each chip counts the debts of the scope that match its condition.
+        $row = (clone $scope)->toBase()
+            ->selectRaw('count(*) as all_debts')
+            ->selectRaw('sum(case when debts.direction = ? then 1 else 0 end) as owed_to_me', [DebtDirection::OwedToMe->value])
+            ->selectRaw('sum(case when debts.direction = ? then 1 else 0 end) as i_owe', [DebtDirection::IOwe->value])
+            ->selectRaw('sum(case when debts.id in ('.$overdue->toSql().') then 1 else 0 end) as overdue', $overdue->getBindings())
+            ->selectRaw('sum(case when debts.id in ('.$paid->toSql().') then 1 else 0 end) as paid', $paid->getBindings())
+            ->selectRaw("sum(case when debts.closed_reason = 'written_off' then 1 else 0 end) as written_off")
+            ->first();
 
         return [
-            'all' => (clone $scope)->count(),
-            'owed_to_me' => (clone $scope)->where('direction', DebtDirection::OwedToMe)->count(),
-            'i_owe' => (clone $scope)->where('direction', DebtDirection::IOwe)->count(),
-            'overdue' => (clone $scope)->tap(fn (Builder $query) => self::whereOverdue($query, $today))->count(),
-            'paid' => (clone $scope)->tap(fn (Builder $query) => self::wherePaid($query))->count(),
-            'written_off' => (clone $scope)->where('closed_reason', 'written_off')->count(),
+            'all' => (int) $row->all_debts,
+            'owed_to_me' => (int) $row->owed_to_me,
+            'i_owe' => (int) $row->i_owe,
+            'overdue' => (int) $row->overdue,
+            'paid' => (int) $row->paid,
+            'written_off' => (int) $row->written_off,
         ];
     }
 

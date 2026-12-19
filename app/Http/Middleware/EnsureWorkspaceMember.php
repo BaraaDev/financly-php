@@ -33,6 +33,7 @@ class EnsureWorkspaceMember
 
         abort_if($membership === null, 404);
 
+        $request->route()?->setParameter('workspace', $workspace);
         app(CurrentWorkspace::class)->set($workspace, $membership->load('denials'));
         $user->unsetRelation('roles')->unsetRelation('permissions');
 

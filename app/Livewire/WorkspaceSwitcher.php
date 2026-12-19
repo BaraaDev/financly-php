@@ -25,14 +25,24 @@ class WorkspaceSwitcher extends Component
     #[Computed]
     public function workspaces(): Collection
     {
-        return Workspace::query()
+        return self::workspacesOf((int) Auth::id(), $this->showArchived);
+    }
+
+    /**
+     * Read once per request: the layout renders the switcher twice, in the desktop sidebar and in the phone drawer.
+     *
+     * @return Collection<int, Workspace>
+     */
+    private static function workspacesOf(int $userId, bool $showArchived): Collection
+    {
+        return once(fn (): Collection => Workspace::query()
             ->whereHas('memberships', fn ($query) => $query
-                ->where('user_id', Auth::id())
+                ->where('user_id', $userId)
                 ->where('status', MembershipStatus::Active))
-            ->when(! $this->showArchived, fn ($query) => $query->whereNull('archived_at'))
+            ->when(! $showArchived, fn ($query) => $query->whereNull('archived_at'))
             ->orderByRaw("type = 'personal' desc")
             ->orderBy('name')
-            ->get();
+            ->get());
     }
 
     public function render(): View
