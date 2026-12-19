@@ -43,7 +43,7 @@ This repository is the **PHP edition** (Laravel and Livewire). The same app also
 ## Getting started
 
 ```bash
-git clone https://github.com/baraasamy/financly-php.git
+git clone https://github.com/BaraaDev/financly-php.git
 cd financly-php
 composer setup
 ```
