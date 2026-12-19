@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'workspace_type' => ['personal' => 'Personal', 'family' => 'Family', 'business' => 'Business'],
+    'membership_status' => ['invited' => 'Invitation pending', 'active' => 'Active', 'removed' => 'Removed'],
+    'party_kind' => ['person' => 'Person', 'organization' => 'Organization'],
+    'party_role' => [
+        'contact' => 'Contact', 'family' => 'Family', 'customer' => 'Customer', 'supplier' => 'Supplier',
+        'partner' => 'Partner', 'lender' => 'Lender', 'employee' => 'Employee',
+    ],
+    'ledger_account_type' => ['asset' => 'Assets', 'liability' => 'Liabilities', 'equity' => 'Equity', 'income' => 'Income', 'expense' => 'Expenses'],
+    'period_status' => ['open' => 'Open', 'closed' => 'Closed'],
+    'entry_kind' => ['manual' => 'Manual', 'auto' => 'Automatic', 'reversal' => 'Reversal', 'opening' => 'Opening', 'adjustment' => 'Adjustment'],
+    'side' => ['debit' => 'Debit', 'credit' => 'Credit'],
+    'appearance' => ['light' => 'Light', 'dark' => 'Dark', 'system' => 'Follow device'],
+    'role' => [
+        'owner' => 'Owner', 'family_manager' => 'Family manager', 'family_member' => 'Family member',
+        'business_owner' => 'Business owner', 'business_manager' => 'Business manager', 'accountant' => 'Accountant',
+        'sales_staff' => 'Sales staff', 'purchasing_staff' => 'Purchasing staff', 'inventory_officer' => 'Inventory officer',
+        'read_only' => 'Read-only',
+    ],
+    'money_account_kind' => ['cash' => 'Cash', 'bank' => 'Bank', 'ewallet' => 'Wallet', 'card' => 'Card', 'savings' => 'Savings'],
+    'category_kind' => ['income' => 'Income', 'expense' => 'Expense'],
+    'cost_behavior' => ['fixed' => 'Fixed', 'variable' => 'Variable'],
+    'transaction_kind' => ['income' => 'Income', 'expense' => 'Expense', 'transfer' => 'Transfer'],
+    'recurrence_frequency' => ['daily' => 'Daily', 'weekly' => 'Weekly', 'monthly' => 'Monthly', 'yearly' => 'Yearly'],
+    'recurrence_end' => ['never' => 'Never', 'on_date' => 'On a date', 'after_count' => 'After a number of times'],
+    'recurrence_mode' => ['automatic' => 'Automatic', 'confirm' => 'Ask me first'],
+    'occurrence_status' => ['waiting' => 'Waiting', 'recorded' => 'Recorded', 'skipped' => 'Skipped'],
+    'rate_source' => ['manual' => 'Manual', 'automatic' => 'Automatic'],
+    'debt_direction' => ['owed_to_me' => 'Owed to me', 'i_owe' => 'I owe'],
+    'debt_origin' => ['account_movement' => 'Money moved now', 'existing_balance' => 'Existing balance'],
+    'interest_model' => ['none' => 'No interest', 'rate' => 'Rate', 'fixed_amount' => 'Fixed amount'],
+    'interest_method' => ['simple' => 'Simple', 'reducing_balance' => 'Reducing balance'],
+    'rate_period' => ['monthly' => 'Monthly', 'yearly' => 'Yearly'],
+    'installment_frequency' => ['weekly' => 'Weekly', 'monthly' => 'Monthly', 'quarterly' => 'Quarterly', 'yearly' => 'Yearly'],
+    'installment_status' => [
+        'scheduled' => 'Scheduled', 'due_soon' => 'Due soon', 'overdue' => 'Overdue', 'partially_paid' => 'Partially paid',
+        'paid' => 'Paid', 'forgiven' => 'Forgiven', 'rescheduled' => 'Rescheduled',
+    ],
+    'debt_status' => [
+        'scheduled' => 'Scheduled', 'partially_paid' => 'Partially paid', 'paid' => 'Paid', 'overdue' => 'Overdue',
+        'written_off' => 'Written off', 'settled' => 'Settled',
+    ],
+    'debt_payment_kind' => ['payment' => 'Payment', 'forgiveness' => 'Forgiveness', 'write_off' => 'Write-off'],
+    'follow_up_channel' => ['call' => 'Call', 'message' => 'Message', 'visit' => 'Visit', 'reminder' => 'Reminder'],
+];

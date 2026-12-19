@@ -1,0 +1,368 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Support\\Search\\ConceptEmbedder::conceptsIn",
+    "notes": "The weight of each concept the built-in dictionary (resources/search/concepts.json) reads in a text; an empty object when it reads none. This export also copies the dictionary to rust/resources/search.",
+    "vectors": [
+        {
+            "text": "سوبر ماركت",
+            "concepts": {
+                "groceries": 10,
+                "food": 8
+            }
+        },
+        {
+            "text": "مطعم · غداء عمل",
+            "concepts": {
+                "restaurants": 10,
+                "food": 10
+            }
+        },
+        {
+            "text": "مطعم · عشاء عائلي",
+            "concepts": {
+                "restaurants": 10,
+                "food": 10,
+                "family": 10
+            }
+        },
+        {
+            "text": "راتب أكتوبر",
+            "concepts": {
+                "salary": 10,
+                "income": 8
+            }
+        },
+        {
+            "text": "فاتورة الكهرباء",
+            "concepts": {
+                "bills": 10,
+                "housing": 8,
+                "utilities": 10
+            }
+        },
+        {
+            "text": "إيجار الشقة",
+            "concepts": {
+                "rent": 10,
+                "housing": 10
+            }
+        },
+        {
+            "text": "سداد البطاقة",
+            "concepts": {
+                "credit_cards": 10,
+                "banking": 8
+            }
+        },
+        {
+            "text": "تحويل إلى البنك الأهلي",
+            "concepts": {
+                "transfers": 10,
+                "banking": 10
+            }
+        },
+        {
+            "text": "مشروع تصميم · عمل حر",
+            "concepts": {
+                "freelance": 10,
+                "income": 8
+            }
+        },
+        {
+            "text": "دفع سكن 14000",
+            "concepts": {
+                "housing": 10
+            }
+        },
+        {
+            "text": "مصاريف دراسية",
+            "concepts": {
+                "education": 10
+            }
+        },
+        {
+            "text": "بنزين 95 والمواصلات",
+            "concepts": {
+                "fuel": 10,
+                "transport": 10
+            }
+        },
+        {
+            "text": "أوبر للمطار",
+            "concepts": {
+                "ride_hailing": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "أكل القطط",
+            "concepts": {
+                "pets": 10
+            }
+        },
+        {
+            "text": "أكل",
+            "concepts": {
+                "food": 10
+            }
+        },
+        {
+            "text": "للأكل وللشرب",
+            "concepts": {
+                "food": 10
+            }
+        },
+        {
+            "text": "فودافون كاش",
+            "concepts": {
+                "transfers": 10,
+                "banking": 8
+            }
+        },
+        {
+            "text": "فاتورة فودافون",
+            "concepts": {
+                "bills": 10,
+                "housing": 8,
+                "telecom": 10
+            }
+        },
+        {
+            "text": "اشتراك الجيم",
+            "concepts": {
+                "fitness": 10,
+                "health": 8
+            }
+        },
+        {
+            "text": "اشتراك نتفليكس",
+            "concepts": {
+                "subscriptions": 10,
+                "entertainment": 8
+            }
+        },
+        {
+            "text": "قسط المدرسة",
+            "concepts": {
+                "tuition": 10,
+                "education": 8
+            }
+        },
+        {
+            "text": "قسط العربية",
+            "concepts": {
+                "installments": 10,
+                "debt": 8,
+                "car": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "تغيير زيت",
+            "concepts": {
+                "car": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "زيت وسكر",
+            "concepts": {
+                "groceries": 10,
+                "food": 8
+            }
+        },
+        {
+            "text": "الألعاب",
+            "concepts": {
+                "outings": 10,
+                "entertainment": 8
+            }
+        },
+        {
+            "text": "والد",
+            "concepts": {}
+        },
+        {
+            "text": "إِيجَار",
+            "concepts": {
+                "rent": 10,
+                "housing": 8
+            }
+        },
+        {
+            "text": "چيم",
+            "concepts": {
+                "fitness": 10,
+                "health": 8
+            }
+        },
+        {
+            "text": "ڤيزا",
+            "concepts": {
+                "credit_cards": 10,
+                "banking": 8
+            }
+        },
+        {
+            "text": "بالتقسيط",
+            "concepts": {
+                "installments": 10,
+                "debt": 8
+            }
+        },
+        {
+            "text": "تبرع لمستشفى 57357",
+            "concepts": {
+                "charity": 10
+            }
+        },
+        {
+            "text": "شهادة استثمار البنك",
+            "concepts": {
+                "investments": 10,
+                "banking": 10
+            }
+        },
+        {
+            "text": "دخل الاستثمار",
+            "concepts": {
+                "investment_income": 10,
+                "income": 8
+            }
+        },
+        {
+            "text": "ضريبة القيمة المضافة المستحقة",
+            "concepts": {
+                "taxes": 10
+            }
+        },
+        {
+            "text": "المواد الخام",
+            "concepts": {
+                "suppliers": 10,
+                "business": 8
+            }
+        },
+        {
+            "text": "RESTAURANTS",
+            "concepts": {
+                "restaurants": 10,
+                "food": 8
+            }
+        },
+        {
+            "text": "Groceries",
+            "concepts": {
+                "groceries": 10,
+                "food": 8
+            }
+        },
+        {
+            "text": "Housing and bills",
+            "concepts": {
+                "housing": 10,
+                "bills": 10
+            }
+        },
+        {
+            "text": "Sales revenue",
+            "concepts": {
+                "sales": 10,
+                "business": 8,
+                "income": 10
+            }
+        },
+        {
+            "text": "Cost of goods sold",
+            "concepts": {
+                "suppliers": 10,
+                "business": 8
+            }
+        },
+        {
+            "text": "Investment income",
+            "concepts": {
+                "investment_income": 10,
+                "income": 8
+            }
+        },
+        {
+            "text": "credit cards",
+            "concepts": {
+                "credit_cards": 10,
+                "banking": 8
+            }
+        },
+        {
+            "text": "Amazon Prime",
+            "concepts": {
+                "subscriptions": 10,
+                "entertainment": 8
+            }
+        },
+        {
+            "text": "amazon",
+            "concepts": {
+                "shopping": 10
+            }
+        },
+        {
+            "text": "gas station",
+            "concepts": {
+                "fuel": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "gas bill",
+            "concepts": {
+                "utilities": 10,
+                "housing": 8
+            }
+        },
+        {
+            "text": "bus",
+            "concepts": {
+                "public_transport": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "buses",
+            "concepts": {
+                "public_transport": 10,
+                "transport": 8
+            }
+        },
+        {
+            "text": "x-ray",
+            "concepts": {
+                "medical_care": 10,
+                "health": 8
+            }
+        },
+        {
+            "text": "İstanbul trip",
+            "concepts": {
+                "travel": 10,
+                "entertainment": 8
+            }
+        },
+        {
+            "text": "وقود\nFuel\nالمواصلات\nTransport\nأحمد سامي",
+            "concepts": {
+                "fuel": 10,
+                "transport": 10
+            }
+        },
+        {
+            "text": "زعبولة 4821 xyz",
+            "concepts": {}
+        },
+        {
+            "text": "",
+            "concepts": {}
+        }
+    ]
+}

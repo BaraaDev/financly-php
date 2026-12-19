@@ -1,0 +1,1350 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Ledger\\Rules\\TransactionPostingRule, App\\Ledger\\Rules\\DebtPostingRule and App\\Ledger\\LedgerPoster::post, through the app actions",
+    "notes": "Cases run in order in one workspace; later cases depend on earlier ones. Accounts are ledger system keys, or the ledger code for money-account sub-accounts. Refusals are {type: ...}.",
+    "setup": {
+        "locale": "en",
+        "base_currency": "EGP",
+        "workspace_type": "personal",
+        "exchange_rates": [
+            {
+                "from": "USD",
+                "to": "EGP",
+                "effective_on": "2026-10-01",
+                "rate": "48.5000000000"
+            },
+            {
+                "from": "USD",
+                "to": "EGP",
+                "effective_on": "2026-10-15",
+                "rate": "47.6700000000"
+            },
+            {
+                "from": "EUR",
+                "to": "EGP",
+                "effective_on": "2026-10-15",
+                "rate": "51.2345678900"
+            }
+        ],
+        "parties": [
+            "Ahmed",
+            "Lender Bank"
+        ],
+        "accounts": {
+            "bank": {
+                "name": "Bank",
+                "kind": "bank",
+                "currency": "EGP",
+                "ledger_account": "1120-001"
+            },
+            "card": {
+                "name": "Card",
+                "kind": "card",
+                "currency": "EGP",
+                "ledger_account": "2150-001"
+            },
+            "usd": {
+                "name": "Dollars",
+                "kind": "bank",
+                "currency": "USD",
+                "ledger_account": "1120-002"
+            },
+            "eur": {
+                "name": "Euros",
+                "kind": "savings",
+                "currency": "EUR",
+                "ledger_account": "1140-001"
+            }
+        }
+    },
+    "vectors": [
+        {
+            "name": "opening-balance-bank",
+            "input": {
+                "operation": "create_money_account",
+                "account": "bank",
+                "kind": "bank",
+                "name": "Bank",
+                "currency": "EGP",
+                "opening_balance": "10000.55",
+                "opened_on": "2026-10-01"
+            },
+            "output": [
+                {
+                    "number": 1,
+                    "posted_on": "2026-10-01",
+                    "kind": "opening",
+                    "description": "Opening balance · Bank",
+                    "lines": [
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 1000055,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 1000055,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "opening_equity",
+                            "side": "credit",
+                            "amount_minor": 1000055,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 1000055,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "opening-balance-card",
+            "input": {
+                "operation": "create_money_account",
+                "account": "card",
+                "kind": "card",
+                "name": "Card",
+                "currency": "EGP",
+                "opening_balance": "1500",
+                "opened_on": "2026-10-01",
+                "credit_limit": "20000"
+            },
+            "output": [
+                {
+                    "number": 2,
+                    "posted_on": "2026-10-01",
+                    "kind": "opening",
+                    "description": "Opening balance · Card",
+                    "lines": [
+                        {
+                            "account": "opening_equity",
+                            "side": "debit",
+                            "amount_minor": 150000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 150000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "2150-001",
+                            "side": "credit",
+                            "amount_minor": 150000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 150000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "opening-balance-usd",
+            "input": {
+                "operation": "create_money_account",
+                "account": "usd",
+                "kind": "bank",
+                "name": "Dollars",
+                "currency": "USD",
+                "opening_balance": "100.01",
+                "opened_on": "2026-10-01"
+            },
+            "output": [
+                {
+                    "number": 3,
+                    "posted_on": "2026-10-01",
+                    "kind": "opening",
+                    "description": "Opening balance · Dollars",
+                    "lines": [
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 10001,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 485048,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "opening_equity",
+                            "side": "credit",
+                            "amount_minor": 10001,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 485048,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "opening-balance-eur",
+            "input": {
+                "operation": "create_money_account",
+                "account": "eur",
+                "kind": "savings",
+                "name": "Euros",
+                "currency": "EUR",
+                "opening_balance": "0",
+                "opened_on": "2026-10-01"
+            },
+            "output": []
+        },
+        {
+            "name": "income-egp-with-party",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "income",
+                "account": "bank",
+                "amount": "2500.75",
+                "currency": "EGP",
+                "occurred_on": "2026-10-05",
+                "category": "salary",
+                "party": "Ahmed",
+                "to_account": null,
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 4,
+                    "posted_on": "2026-10-05",
+                    "kind": "auto",
+                    "description": "income-egp-with-party",
+                    "lines": [
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 250075,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 250075,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "salary",
+                            "side": "credit",
+                            "amount_minor": 250075,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 250075,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "expense-egp",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "expense",
+                "account": "bank",
+                "amount": "123.45",
+                "currency": "EGP",
+                "occurred_on": "2026-10-06",
+                "category": "groceries",
+                "party": null,
+                "to_account": null,
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 5,
+                    "posted_on": "2026-10-06",
+                    "kind": "auto",
+                    "description": "expense-egp",
+                    "lines": [
+                        {
+                            "account": "groceries",
+                            "side": "debit",
+                            "amount_minor": 12345,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 12345,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 12345,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 12345,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "expense-card",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "expense",
+                "account": "card",
+                "amount": "99.99",
+                "currency": "EGP",
+                "occurred_on": "2026-10-07",
+                "category": "restaurants",
+                "party": "Ahmed",
+                "to_account": null,
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 6,
+                    "posted_on": "2026-10-07",
+                    "kind": "auto",
+                    "description": "expense-card",
+                    "lines": [
+                        {
+                            "account": "restaurants",
+                            "side": "debit",
+                            "amount_minor": 9999,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 9999,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "2150-001",
+                            "side": "credit",
+                            "amount_minor": 9999,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 9999,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "expense-usd-day-rate",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "expense",
+                "account": "usd",
+                "amount": "10.33",
+                "currency": "USD",
+                "occurred_on": "2026-10-15",
+                "category": "groceries",
+                "party": null,
+                "to_account": null,
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 7,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "expense-usd-day-rate",
+                    "lines": [
+                        {
+                            "account": "groceries",
+                            "side": "debit",
+                            "amount_minor": 1033,
+                            "currency": "USD",
+                            "rate": "47.6700000000",
+                            "base_amount_minor": 49243,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "credit",
+                            "amount_minor": 1033,
+                            "currency": "USD",
+                            "rate": "47.6700000000",
+                            "base_amount_minor": 49243,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "income-usd-rate-of-an-earlier-day",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "income",
+                "account": "usd",
+                "amount": "7.01",
+                "currency": "USD",
+                "occurred_on": "2026-10-01",
+                "category": "freelance",
+                "party": null,
+                "to_account": null,
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 8,
+                    "posted_on": "2026-10-01",
+                    "kind": "auto",
+                    "description": "income-usd-rate-of-an-earlier-day",
+                    "lines": [
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 701,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 33998,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "freelance",
+                            "side": "credit",
+                            "amount_minor": 701,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 33998,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "refused-expense-usd-without-rate",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "expense",
+                "account": "usd",
+                "amount": "1.00",
+                "currency": "USD",
+                "occurred_on": "2026-10-09",
+                "category": "groceries",
+                "party": null,
+                "to_account": null,
+                "to_amount": null
+            },
+            "error": {
+                "type": "MissingExchangeRate"
+            }
+        },
+        {
+            "name": "transfer-egp-to-egp",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "transfer",
+                "account": "bank",
+                "amount": "1000",
+                "currency": "EGP",
+                "occurred_on": "2026-10-08",
+                "category": null,
+                "party": null,
+                "to_account": "card",
+                "to_amount": null
+            },
+            "output": [
+                {
+                    "number": 9,
+                    "posted_on": "2026-10-08",
+                    "kind": "auto",
+                    "description": "transfer-egp-to-egp",
+                    "lines": [
+                        {
+                            "account": "2150-001",
+                            "side": "debit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "transfer-egp-to-usd",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "transfer",
+                "account": "bank",
+                "amount": "1000",
+                "currency": "EGP",
+                "occurred_on": "2026-10-09",
+                "category": null,
+                "party": null,
+                "to_account": "usd",
+                "to_amount": "20.61"
+            },
+            "output": [
+                {
+                    "number": 10,
+                    "posted_on": "2026-10-09",
+                    "kind": "auto",
+                    "description": "transfer-egp-to-usd",
+                    "lines": [
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 2061,
+                            "currency": "USD",
+                            "rate": "48.5201358564",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "transfer-usd-to-egp",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "transfer",
+                "account": "usd",
+                "amount": "5.55",
+                "currency": "USD",
+                "occurred_on": "2026-10-10",
+                "category": null,
+                "party": null,
+                "to_account": "bank",
+                "to_amount": "266.66"
+            },
+            "output": [
+                {
+                    "number": 11,
+                    "posted_on": "2026-10-10",
+                    "kind": "auto",
+                    "description": "transfer-usd-to-egp",
+                    "lines": [
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 26666,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 26666,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "credit",
+                            "amount_minor": 555,
+                            "currency": "USD",
+                            "rate": "48.0468468468",
+                            "base_amount_minor": 26666,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "transfer-usd-to-eur-neither-base",
+            "input": {
+                "operation": "record_transaction",
+                "kind": "transfer",
+                "account": "usd",
+                "amount": "33.33",
+                "currency": "USD",
+                "occurred_on": "2026-10-15",
+                "category": null,
+                "party": null,
+                "to_account": "eur",
+                "to_amount": "31.07"
+            },
+            "output": [
+                {
+                    "number": 12,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "transfer-usd-to-eur-neither-base",
+                    "lines": [
+                        {
+                            "account": "1140-001",
+                            "side": "debit",
+                            "amount_minor": 3107,
+                            "currency": "EUR",
+                            "rate": "51.1374670100",
+                            "base_amount_minor": 158884,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "credit",
+                            "amount_minor": 3333,
+                            "currency": "USD",
+                            "rate": "47.6700000000",
+                            "base_amount_minor": 158884,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "debt-owed-to-me-from-account-uneven",
+            "input": {
+                "operation": "create_debt",
+                "direction": "owed_to_me",
+                "party": "Ahmed",
+                "principal": "1000",
+                "currency": "EGP",
+                "origin": "account_movement",
+                "account": "bank",
+                "account_amount": null,
+                "installments_count": 3,
+                "frequency": "monthly",
+                "started_on": "2026-10-01",
+                "first_due_on": "2026-10-15",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "number": 13,
+                    "posted_on": "2026-10-01",
+                    "kind": "auto",
+                    "description": "Debt: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "receivables",
+                            "side": "debit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "payment-principal-only-partial",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-owed-to-me-from-account-uneven",
+                "amount": "250",
+                "account": "bank",
+                "account_amount": null,
+                "paid_on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 14,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt payment: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 25000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 25000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 25000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 25000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "debt-i-owe-existing-balance-simple-interest",
+            "input": {
+                "operation": "create_debt",
+                "direction": "i_owe",
+                "party": "Lender Bank",
+                "principal": "6000",
+                "currency": "EGP",
+                "origin": "existing_balance",
+                "account": null,
+                "account_amount": null,
+                "installments_count": 6,
+                "frequency": "monthly",
+                "started_on": "2026-10-01",
+                "first_due_on": "2026-10-15",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "number": 15,
+                    "posted_on": "2026-10-01",
+                    "kind": "opening",
+                    "description": "Debt: Personal loan · Lender Bank",
+                    "lines": [
+                        {
+                            "account": "opening_equity",
+                            "side": "debit",
+                            "amount_minor": 600000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 600000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "payables",
+                            "side": "credit",
+                            "amount_minor": 600000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 600000,
+                            "base_currency": "EGP",
+                            "party": "Lender Bank",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "payment-i-owe-interest-and-principal",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-i-owe-existing-balance-simple-interest",
+                "amount": "1060",
+                "account": "bank",
+                "account_amount": null,
+                "paid_on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 16,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt payment: Personal loan · Lender Bank",
+                    "lines": [
+                        {
+                            "account": "payables",
+                            "side": "debit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": "Lender Bank",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "interest_expense",
+                            "side": "debit",
+                            "amount_minor": 6000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 6000,
+                            "base_currency": "EGP",
+                            "party": "Lender Bank",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 6000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 6000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "debt-owed-to-me-fixed-interest",
+            "input": {
+                "operation": "create_debt",
+                "direction": "owed_to_me",
+                "party": "Ahmed",
+                "principal": "2000",
+                "currency": "EGP",
+                "origin": "account_movement",
+                "account": "bank",
+                "account_amount": null,
+                "installments_count": 2,
+                "frequency": "monthly",
+                "started_on": "2026-10-01",
+                "first_due_on": "2026-10-15",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 30000
+                }
+            },
+            "output": [
+                {
+                    "number": 17,
+                    "posted_on": "2026-10-01",
+                    "kind": "auto",
+                    "description": "Debt: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "receivables",
+                            "side": "debit",
+                            "amount_minor": 200000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 200000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "credit",
+                            "amount_minor": 200000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 200000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "payment-owed-to-me-interest-income",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-owed-to-me-fixed-interest",
+                "amount": "1150",
+                "account": "bank",
+                "account_amount": null,
+                "paid_on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 18,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt payment: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 100000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 100000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-001",
+                            "side": "debit",
+                            "amount_minor": 15000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 15000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "interest_income",
+                            "side": "credit",
+                            "amount_minor": 15000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 15000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "forgiveness-owed-to-me-bad-debt",
+            "input": {
+                "operation": "forgive_debt",
+                "debt": "debt-owed-to-me-fixed-interest",
+                "amount": "400",
+                "on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 19,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt forgiveness: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "bad_debts",
+                            "side": "debit",
+                            "amount_minor": 40000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 40000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 40000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 40000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "forgiveness-i-owe-other-income",
+            "input": {
+                "operation": "forgive_debt",
+                "debt": "debt-i-owe-existing-balance-simple-interest",
+                "amount": "500",
+                "on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 20,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt forgiveness: Personal loan · Lender Bank",
+                    "lines": [
+                        {
+                            "account": "payables",
+                            "side": "debit",
+                            "amount_minor": 50000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 50000,
+                            "base_currency": "EGP",
+                            "party": "Lender Bank",
+                            "memo": null
+                        },
+                        {
+                            "account": "other_income",
+                            "side": "credit",
+                            "amount_minor": 50000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 50000,
+                            "base_currency": "EGP",
+                            "party": "Lender Bank",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "write-off-remaining",
+            "input": {
+                "operation": "write_off_debt",
+                "debt": "debt-owed-to-me-from-account-uneven",
+                "on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 21,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt write-off: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "bad_debts",
+                            "side": "debit",
+                            "amount_minor": 75000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 75000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 75000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 75000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "refused-payment-over-remaining",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-owed-to-me-fixed-interest",
+                "amount": "999999",
+                "account": "bank",
+                "account_amount": null,
+                "paid_on": "2026-10-15"
+            },
+            "error": {
+                "type": "validation",
+                "fields": [
+                    "amount"
+                ]
+            }
+        },
+        {
+            "name": "debt-egp-from-usd-account",
+            "input": {
+                "operation": "create_debt",
+                "direction": "owed_to_me",
+                "party": "Ahmed",
+                "principal": "970",
+                "currency": "EGP",
+                "origin": "account_movement",
+                "account": "usd",
+                "account_amount": "20",
+                "installments_count": 1,
+                "frequency": null,
+                "started_on": "2026-10-01",
+                "first_due_on": "2026-10-15",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "number": 22,
+                    "posted_on": "2026-10-01",
+                    "kind": "auto",
+                    "description": "Debt: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "receivables",
+                            "side": "debit",
+                            "amount_minor": 97000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "credit",
+                            "amount_minor": 2000,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "payment-cross-currency-principal-only",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-egp-from-usd-account",
+                "amount": "485",
+                "account": "usd",
+                "account_amount": "10",
+                "paid_on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 23,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt payment: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 1000,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 48500,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 48500,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 48500,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "debt-egp-from-usd-account-with-interest",
+            "input": {
+                "operation": "create_debt",
+                "direction": "owed_to_me",
+                "party": "Ahmed",
+                "principal": "970",
+                "currency": "EGP",
+                "origin": "account_movement",
+                "account": "usd",
+                "account_amount": "20",
+                "installments_count": 1,
+                "frequency": null,
+                "started_on": "2026-10-01",
+                "first_due_on": "2026-10-15",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 9700
+                }
+            },
+            "output": [
+                {
+                    "number": 24,
+                    "posted_on": "2026-10-01",
+                    "kind": "auto",
+                    "description": "Debt: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "receivables",
+                            "side": "debit",
+                            "amount_minor": 97000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "credit",
+                            "amount_minor": 2000,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "payment-cross-currency-principal-and-interest",
+            "input": {
+                "operation": "record_debt_payment",
+                "debt": "debt-egp-from-usd-account-with-interest",
+                "amount": "1067",
+                "account": "usd",
+                "account_amount": "22",
+                "paid_on": "2026-10-15"
+            },
+            "output": [
+                {
+                    "number": 25,
+                    "posted_on": "2026-10-15",
+                    "kind": "auto",
+                    "description": "Debt payment: Personal loan · Ahmed",
+                    "lines": [
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 2000,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "receivables",
+                            "side": "credit",
+                            "amount_minor": 97000,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 97000,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        },
+                        {
+                            "account": "1120-002",
+                            "side": "debit",
+                            "amount_minor": 200,
+                            "currency": "USD",
+                            "rate": "48.5000000000",
+                            "base_amount_minor": 9700,
+                            "base_currency": "EGP",
+                            "party": null,
+                            "memo": null
+                        },
+                        {
+                            "account": "interest_income",
+                            "side": "credit",
+                            "amount_minor": 9700,
+                            "currency": "EGP",
+                            "rate": "1.0000000000",
+                            "base_amount_minor": 9700,
+                            "base_currency": "EGP",
+                            "party": "Ahmed",
+                            "memo": null
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

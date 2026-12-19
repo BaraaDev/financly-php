@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'workspace_type' => ['personal' => 'شخصي', 'family' => 'عائلي', 'business' => 'تجاري'],
+    'membership_status' => ['invited' => 'دعوة معلقة', 'active' => 'نشط', 'removed' => 'تمت إزالته'],
+    'party_kind' => ['person' => 'شخص', 'organization' => 'جهة'],
+    'party_role' => [
+        'contact' => 'جهة اتصال', 'family' => 'من العائلة', 'customer' => 'عميل', 'supplier' => 'مورد',
+        'partner' => 'شريك', 'lender' => 'مُقرض', 'employee' => 'موظف',
+    ],
+    'ledger_account_type' => ['asset' => 'أصول', 'liability' => 'خصوم', 'equity' => 'حقوق ملكية', 'income' => 'إيرادات', 'expense' => 'مصروفات'],
+    'period_status' => ['open' => 'مفتوحة', 'closed' => 'مُقفلة'],
+    'entry_kind' => ['manual' => 'يدوي', 'auto' => 'تلقائي', 'reversal' => 'قيد عكسي', 'opening' => 'افتتاحي', 'adjustment' => 'تسوية'],
+    'side' => ['debit' => 'مدين', 'credit' => 'دائن'],
+    'appearance' => ['light' => 'فاتح', 'dark' => 'داكن', 'system' => 'حسب الجهاز'],
+    'role' => [
+        'owner' => 'المالك', 'family_manager' => 'مدير العائلة', 'family_member' => 'فرد من العائلة',
+        'business_owner' => 'مالك النشاط', 'business_manager' => 'مدير النشاط', 'accountant' => 'محاسب',
+        'sales_staff' => 'موظف مبيعات', 'purchasing_staff' => 'موظف مشتريات', 'inventory_officer' => 'مسؤول مخزون',
+        'read_only' => 'قراءة فقط',
+    ],
+    'money_account_kind' => ['cash' => 'نقدي', 'bank' => 'بنك', 'ewallet' => 'محفظة', 'card' => 'بطاقة', 'savings' => 'ادخار'],
+    'category_kind' => ['income' => 'دخل', 'expense' => 'مصروف'],
+    'cost_behavior' => ['fixed' => 'ثابت', 'variable' => 'متغير'],
+    'transaction_kind' => ['income' => 'دخل', 'expense' => 'مصروف', 'transfer' => 'تحويل'],
+    'recurrence_frequency' => ['daily' => 'يوميًا', 'weekly' => 'أسبوعيًا', 'monthly' => 'شهريًا', 'yearly' => 'سنويًا'],
+    'recurrence_end' => ['never' => 'بلا نهاية', 'on_date' => 'حتى تاريخ', 'after_count' => 'بعد عدد مرات'],
+    'recurrence_mode' => ['automatic' => 'تلقائي', 'confirm' => 'اسألني أولًا'],
+    'occurrence_status' => ['waiting' => 'بانتظار التأكيد', 'recorded' => 'مسجّلة', 'skipped' => 'تم تخطيها'],
+    'rate_source' => ['manual' => 'يدوي', 'automatic' => 'تلقائي'],
+    'debt_direction' => ['owed_to_me' => 'لي', 'i_owe' => 'عليّ'],
+    'debt_origin' => ['account_movement' => 'حركة من حساب الآن', 'existing_balance' => 'رصيد قائم'],
+    'interest_model' => ['none' => 'بدون فائدة', 'rate' => 'نسبة', 'fixed_amount' => 'مبلغ ثابت'],
+    'interest_method' => ['simple' => 'بسيطة', 'reducing_balance' => 'متناقصة'],
+    'rate_period' => ['monthly' => 'شهرية', 'yearly' => 'سنوية'],
+    'installment_frequency' => ['weekly' => 'أسبوعي', 'monthly' => 'شهري', 'quarterly' => 'ربع سنوي', 'yearly' => 'سنوي'],
+    'installment_status' => [
+        'scheduled' => 'مجدول', 'due_soon' => 'مستحق قريبًا', 'overdue' => 'متأخر', 'partially_paid' => 'مسدد جزئيًا',
+        'paid' => 'مسدد', 'forgiven' => 'معفى', 'rescheduled' => 'أعيدت جدولته',
+    ],
+    'debt_status' => [
+        'scheduled' => 'مجدولة', 'partially_paid' => 'مسددة جزئيًا', 'paid' => 'مسددة', 'overdue' => 'متأخرة',
+        'written_off' => 'مشطوبة', 'settled' => 'تمت التسوية',
+    ],
+    'debt_payment_kind' => ['payment' => 'دفعة', 'forgiveness' => 'إعفاء', 'write_off' => 'شطب'],
+    'follow_up_channel' => ['call' => 'مكالمة', 'message' => 'رسالة', 'visit' => 'زيارة', 'reminder' => 'تذكير'],
+];

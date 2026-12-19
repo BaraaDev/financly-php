@@ -1,0 +1,392 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Support\\Finance\\InterestTerms::periodicRate",
+    "notes": "A fraction with 20 decimals, rounded half-even: yearly percent / (100 x periods per year); a monthly percent is first multiplied by 12.",
+    "vectors": [
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.02769230769230769231"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.12000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.36000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "1.44000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00230769230769230769"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.01000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.03000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "12",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.12000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.04153846153846153846"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.18000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.54000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "2.16000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00346153846153846154"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.01500000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.04500000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "18",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.18000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.00346153846153846154"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.01500000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.04500000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "0.18000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00028846153846153846"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.00125000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.00375000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "1.5",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.01500000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.00000000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.07692230769230769231"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.33333000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.99999000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "3.99996000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00641019230769230769"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.02777750000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.08333250000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "33.333",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.33333000000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "monthly",
+                "frequency": "weekly"
+            },
+            "output": "0.00000023076923076923"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "monthly",
+                "frequency": "monthly"
+            },
+            "output": "0.00000100000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "monthly",
+                "frequency": "quarterly"
+            },
+            "output": "0.00000300000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "monthly",
+                "frequency": "yearly"
+            },
+            "output": "0.00001200000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "yearly",
+                "frequency": "weekly"
+            },
+            "output": "0.00000001923076923077"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "yearly",
+                "frequency": "monthly"
+            },
+            "output": "0.00000008333333333333"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "yearly",
+                "frequency": "quarterly"
+            },
+            "output": "0.00000025000000000000"
+        },
+        {
+            "input": {
+                "rate_percent": "0.0001",
+                "rate_period": "yearly",
+                "frequency": "yearly"
+            },
+            "output": "0.00000100000000000000"
+        }
+    ]
+}

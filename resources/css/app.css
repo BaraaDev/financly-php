@@ -1,0 +1,314 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source not '../../rust';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Almarai (SIL OFL 1.1), self-hosted. Arabic and Latin subsets per weight. */
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/almarai/almarai-300-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/almarai/almarai-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/almarai/almarai-400-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/almarai/almarai-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/almarai/almarai-700-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/almarai/almarai-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/almarai/almarai-800-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/almarai/almarai-800-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Doto (SIL OFL 1.1), self-hosted. Dot-matrix numerals for display figures; variable weight and roundness. */
+@font-face { font-family: 'Doto'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../fonts/doto/doto-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212, U+2215; }
+
+/*
+ * Semantic tokens: light values on :root, dark values on .dark.
+ * Components use the semantic utilities (bg-surface, text-ink, …) so they switch themes without dark: prefixes.
+ * Layers: canvas (page) < surface (cards) < raised (tiles, fields and pills that sit on a card).
+ */
+:root {
+    --fl-canvas: #E9EAED;
+    --fl-surface: #F6F7F8;
+    --fl-raised: #FFFFFF;
+    --fl-subtle: #ECEDF0;
+    --fl-line: #E3E5E9;
+    --fl-line-strong: #CDD0D6;
+    --fl-ink: #121316;
+    --fl-ink-body: #2E3138;
+    --fl-ink-secondary: #555A64;
+    --fl-ink-muted: #6B707B;
+    --fl-hero: #121316;
+    --fl-hero-raised: #24262B;
+    --fl-brand: #121316;
+    --fl-brand-hover: #2B2D33;
+    --fl-on-brand: #FFFFFF;
+    --fl-positive: #166F34;
+    --fl-positive-bg: #E7F6AE;
+    --fl-warning: #A9480A;
+    --fl-warning-bg: #FDEBDD;
+    --fl-danger: #BE2F29;
+    --fl-danger-bg: #FDE2E0;
+    --fl-info: #2457C5;
+    --fl-info-bg: #E6EEFC;
+    --fl-gold: #8A6410;
+    --fl-gold-bg: #FBF1CF;
+    --fl-family: #6345B8;
+    --fl-family-bg: #EFEAFB;
+    --fl-chart-1: #4FAE45;
+    --fl-chart-2: #EE6C33;
+    --fl-chart-3: #E2B92E;
+    --fl-chart-4: #3F8291;
+    --fl-chart-5: #EC5F96;
+    --fl-shadow: 16 18 22;
+}
+
+.dark {
+    --fl-canvas: #0D0E10;
+    --fl-surface: #17181B;
+    --fl-raised: #222429;
+    --fl-subtle: #2A2D33;
+    --fl-line: #27292E;
+    --fl-line-strong: #3C4047;
+    --fl-ink: #F1F2F4;
+    --fl-ink-body: #CDD0D6;
+    --fl-ink-secondary: #A9ADB6;
+    --fl-ink-muted: #8A8F99;
+    --fl-hero: #222429;
+    --fl-hero-raised: #2E3137;
+    --fl-brand: #D6F24B;
+    --fl-brand-hover: #E3F77E;
+    --fl-on-brand: #15170F;
+    --fl-positive: #BCE55A;
+    --fl-positive-bg: #2A3512;
+    --fl-warning: #F5A35C;
+    --fl-warning-bg: #3A2414;
+    --fl-danger: #FF8A80;
+    --fl-danger-bg: #3A1C1C;
+    --fl-info: #8DB0FF;
+    --fl-info-bg: #17284A;
+    --fl-gold: #E8C15A;
+    --fl-gold-bg: #33290F;
+    --fl-family: #B9A2F5;
+    --fl-family-bg: #251E3D;
+    --fl-chart-1: #6CC24E;
+    --fl-chart-2: #F0703A;
+    --fl-chart-3: #E8C534;
+    --fl-chart-4: #5FA3B2;
+    --fl-chart-5: #EE6FA3;
+    --fl-shadow: 0 0 0;
+}
+
+@theme inline {
+    --color-canvas: var(--fl-canvas);
+    --color-surface: var(--fl-surface);
+    --color-raised: var(--fl-raised);
+    --color-subtle: var(--fl-subtle);
+    --color-line: var(--fl-line);
+    --color-line-strong: var(--fl-line-strong);
+    --color-ink: var(--fl-ink);
+    --color-ink-body: var(--fl-ink-body);
+    --color-ink-secondary: var(--fl-ink-secondary);
+    --color-ink-muted: var(--fl-ink-muted);
+    --color-hero: var(--fl-hero);
+    --color-hero-raised: var(--fl-hero-raised);
+    --color-brand: var(--fl-brand);
+    --color-brand-hover: var(--fl-brand-hover);
+    --color-on-brand: var(--fl-on-brand);
+    --color-positive: var(--fl-positive);
+    --color-positive-bg: var(--fl-positive-bg);
+    --color-warning: var(--fl-warning);
+    --color-warning-bg: var(--fl-warning-bg);
+    --color-danger: var(--fl-danger);
+    --color-danger-bg: var(--fl-danger-bg);
+    --color-info: var(--fl-info);
+    --color-info-bg: var(--fl-info-bg);
+    --color-gold: var(--fl-gold);
+    --color-gold-bg: var(--fl-gold-bg);
+    --color-family: var(--fl-family);
+    --color-family-bg: var(--fl-family-bg);
+    --color-chart-1: var(--fl-chart-1);
+    --color-chart-2: var(--fl-chart-2);
+    --color-chart-3: var(--fl-chart-3);
+    --color-chart-4: var(--fl-chart-4);
+    --color-chart-5: var(--fl-chart-5);
+
+    --shadow-soft: 0 1px 2px rgb(var(--fl-shadow) / 0.05), 0 10px 28px -14px rgb(var(--fl-shadow) / 0.18);
+}
+
+/* Fixed tokens: identical in light and dark. */
+@theme {
+    --font-sans: 'Almarai', ui-sans-serif, system-ui, sans-serif;
+
+    /* Lime highlight for chips and markers; text on it is always the dark ink. */
+    --color-accent: #D6F24B;
+    --color-on-accent: #15170F;
+    --color-brand-gold: #D19A12;
+    --color-workspace-personal: #0B7A5C;
+    --color-workspace-family: #6345B8;
+    --color-workspace-business: #2457C5;
+
+    --radius-lg: 0.875rem;
+    --radius-xl: 1.125rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 2rem;
+    --radius-field: 1rem;
+    --radius-button: 9999px;
+    --radius-card: 1.75rem;
+
+    /* Entrance motion, always used behind motion-safe:. They fill backwards only, so nothing lingers once they end. */
+    --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-fade: fade 0.3s ease-out 0.12s backwards;
+    --animate-grow: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+    @keyframes fade {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+    }
+
+    @keyframes grow {
+        from {
+            transform: scaleY(0);
+        }
+    }
+}
+
+/* Dot-matrix display numerals (stat figures). Arabic text falls back to Almarai. */
+@utility dot-matrix {
+    font-family: 'Doto', var(--font-sans);
+    font-variation-settings: 'ROND' 100;
+    font-weight: 900;
+    font-feature-settings: 'tnum' 1;
+}
+
+/* Dotted fill for decorative bars: the element's text colour drawn as a grid of dots. */
+@utility dot-fill {
+    background-image: radial-gradient(circle, currentColor 1.3px, transparent 1.8px);
+    background-size: 6px 6px;
+    background-position: center bottom;
+}
+
+/*
+ * Gradient cards. Their colours are fixed in both themes and the text on them is always white,
+ * so the stops are kept deep enough at the edges for white labels to stay readable.
+ */
+@utility grad-meadow {
+    color: #FFFFFF;
+    background:
+        radial-gradient(110% 85% at 0% 0%, #DDB466 0%, rgb(221 180 102 / 0) 46%),
+        radial-gradient(90% 80% at 100% 0%, #A6CB52 0%, rgb(166 203 82 / 0) 55%),
+        linear-gradient(170deg, #7CC24A 0%, #52B341 50%, #3C9F3A 100%);
+}
+
+@utility grad-ember {
+    color: #FFFFFF;
+    background:
+        radial-gradient(80% 105% at 50% 58%, #F0601F 0%, #F2803F 40%, rgb(242 128 63 / 0) 78%),
+        linear-gradient(135deg, #A9B9CA 0%, #93A7BC 100%);
+}
+
+@utility grad-rose {
+    color: #FFFFFF;
+    background: radial-gradient(85% 85% at 50% 60%, #D9336F 0%, #E24F88 45%, #E96C9D 80%, #EC7CA8 100%);
+}
+
+@utility grad-sun {
+    color: #FFFFFF;
+    background:
+        radial-gradient(90% 70% at 0% 0%, #C98338 0%, rgb(201 131 56 / 0) 55%),
+        linear-gradient(170deg, #B89A2A 0%, #CC961A 45%, #D67C20 100%);
+}
+
+@utility grad-teal {
+    color: #FFFFFF;
+    background: linear-gradient(165deg, #5A93A0 0%, #3A7B8A 50%, #27616F 100%);
+}
+
+@utility grad-dusk {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, #4F6C8A 0%, #6F6E7E 48%, #B4592B 100%);
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        @apply bg-canvas text-ink antialiased;
+    }
+
+    ::selection {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+
+    .tabular {
+        direction: ltr;
+        unicode-bidi: isolate;
+        font-feature-settings: 'tnum' 1;
+    }
+
+    /*
+     * Checkboxes and radios everywhere: a soft box (or circle) that fills with the brand colour when checked.
+     * Size utilities (size-4, size-5, …) still apply; sr-only ones used behind option tiles stay hidden.
+     */
+    input[type='checkbox'],
+    input[type='radio'] {
+        appearance: none;
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1.5px solid var(--color-line-strong);
+        border-radius: 0.4rem;
+        background: var(--color-raised) center / 78% no-repeat;
+        vertical-align: middle;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    input[type='radio'] {
+        border-radius: 9999px;
+    }
+
+    input[type='checkbox']:hover,
+    input[type='radio']:hover {
+        border-color: var(--color-ink-muted);
+    }
+
+    input[type='checkbox']:checked,
+    input[type='radio']:checked {
+        border-color: var(--color-brand);
+        background-color: var(--color-brand);
+    }
+
+    input[type='checkbox']:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    }
+
+    .dark input[type='checkbox']:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315170F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    }
+
+    input[type='radio']:checked {
+        background-image: radial-gradient(circle, var(--color-on-brand) 0 34%, transparent 38%);
+        background-size: 100%;
+    }
+
+    input[type='checkbox']:focus-visible,
+    input[type='radio']:focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+
+    input[type='checkbox']:disabled,
+    input[type='radio']:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}

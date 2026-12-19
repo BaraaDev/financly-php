@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'main' => 'التنقل الرئيسي',
+    'open_menu' => 'فتح القائمة',
+    'overview' => 'نظرة عامة',
+    'home' => 'الرئيسية',
+    'parties' => 'الأشخاص والجهات',
+    'accounting' => 'المحاسبة',
+    'ledger_entries' => 'القيود',
+    'trial_balance' => 'ميزان المراجعة',
+    'chart_of_accounts' => 'شجرة الحسابات',
+    'periods' => 'الفترات المالية',
+    'admin' => 'الإدارة',
+    'members' => 'الأعضاء والصلاحيات',
+    'exchange_rates' => 'أسعار الصرف',
+    'audit' => 'سجل التغييرات',
+    'settings' => 'الإعدادات',
+    'transactions' => 'المعاملات',
+    'debts' => 'المديونيات',
+    'accounts' => 'الحسابات',
+    'categories' => 'التصنيفات',
+    'tabs' => 'التبويبات',
+    'menu' => 'القائمة',
+    'close_menu' => 'إغلاق القائمة',
+];

@@ -1,0 +1,138 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Ledger\\LedgerPoster::trialBalance and App\\Ledger\\TrialBalance",
+    "notes": "The workspace of postings.json after all its cases, as of 2026-12-31. Rows are ordered by ledger code; balance is signed on the account's normal side.",
+    "input": {
+        "fixture": "postings.json",
+        "as_of": "2026-12-31"
+    },
+    "output": {
+        "currency": "EGP",
+        "rows": [
+            {
+                "account": "1120-001",
+                "code": "1120-001",
+                "type": "asset",
+                "debit_minor": 1416796,
+                "credit_minor": 618345,
+                "balance_minor": 798451
+            },
+            {
+                "account": "1120-002",
+                "code": "1120-002",
+                "type": "asset",
+                "debit_minor": 774246,
+                "credit_minor": 428793,
+                "balance_minor": 345453
+            },
+            {
+                "account": "1140-001",
+                "code": "1140-001",
+                "type": "asset",
+                "debit_minor": 158884,
+                "credit_minor": 0,
+                "balance_minor": 158884
+            },
+            {
+                "account": "receivables",
+                "code": "1200",
+                "type": "asset",
+                "debit_minor": 494000,
+                "credit_minor": 385500,
+                "balance_minor": 108500
+            },
+            {
+                "account": "payables",
+                "code": "2100",
+                "type": "liability",
+                "debit_minor": 150000,
+                "credit_minor": 600000,
+                "balance_minor": 450000
+            },
+            {
+                "account": "2150-001",
+                "code": "2150-001",
+                "type": "liability",
+                "debit_minor": 100000,
+                "credit_minor": 159999,
+                "balance_minor": 59999
+            },
+            {
+                "account": "opening_equity",
+                "code": "3100",
+                "type": "equity",
+                "debit_minor": 750000,
+                "credit_minor": 1485103,
+                "balance_minor": 735103
+            },
+            {
+                "account": "salary",
+                "code": "4100",
+                "type": "income",
+                "debit_minor": 0,
+                "credit_minor": 250075,
+                "balance_minor": 250075
+            },
+            {
+                "account": "freelance",
+                "code": "4200",
+                "type": "income",
+                "debit_minor": 0,
+                "credit_minor": 33998,
+                "balance_minor": 33998
+            },
+            {
+                "account": "interest_income",
+                "code": "4350",
+                "type": "income",
+                "debit_minor": 0,
+                "credit_minor": 24700,
+                "balance_minor": 24700
+            },
+            {
+                "account": "other_income",
+                "code": "4900",
+                "type": "income",
+                "debit_minor": 0,
+                "credit_minor": 50000,
+                "balance_minor": 50000
+            },
+            {
+                "account": "groceries",
+                "code": "5200",
+                "type": "expense",
+                "debit_minor": 61588,
+                "credit_minor": 0,
+                "balance_minor": 61588
+            },
+            {
+                "account": "restaurants",
+                "code": "5300",
+                "type": "expense",
+                "debit_minor": 9999,
+                "credit_minor": 0,
+                "balance_minor": 9999
+            },
+            {
+                "account": "interest_expense",
+                "code": "5800",
+                "type": "expense",
+                "debit_minor": 6000,
+                "credit_minor": 0,
+                "balance_minor": 6000
+            },
+            {
+                "account": "bad_debts",
+                "code": "5850",
+                "type": "expense",
+                "debit_minor": 115000,
+                "credit_minor": 0,
+                "balance_minor": 115000
+            }
+        ],
+        "total_debit_minor": 4036513,
+        "total_credit_minor": 4036513,
+        "is_balanced": true
+    }
+}

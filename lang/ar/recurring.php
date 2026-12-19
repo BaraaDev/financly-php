@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'repeat' => 'تكرار',
+    'repeat_toggle' => 'كرّر هذه المعاملة',
+    'frequency' => 'كل',
+    'interval' => 'كل كم مرة',
+    'end' => 'ينتهي',
+    'ends_on' => 'حتى تاريخ',
+    'max_occurrences' => 'عدد المرات',
+    'mode' => 'عند حلول الموعد',
+    'panel_title' => 'قادمة وبانتظار التأكيد',
+    'waiting_title' => 'بانتظار تأكيدك',
+    'rules_title' => 'المعاملات المتكررة',
+    'due_on' => 'مستحقة :date',
+    'next_on' => 'التالي :date',
+    'approve' => 'تأكيد',
+    'edit_approve' => 'تعديل ثم تأكيد',
+    'skip' => 'تخطي',
+    'pause' => 'إيقاف مؤقت',
+    'resume' => 'استئناف',
+    'stop' => 'إنهاء',
+    'paused' => 'متوقفة',
+    'finished' => 'انتهت',
+    'approved' => 'تم تسجيل :description',
+    'skipped' => 'تم تخطي :description',
+    'every' => ':frequency',
+    'every_n' => 'كل :n · :frequency',
+    'pause_reasons' => [
+        'account_archived' => 'الحساب مؤرشف. استعده أو عدّل القاعدة لتستأنف.',
+        'category_archived' => 'التصنيف مؤرشف. استعده أو عدّل القاعدة لتستأنف.',
+        'user' => 'أوقفتها يدويًا.',
+    ],
+    'errors' => [
+        'still_blocked' => 'لا يمكن الاستئناف: :reason',
+        'not_waiting' => 'هذه المعاملة لم تعد بانتظار التأكيد.',
+    ],
+];

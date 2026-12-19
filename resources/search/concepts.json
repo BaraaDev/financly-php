@@ -1,0 +1,561 @@
+{
+    "concepts": [
+        {
+            "name": "food",
+            "parent": null,
+            "terms": [
+                "أكل", "أكلة", "طعام", "وجبة", "وجبات", "غذاء", "مأكولات", "فطار", "إفطار", "غداء", "عشاء", "عشا", "سحور",
+                "food", "meal", "breakfast", "lunch", "dinner", "snack", "eating"
+            ]
+        },
+        {
+            "name": "groceries",
+            "parent": "food",
+            "terms": [
+                "بقالة", "بقال", "سوبر ماركت", "سوبرماركت", "هايبر ماركت", "هايبر", "ماركت", "خضار", "خضروات", "فاكهة", "فواكه",
+                "لحمة", "لحم", "لحوم", "فراخ", "دجاج", "سمك", "أسماك", "جزار", "جزارة", "فكهاني", "خضري", "عيش", "خبز", "مخبز",
+                "لبن", "حليب", "ألبان", "جبنة", "جبن", "بيض", "رز", "الرز", "أرز", "زيت", "سكر", "مكرونة", "دقيق", "سمنة", "زبدة",
+                "تموين", "مقاضي", "خزين", "عطارة", "توابل", "كارفور", "سبينس", "خير زمان", "كازيون", "هايبر وان", "مترو ماركت",
+                "grocery", "groceries", "supermarket", "hypermarket", "vegetable", "fruit", "meat", "chicken", "fish", "bread",
+                "bakery", "milk", "cheese", "egg", "rice", "butcher", "carrefour", "spinneys", "kazyon"
+            ]
+        },
+        {
+            "name": "restaurants",
+            "parent": "food",
+            "terms": [
+                "مطعم", "مطاعم", "دليفري", "ديليفري", "تيك اواي", "كشري", "فول", "طعمية", "فلافل", "شاورما", "بيتزا", "برجر",
+                "برغر", "سندوتش", "ساندوتش", "سندوتشات", "كباب", "كفتة", "مشويات", "حواوشي", "فطير", "كريب", "سوشي", "مندي",
+                "المنيوز", "ماكدونالدز", "كنتاكي", "بيتزا هت", "هارديز", "بافلو برجر", "كوك دور",
+                "restaurant", "takeaway", "pizza", "burger", "sandwich", "shawarma", "koshary", "dining", "sushi", "talabat",
+                "elmenus", "mcdonalds", "kfc"
+            ]
+        },
+        {
+            "name": "cafes",
+            "parent": "food",
+            "terms": [
+                "قهوة", "قهاوي", "كافيه", "كوفي شوب", "كوفي", "كافتيريا", "شاي", "نسكافيه", "كابتشينو", "لاتيه", "اسبريسو",
+                "عصير", "عصاير", "مشروبات", "مشروب", "ستاربكس", "كوستا",
+                "coffee", "cafe", "tea", "latte", "cappuccino", "espresso", "juice", "drink", "starbucks", "costa"
+            ]
+        },
+        {
+            "name": "sweets",
+            "parent": "food",
+            "terms": [
+                "حلويات", "حلواني", "كيك", "كيكة", "تورتة", "جاتوه", "شوكولاتة", "شيكولاتة", "آيس كريم", "جيلاتي", "بسبوسة",
+                "كنافة", "قطايف", "بسكويت", "دونتس",
+                "sweet", "dessert", "cake", "chocolate", "ice cream", "candy", "cookie", "pastry", "pastries", "donut"
+            ]
+        },
+        {
+            "name": "transport",
+            "parent": null,
+            "terms": [
+                "مواصلات", "مواصلة", "انتقالات", "تنقلات", "تنقل", "أجرة", "مشوار", "مشاوير",
+                "transport", "transportation", "commute", "commuting", "fare"
+            ]
+        },
+        {
+            "name": "fuel",
+            "parent": "transport",
+            "terms": [
+                "بنزين", "بانزين", "بنزينة", "سولار", "وقود", "تفويل",
+                "fuel", "petrol", "gasoline", "diesel", "gas station"
+            ]
+        },
+        {
+            "name": "ride_hailing",
+            "parent": "transport",
+            "terms": [
+                "أوبر", "إن درايف", "اندرايف", "إن درايفر", "سويفل", "ديدي", "تاكسي", "تاكس", "ليموزين",
+                "uber", "careem", "indrive", "indriver", "swvl", "didi", "taxi", "cab", "limousine", "limo"
+            ]
+        },
+        {
+            "name": "public_transport",
+            "parent": "transport",
+            "terms": [
+                "مترو", "أتوبيس", "أوتوبيس", "باص", "ميكروباص", "ميكروباس", "قطار", "ترام", "توك توك", "توكتوك", "سوبر جيت",
+                "جو باص",
+                "bus", "buses", "metro", "subway", "train", "tram", "microbus", "minibus", "tuk tuk", "tuktuk", "public transport"
+            ]
+        },
+        {
+            "name": "car",
+            "parent": "transport",
+            "terms": [
+                "عربية", "عربيتي", "سيارة", "سيارتي", "ميكانيكي", "صيانة عربية", "صيانة سيارة", "تغيير زيت", "غيار زيت", "كاوتش",
+                "كاوتشات", "إطارات", "فرامل", "قطع غيار", "غسيل عربية", "جراج", "باركنج", "ركنة", "كارتة", "مخالفة", "مخالفات",
+                "مرور", "سمكري", "دوكو", "موتوسيكل", "موتسيكل", "سكوتر",
+                "car", "vehicle", "mechanic", "tire", "tyre", "parking", "garage", "car wash", "oil change", "spare parts", "toll",
+                "traffic fine", "motorcycle", "scooter"
+            ]
+        },
+        {
+            "name": "housing",
+            "parent": null,
+            "terms": [
+                "سكن", "بيت", "منزل", "شقة",
+                "housing", "home", "house", "apartment", "flat", "household"
+            ]
+        },
+        {
+            "name": "rent",
+            "parent": "housing",
+            "terms": [
+                "إيجار", "إيجارات", "مؤجر",
+                "rent", "rental", "lease", "landlord"
+            ]
+        },
+        {
+            "name": "bills",
+            "parent": "housing",
+            "terms": [
+                "فاتورة", "فواتير",
+                "bill"
+            ]
+        },
+        {
+            "name": "utilities",
+            "parent": "housing",
+            "terms": [
+                "كهرباء", "كهربا", "مياه", "غاز", "عداد", "صرف صحي", "زبالة", "قمامة",
+                "electricity", "electric", "water", "utility", "utilities", "gas bill"
+            ]
+        },
+        {
+            "name": "telecom",
+            "parent": "housing",
+            "terms": [
+                "إنترنت", "نت", "النت", "واي فاي", "راوتر", "باقة", "شحن رصيد", "كارت شحن", "شحن موبايل", "شحن نت", "شحن النت",
+                "فاتورة موبايل", "فاتورة تليفون", "فاتورة نت", "فاتورة النت", "تليفون أرضي", "فودافون", "أورنج", "أورانج",
+                "اتصالات",
+                "internet", "wifi", "broadband", "phone bill", "mobile bill", "mobile data", "adsl", "landline", "telecom",
+                "vodafone", "etisalat"
+            ]
+        },
+        {
+            "name": "home_maintenance",
+            "parent": "housing",
+            "terms": [
+                "صيانة", "تصليح", "سباك", "سباكة", "كهربائي", "نجار", "نقاش", "دهان", "دهانات", "ترميم", "تشطيب", "تشطيبات",
+                "تنظيف", "نظافة", "شغالة", "بواب", "حارس", "صنايعي",
+                "maintenance", "repair", "plumber", "electrician", "painter", "cleaning", "cleaner", "renovation", "handyman",
+                "maid", "doorman"
+            ]
+        },
+        {
+            "name": "home_goods",
+            "parent": "housing",
+            "terms": [
+                "أثاث", "عفش", "موبيليا", "مفروشات", "سجاد", "ستائر", "مطبخ", "أدوات منزلية", "أجهزة منزلية", "تلاجة", "ثلاجة",
+                "غسالة", "بوتاجاز", "تكييف", "مكيف", "سخان", "مروحة", "ميكروويف", "خلاط", "مكنسة", "مرتبة", "سرير", "دولاب",
+                "كنبة", "ايكيا",
+                "furniture", "sofa", "mattress", "curtain", "carpet", "appliance", "fridge", "refrigerator", "washing machine",
+                "air conditioner", "heater", "ikea"
+            ]
+        },
+        {
+            "name": "health",
+            "parent": null,
+            "terms": [
+                "صحة", "صحي", "صحية", "علاج", "طبي", "طبية",
+                "health", "medical", "healthcare"
+            ]
+        },
+        {
+            "name": "pharmacy",
+            "parent": "health",
+            "terms": [
+                "صيدلية", "صيدليات", "أجزخانة", "دوا", "دواء", "أدوية", "برشام", "روشتة", "حقنة", "فيتامين", "فيتامينات",
+                "مضاد حيوي", "العزبي",
+                "pharmacy", "medicine", "medication", "vitamin", "prescription"
+            ]
+        },
+        {
+            "name": "medical_care",
+            "parent": "health",
+            "terms": [
+                "دكتور", "دكتورة", "طبيب", "طبيبة", "كشف", "عيادة", "مستشفى", "مستوصف", "تحاليل", "تحليل", "أشعة", "معمل",
+                "جراحة", "عملية جراحية", "أسنان", "سنان", "نظارة", "نظارات", "عدسات", "علاج طبيعي", "تطعيم", "ولادة",
+                "doctor", "dentist", "clinic", "hospital", "lab", "x ray", "xray", "scan", "surgery", "checkup", "therapy",
+                "physiotherapy", "glasses", "optician", "vaccine"
+            ]
+        },
+        {
+            "name": "fitness",
+            "parent": "health",
+            "terms": [
+                "جيم", "نادي", "اشتراك جيم", "اشتراك نادي", "رياضة", "تمرين", "تمارين", "مدرب", "كورة", "ملعب", "سباحة", "يوجا",
+                "بروتين", "مكملات",
+                "gym", "fitness", "sport", "workout", "trainer", "coach", "swimming", "yoga"
+            ]
+        },
+        {
+            "name": "education",
+            "parent": null,
+            "terms": [
+                "تعليم", "تعليمي", "تعليمية", "دراسة", "دراسي", "دراسية",
+                "education", "study", "studies", "learning"
+            ]
+        },
+        {
+            "name": "tuition",
+            "parent": "education",
+            "terms": [
+                "مدرسة", "مدارس", "مدرسي", "مدرسية", "جامعة", "كلية", "حضانة", "قسط مدرسة", "قسط جامعة", "درس", "دروس", "سنتر",
+                "مدرس", "كورس", "كورسات", "تدريب", "امتحان", "امتحانات",
+                "school", "university", "college", "tuition", "nursery", "kindergarten", "course", "tutor", "tutoring", "lesson",
+                "training", "exam", "udemy", "coursera"
+            ]
+        },
+        {
+            "name": "school_supplies",
+            "parent": "education",
+            "terms": [
+                "كتب", "كتاب", "كراسات", "كراسة", "كشاكيل", "كشكول", "أدوات مدرسية", "قرطاسية", "مكتبة", "أقلام", "قلم",
+                "شنطة مدرسة", "زي مدرسي", "يونيفورم",
+                "book", "stationery", "notebook", "uniform"
+            ]
+        },
+        {
+            "name": "shopping",
+            "parent": null,
+            "terms": [
+                "تسوق", "شوبنج", "مشتريات", "مول", "أمازون", "جوميا", "شي إن", "علي اكسبريس",
+                "shopping", "purchase", "mall", "amazon", "jumia", "shein", "aliexpress"
+            ]
+        },
+        {
+            "name": "clothing",
+            "parent": "shopping",
+            "terms": [
+                "هدوم", "ملابس", "لبس", "قميص", "بنطلون", "جزمة", "جزم", "حذاء", "أحذية", "كوتشي", "شنطة", "شنط", "فستان",
+                "فساتين", "جاكيت", "جاكت", "تيشيرت", "تي شيرت", "عباية", "طرحة", "حجاب", "ترزي", "خياط", "خياطة", "تفصيل",
+                "مكوجي", "دراي كلين", "مغسلة", "اكسسوارات", "زارا", "ديفاكتو",
+                "clothes", "clothing", "shoe", "shirt", "pants", "dress", "jacket", "tailor", "laundry", "dry cleaning", "bag",
+                "accessory", "accessories", "zara", "defacto"
+            ]
+        },
+        {
+            "name": "electronics",
+            "parent": "shopping",
+            "terms": [
+                "إلكترونيات", "موبايل", "موبيل", "تليفون", "لابتوب", "لاب توب", "كمبيوتر", "تابلت", "ايباد", "ايفون", "سماعة",
+                "سماعات", "شاحن", "كابل", "شاشة", "تلفزيون", "تليفزيون", "كاميرا", "هارد", "فلاشة", "ماوس", "كيبورد", "سامسونج",
+                "شاومي", "بي تك",
+                "electronics", "mobile", "phone", "smartphone", "iphone", "ipad", "laptop", "computer", "tablet", "headphone",
+                "earphone", "charger", "cable", "tv", "television", "camera", "samsung", "xiaomi", "btech"
+            ]
+        },
+        {
+            "name": "personal_care",
+            "parent": null,
+            "terms": [
+                "حلاق", "حلاقة", "كوافير", "كوافيرة", "صالون", "تجميل", "مكياج", "ميكب", "ميك اب", "برفان", "عطر", "عطور",
+                "شامبو", "صابون", "سبا", "مساج", "مانيكير", "باديكير", "ليزر", "بشرة",
+                "barber", "haircut", "salon", "hairdresser", "makeup", "cosmetic", "perfume", "skincare", "spa", "massage",
+                "shampoo", "soap", "personal care"
+            ]
+        },
+        {
+            "name": "smoking",
+            "parent": null,
+            "terms": [
+                "سجاير", "سيجارة", "دخان", "شيشة", "معسل", "فيب",
+                "cigarette", "tobacco", "vape", "shisha", "smoking"
+            ]
+        },
+        {
+            "name": "entertainment",
+            "parent": null,
+            "terms": [
+                "ترفيه", "فسحة", "فسح", "خروجة", "خروجات", "تسلية", "نزهة",
+                "entertainment", "fun", "leisure", "outing", "hangout"
+            ]
+        },
+        {
+            "name": "outings",
+            "parent": "entertainment",
+            "terms": [
+                "سينما", "فيلم", "أفلام", "مسرح", "مسرحية", "حفلة", "حفلات", "كونسرت", "ملاهي", "بلايستيشن", "بلاي ستيشن",
+                "لعبة", "ألعاب", "جيمز", "بولينج",
+                "cinema", "movie", "theater", "theatre", "concert", "playstation", "xbox", "game", "gaming", "bowling",
+                "amusement park"
+            ]
+        },
+        {
+            "name": "subscriptions",
+            "parent": "entertainment",
+            "terms": [
+                "اشتراك", "اشتراكات", "نتفليكس", "شاهد", "سبوتيفاي", "أنغامي", "يوتيوب", "ديزني", "واتش ات", "اي كلاود",
+                "جوجل ون",
+                "subscription", "membership", "netflix", "shahid", "spotify", "anghami", "youtube", "disney", "osn", "icloud",
+                "google one", "chatgpt", "apple music", "amazon prime"
+            ]
+        },
+        {
+            "name": "travel",
+            "parent": "entertainment",
+            "terms": [
+                "سفر", "سفرية", "رحلة", "رحلات", "طيران", "طيارة", "فندق", "فنادق", "أوتيل", "مصيف", "ساحل", "شاليه", "عمرة",
+                "حج", "الحج", "تأشيرة", "سياحة",
+                "travel", "trip", "flight", "hotel", "airbnb", "booking", "vacation", "holiday", "tourism", "airline", "airfare",
+                "umrah", "hajj", "resort", "egyptair"
+            ]
+        },
+        {
+            "name": "family",
+            "parent": null,
+            "terms": [
+                "أسرة", "عائلة", "عيلة", "عائلي", "عائلية", "أهل",
+                "family"
+            ]
+        },
+        {
+            "name": "kids",
+            "parent": "family",
+            "terms": [
+                "أطفال", "طفل", "عيال", "أولاد", "ولاد", "ابني", "بنتي", "بيبي", "حفاضات", "بامبرز", "لعب", "جليسة",
+                "kid", "children", "child", "baby", "diaper", "toy", "babysitter", "daycare", "pampers"
+            ]
+        },
+        {
+            "name": "gifts",
+            "parent": null,
+            "terms": [
+                "هدية", "هدايا", "عيدية", "نقوط", "عيد ميلاد", "أفراح", "زفاف", "خطوبة", "مناسبة", "مناسبات", "ورد", "ورود",
+                "بوكيه", "باقة ورد",
+                "gift", "birthday", "wedding", "flower", "bouquet", "anniversary", "engagement"
+            ]
+        },
+        {
+            "name": "charity",
+            "parent": null,
+            "terms": [
+                "صدقة", "صدقات", "زكاة", "تبرع", "تبرعات", "خيرية", "جمعية خيرية", "كفالة", "يتيم", "أيتام", "مسجد", "أضحية",
+                "عقيقة", "فدية", "كفارة", "نذر", "بنك الطعام", "مصر الخير", "الأورمان", "57357",
+                "charity", "donation", "donate", "zakat", "sadaqah", "sadaqa", "mosque", "orphan"
+            ]
+        },
+        {
+            "name": "pets",
+            "parent": null,
+            "terms": [
+                "قطة", "قطط", "كلب", "كلاب", "حيوان أليف", "حيوانات أليفة", "أكل قطط", "أكل قطة", "أكل كلاب", "دراي فود",
+                "بيطري", "بيطرية", "دكتور بيطري", "عيادة بيطرية", "رمل قطط", "عصافير",
+                "pet", "cat", "dog", "vet", "veterinary", "pet food", "cat food", "dog food"
+            ]
+        },
+        {
+            "name": "income",
+            "parent": null,
+            "terms": [
+                "دخل", "إيراد", "إيرادات", "ربح", "أرباح", "مكسب",
+                "income", "earning", "revenue", "profit"
+            ]
+        },
+        {
+            "name": "salary",
+            "parent": "income",
+            "terms": [
+                "راتب", "رواتب", "راتبي", "مرتب", "مرتبات", "مرتبي", "قبض", "أجور", "ماهية", "معاش", "معاشات",
+                "salary", "salaries", "wage", "payroll", "paycheck", "pension", "stipend"
+            ]
+        },
+        {
+            "name": "bonus",
+            "parent": "income",
+            "terms": [
+                "مكافأة", "مكافآت", "بونص", "بونس", "حافز", "حوافز", "علاوة", "منحة", "أوفر تايم", "اوفرتايم",
+                "bonus", "bonuses", "incentive", "allowance", "overtime", "commission"
+            ]
+        },
+        {
+            "name": "freelance",
+            "parent": "income",
+            "terms": [
+                "عمل حر", "شغل حر", "فريلانس", "فري لانس", "فريلانسر", "مستقل", "مشروع", "مشاريع", "تصميم", "برمجة", "ترجمة",
+                "استشارات", "خمسات",
+                "freelance", "freelancer", "freelancing", "project", "gig", "consulting", "design", "upwork", "fiverr"
+            ]
+        },
+        {
+            "name": "investment_income",
+            "parent": "income",
+            "terms": [
+                "عائد", "عوائد", "توزيعات", "أرباح أسهم", "دخل استثمار", "ريع",
+                "dividend", "yield", "capital gains", "investment income"
+            ]
+        },
+        {
+            "name": "banking",
+            "parent": null,
+            "terms": [
+                "بنك", "بنوك", "بنكي", "بنكية", "مصرف", "مصرفي",
+                "bank", "banking", "cib", "qnb", "hsbc", "nbe"
+            ]
+        },
+        {
+            "name": "interest",
+            "parent": "banking",
+            "terms": [
+                "فائدة", "فوائد", "ربا",
+                "interest"
+            ]
+        },
+        {
+            "name": "transfers",
+            "parent": "banking",
+            "terms": [
+                "تحويل", "تحويلات", "حوالة", "حوالات", "انستاباي", "انستا باي", "فودافون كاش", "أورنج كاش", "اتصالات كاش",
+                "محفظة", "محافظ", "ويسترن يونيون", "فوري", "باي بال",
+                "transfer", "remittance", "wallet", "ewallet", "instapay", "western union", "fawry", "paypal"
+            ]
+        },
+        {
+            "name": "cash",
+            "parent": "banking",
+            "terms": [
+                "كاش", "نقد", "نقدي", "نقدية", "سحب", "إيداع", "صراف", "خزنة", "خزينة", "عهدة",
+                "cash", "atm", "withdrawal", "withdraw", "deposit"
+            ]
+        },
+        {
+            "name": "currency",
+            "parent": "banking",
+            "terms": [
+                "عملة", "عملات", "صرافة", "سعر الصرف", "دولار", "دولارات", "يورو", "ريال", "درهم", "دينار", "استرليني",
+                "currency", "currencies", "exchange", "forex", "fx", "dollar", "usd", "euro", "eur"
+            ]
+        },
+        {
+            "name": "credit_cards",
+            "parent": "banking",
+            "terms": [
+                "بطاقة", "بطاقات", "ائتمان", "ائتماني", "ائتمانية", "كريدت", "كريديت", "فيزا", "ماستر كارد", "ماستركارد",
+                "card", "credit card", "visa", "mastercard"
+            ]
+        },
+        {
+            "name": "fees",
+            "parent": null,
+            "terms": [
+                "رسوم", "عمولة", "عمولات", "غرامة", "غرامات", "مصاريف إدارية", "كشف حساب",
+                "fee", "charge", "penalty"
+            ]
+        },
+        {
+            "name": "debt",
+            "parent": null,
+            "terms": [
+                "دين", "ديون", "مديونية", "مستحقات",
+                "debt", "receivable", "payable", "owe", "owed"
+            ]
+        },
+        {
+            "name": "loans",
+            "parent": "debt",
+            "terms": [
+                "قرض", "قروض", "سلفة", "سلف", "استلاف", "تسليف", "تمويل",
+                "loan", "borrow", "borrowed", "lend", "lent", "lending", "mortgage"
+            ]
+        },
+        {
+            "name": "installments",
+            "parent": "debt",
+            "terms": [
+                "قسط", "أقساط", "تقسيط", "مقدم", "فاليو", "تابي",
+                "installment", "instalment", "down payment", "bnpl", "valu", "tabby", "souhoola"
+            ]
+        },
+        {
+            "name": "savings",
+            "parent": null,
+            "terms": [
+                "ادخار", "توفير", "تحويش", "حصالة", "مدخرات", "جمعية", "وديعة", "ودائع",
+                "saving", "emergency fund"
+            ]
+        },
+        {
+            "name": "investments",
+            "parent": null,
+            "terms": [
+                "استثمار", "استثمارات", "أسهم", "سهم", "بورصة", "سندات", "ذهب", "دهب", "سبيكة", "سبائك", "فضة", "عقار",
+                "عقارات", "كريبتو", "بيتكوين", "عملات رقمية", "شهادات", "أذون خزانة", "تداول", "ثاندر", "بينانس",
+                "investment", "invest", "stock", "share", "bond", "gold", "silver", "crypto", "bitcoin", "btc", "ethereum",
+                "mutual fund", "etf", "real estate", "property", "portfolio", "trading", "thndr", "binance"
+            ]
+        },
+        {
+            "name": "taxes",
+            "parent": null,
+            "terms": [
+                "ضريبة", "ضرائب", "ضريبي", "ضريبية", "قيمة مضافة", "جمارك", "جمرك", "دمغة", "حكومي", "حكومية", "شهر عقاري",
+                "سجل تجاري", "رخصة", "ترخيص", "تراخيص", "جوازات", "جواز سفر", "باسبور", "بطاقة رقم قومي", "رقم قومي",
+                "tax", "taxes", "vat", "customs", "government", "stamp duty", "license", "licence", "permit", "passport"
+            ]
+        },
+        {
+            "name": "insurance",
+            "parent": null,
+            "terms": [
+                "تأمين", "تأمينات", "بوليصة",
+                "insurance"
+            ]
+        },
+        {
+            "name": "business",
+            "parent": null,
+            "terms": [
+                "شركة", "شركات", "بيزنس", "تجارة", "تجاري", "تجارية", "تشغيل", "تشغيلي", "تشغيلية",
+                "business", "company", "commercial", "operating", "operation", "operational"
+            ]
+        },
+        {
+            "name": "sales",
+            "parent": "business",
+            "terms": [
+                "مبيعات", "بيع", "مبيع", "زبون", "زبائن", "عميل", "عملاء", "فاتورة مبيعات", "طلبية", "طلبيات", "مردودات",
+                "مرتجع", "مرتجعات",
+                "sale", "customer", "client", "invoice"
+            ]
+        },
+        {
+            "name": "suppliers",
+            "parent": "business",
+            "terms": [
+                "مورد", "موردين", "فاتورة مشتريات", "فاتورة مورد", "بضاعة", "بضائع", "مخزون", "مخزن", "جملة", "خامات", "خامة",
+                "مواد خام", "توريد", "توريدات",
+                "supplier", "vendor", "inventory", "wholesale", "raw material", "procurement", "merchandise", "cogs", "cost of goods"
+            ]
+        },
+        {
+            "name": "marketing",
+            "parent": "business",
+            "terms": [
+                "إعلان", "إعلانات", "تسويق", "دعاية", "حملة", "ممول", "فيسبوك", "انستجرام", "تيك توك",
+                "ads", "advertising", "marketing", "campaign", "sponsored", "promotion", "facebook", "instagram", "tiktok"
+            ]
+        },
+        {
+            "name": "office",
+            "parent": "business",
+            "terms": [
+                "أدوات مكتبية", "مستلزمات مكتبية", "ورق", "حبر", "طابعة", "طباعة", "برنامج", "برامج", "سوفت وير", "سوفتوير",
+                "استضافة", "دومين", "سيرفر", "هوستنج",
+                "software", "hosting", "domain", "server", "saas", "office supplies", "printer", "printing", "ink", "paper"
+            ]
+        },
+        {
+            "name": "shipping",
+            "parent": "business",
+            "terms": [
+                "شحنة", "شحنات", "شحن بضاعة", "مصاريف شحن", "بوسطة", "ارامكس", "نولون",
+                "shipping", "shipment", "courier", "freight", "bosta", "aramex", "dhl", "fedex"
+            ]
+        }
+    ]
+}

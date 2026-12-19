@@ -1,0 +1,704 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Support\\Finance\\PaymentAllocator::allocate and ::forgive",
+    "notes": "allocate: oldest installment first, interest before principal. forgive: principal from the newest installment back; an installment whose remaining principal is fully forgiven also waives its remaining interest. Refusals are {type: validation, fields: [amount]}.",
+    "vectors": [
+        {
+            "name": "interest-only-partial",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 600,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "principal_minor": 0,
+                    "interest_minor": 600
+                }
+            ]
+        },
+        {
+            "name": "interest-then-principal-partial",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 20000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "principal_minor": 19000,
+                    "interest_minor": 1000
+                }
+            ]
+        },
+        {
+            "name": "exact-first-installment",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 34333,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                }
+            ]
+        },
+        {
+            "name": "advance-into-second",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 50000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                },
+                {
+                    "sequence": 2,
+                    "principal_minor": 14667,
+                    "interest_minor": 1000
+                }
+            ]
+        },
+        {
+            "name": "full-remaining",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 103001,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                },
+                {
+                    "sequence": 2,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                },
+                {
+                    "sequence": 3,
+                    "principal_minor": 33334,
+                    "interest_minor": 1001
+                }
+            ]
+        },
+        {
+            "name": "after-earlier-payments",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 45000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 50000,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 50000,
+                        "interest_minor": 0
+                    },
+                    {
+                        "paid_principal_minor": 10000,
+                        "paid_interest_minor": 2500,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 50000,
+                        "interest_minor": 2500
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 5000,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 50000,
+                        "interest_minor": 2500
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 2,
+                    "principal_minor": 40000,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "principal_minor": 2500,
+                    "interest_minor": 2500
+                }
+            ]
+        },
+        {
+            "name": "refused-over-remaining",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 103002,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "error": {
+                "type": "validation",
+                "fields": [
+                    "amount"
+                ]
+            }
+        },
+        {
+            "name": "refused-zero",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 0,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "error": {
+                "type": "validation",
+                "fields": [
+                    "amount"
+                ]
+            }
+        },
+        {
+            "name": "refused-negative",
+            "operation": "allocate",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": -1,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "error": {
+                "type": "validation",
+                "fields": [
+                    "amount"
+                ]
+            }
+        },
+        {
+            "name": "newest-first-partial",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 10000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 3,
+                    "principal_minor": 10000,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "whole-last-installment-waives-its-interest",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 33334,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 3,
+                    "principal_minor": 33334,
+                    "interest_minor": 1001
+                }
+            ]
+        },
+        {
+            "name": "into-second-installment",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 40000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 3,
+                    "principal_minor": 33334,
+                    "interest_minor": 1001
+                },
+                {
+                    "sequence": 2,
+                    "principal_minor": 6666,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "all-principal",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 100000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 3,
+                    "principal_minor": 33334,
+                    "interest_minor": 1001
+                },
+                {
+                    "sequence": 2,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                },
+                {
+                    "sequence": 1,
+                    "principal_minor": 33333,
+                    "interest_minor": 1000
+                }
+            ]
+        },
+        {
+            "name": "after-earlier-payments",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 60000,
+                "installments": [
+                    {
+                        "paid_principal_minor": 50000,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 50000,
+                        "interest_minor": 0
+                    },
+                    {
+                        "paid_principal_minor": 10000,
+                        "paid_interest_minor": 2500,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 50000,
+                        "interest_minor": 2500
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 5000,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 50000,
+                        "interest_minor": 2500
+                    }
+                ]
+            },
+            "output": [
+                {
+                    "sequence": 3,
+                    "principal_minor": 45000,
+                    "interest_minor": 2500
+                },
+                {
+                    "sequence": 2,
+                    "principal_minor": 15000,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "refused-over-remaining-principal",
+            "operation": "forgive",
+            "input": {
+                "currency": "EGP",
+                "amount_minor": 100001,
+                "installments": [
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 1,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 2,
+                        "principal_minor": 33333,
+                        "interest_minor": 1000
+                    },
+                    {
+                        "paid_principal_minor": 0,
+                        "paid_interest_minor": 0,
+                        "forgiven_minor": 0,
+                        "forgiven_interest_minor": 0,
+                        "sequence": 3,
+                        "principal_minor": 33334,
+                        "interest_minor": 1001
+                    }
+                ]
+            },
+            "error": {
+                "type": "validation",
+                "fields": [
+                    "amount"
+                ]
+            }
+        }
+    ]
+}

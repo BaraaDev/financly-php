@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'main' => 'Main navigation',
+    'open_menu' => 'Open menu',
+    'overview' => 'Overview',
+    'home' => 'Home',
+    'parties' => 'People & organizations',
+    'accounting' => 'Accounting',
+    'ledger_entries' => 'Journal entries',
+    'trial_balance' => 'Trial balance',
+    'chart_of_accounts' => 'Chart of accounts',
+    'periods' => 'Financial periods',
+    'admin' => 'Admin',
+    'members' => 'Members & permissions',
+    'exchange_rates' => 'Exchange rates',
+    'audit' => 'Change history',
+    'settings' => 'Settings',
+    'transactions' => 'Transactions',
+    'debts' => 'Debts',
+    'accounts' => 'Accounts',
+    'categories' => 'Categories',
+    'tabs' => 'Tabs',
+    'menu' => 'Menu',
+    'close_menu' => 'Close menu',
+];

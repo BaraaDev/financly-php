@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'repeat' => 'Repeat',
+    'repeat_toggle' => 'Repeat this transaction',
+    'frequency' => 'Every',
+    'interval' => 'How often',
+    'end' => 'Ends',
+    'ends_on' => 'Until',
+    'max_occurrences' => 'Number of times',
+    'mode' => 'When it is due',
+    'panel_title' => 'Upcoming and waiting',
+    'waiting_title' => 'Waiting for you',
+    'rules_title' => 'Recurring transactions',
+    'due_on' => 'Due :date',
+    'next_on' => 'Next :date',
+    'approve' => 'Confirm',
+    'edit_approve' => 'Edit and confirm',
+    'skip' => 'Skip',
+    'pause' => 'Pause',
+    'resume' => 'Resume',
+    'stop' => 'End',
+    'paused' => 'Paused',
+    'finished' => 'Ended',
+    'approved' => ':description recorded',
+    'skipped' => ':description skipped',
+    'every' => ':frequency',
+    'every_n' => 'Every :n · :frequency',
+    'pause_reasons' => [
+        'account_archived' => 'The account is archived. Restore it or change the rule to resume.',
+        'category_archived' => 'The category is archived. Restore it or change the rule to resume.',
+        'user' => 'You paused it.',
+    ],
+    'errors' => [
+        'still_blocked' => 'Cannot resume: :reason',
+        'not_waiting' => 'This entry is no longer waiting.',
+    ],
+];

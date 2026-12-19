@@ -1,0 +1,5186 @@
+{
+    "generated_by": "tests/Contract/ExportGoldenVectorsTest.php",
+    "source": "PHP edition (reference)",
+    "function": "App\\Support\\Finance\\DebtSchedule::generate",
+    "notes": "Remainders go on the last installment. A null frequency is treated as monthly. Errors are {type: InvalidArgumentException}.",
+    "vectors": [
+        {
+            "name": "weekly-none-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "weekly-simple-yearly-12-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 83333,
+                    "interest_minor": 2307
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 83337,
+                    "interest_minor": 2315
+                }
+            ]
+        },
+        {
+            "name": "weekly-simple-monthly-1.5-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "monthly",
+                    "rate_percent": "1.5",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 83333,
+                    "interest_minor": 3461
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 83337,
+                    "interest_minor": 3467
+                }
+            ]
+        },
+        {
+            "name": "weekly-reducing-yearly-18-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "18",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 81758,
+                    "interest_minor": 3462
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 82041,
+                    "interest_minor": 3179
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 82325,
+                    "interest_minor": 2895
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 82610,
+                    "interest_minor": 2610
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 82896,
+                    "interest_minor": 2324
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83183,
+                    "interest_minor": 2037
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83471,
+                    "interest_minor": 1749
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83760,
+                    "interest_minor": 1460
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 84050,
+                    "interest_minor": 1170
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 84341,
+                    "interest_minor": 879
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 84633,
+                    "interest_minor": 587
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 84932,
+                    "interest_minor": 294
+                }
+            ]
+        },
+        {
+            "name": "weekly-reducing-monthly-2-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "monthly",
+                    "rate_percent": "2",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 81239,
+                    "interest_minor": 4615
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 81614,
+                    "interest_minor": 4240
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 81990,
+                    "interest_minor": 3864
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 82369,
+                    "interest_minor": 3485
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 82749,
+                    "interest_minor": 3105
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83131,
+                    "interest_minor": 2723
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83514,
+                    "interest_minor": 2340
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83900,
+                    "interest_minor": 1954
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 84287,
+                    "interest_minor": 1567
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 84676,
+                    "interest_minor": 1178
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 85067,
+                    "interest_minor": 787
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 85464,
+                    "interest_minor": 394
+                }
+            ]
+        },
+        {
+            "name": "weekly-reducing-zero-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "0",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "weekly-fixed-5001-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "weekly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 5001
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-02-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-03-07",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-03-14",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-03-21",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-04-04",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-04-11",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-04-18",
+                    "principal_minor": 83337,
+                    "interest_minor": 425
+                }
+            ]
+        },
+        {
+            "name": "monthly-none-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "monthly-simple-yearly-12-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 10000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 10000
+                }
+            ]
+        },
+        {
+            "name": "monthly-simple-monthly-1.5-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "monthly",
+                    "rate_percent": "1.5",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 15000
+                }
+            ]
+        },
+        {
+            "name": "monthly-reducing-yearly-18-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "18",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 76680,
+                    "interest_minor": 15000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 77830,
+                    "interest_minor": 13850
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 78998,
+                    "interest_minor": 12682
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 80183,
+                    "interest_minor": 11497
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 81385,
+                    "interest_minor": 10295
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 82606,
+                    "interest_minor": 9074
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83845,
+                    "interest_minor": 7835
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 85103,
+                    "interest_minor": 6577
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 86379,
+                    "interest_minor": 5301
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 87675,
+                    "interest_minor": 4005
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 88990,
+                    "interest_minor": 2690
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 90326,
+                    "interest_minor": 1355
+                }
+            ]
+        },
+        {
+            "name": "monthly-reducing-monthly-2-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "monthly",
+                    "rate_percent": "2",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 74560,
+                    "interest_minor": 20000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 76051,
+                    "interest_minor": 18509
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 77572,
+                    "interest_minor": 16988
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 79124,
+                    "interest_minor": 15436
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 80706,
+                    "interest_minor": 13854
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 82320,
+                    "interest_minor": 12240
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83967,
+                    "interest_minor": 10593
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 85646,
+                    "interest_minor": 8914
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 87359,
+                    "interest_minor": 7201
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 89106,
+                    "interest_minor": 5454
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 90888,
+                    "interest_minor": 3672
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 92701,
+                    "interest_minor": 1854
+                }
+            ]
+        },
+        {
+            "name": "monthly-reducing-zero-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "0",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "monthly-fixed-5001-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 5001
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2026-12-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 425
+                }
+            ]
+        },
+        {
+            "name": "quarterly-none-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "quarterly-simple-yearly-12-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 30000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 30000
+                }
+            ]
+        },
+        {
+            "name": "quarterly-simple-monthly-1.5-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "monthly",
+                    "rate_percent": "1.5",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 45000
+                }
+            ]
+        },
+        {
+            "name": "quarterly-reducing-yearly-18-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "18",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 64666,
+                    "interest_minor": 45000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 67576,
+                    "interest_minor": 42090
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 70617,
+                    "interest_minor": 39049
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 73795,
+                    "interest_minor": 35871
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 77115,
+                    "interest_minor": 32551
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 80586,
+                    "interest_minor": 29080
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 84212,
+                    "interest_minor": 25454
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 88002,
+                    "interest_minor": 21664
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 91962,
+                    "interest_minor": 17704
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 96100,
+                    "interest_minor": 13566
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 100424,
+                    "interest_minor": 9242
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 104945,
+                    "interest_minor": 4723
+                }
+            ]
+        },
+        {
+            "name": "quarterly-reducing-monthly-2-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "monthly",
+                    "rate_percent": "2",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 59277,
+                    "interest_minor": 60000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 62834,
+                    "interest_minor": 56443
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 66604,
+                    "interest_minor": 52673
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 70600,
+                    "interest_minor": 48677
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 74836,
+                    "interest_minor": 44441
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 79326,
+                    "interest_minor": 39951
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 84086,
+                    "interest_minor": 35191
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 89131,
+                    "interest_minor": 30146
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 94479,
+                    "interest_minor": 24798
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 100147,
+                    "interest_minor": 19130
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 106156,
+                    "interest_minor": 13121
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 112524,
+                    "interest_minor": 6751
+                }
+            ]
+        },
+        {
+            "name": "quarterly-reducing-zero-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "0",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "quarterly-fixed-5001-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "quarterly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 5001
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2027-10-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2028-04-30",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2028-07-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2028-10-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 425
+                }
+            ]
+        },
+        {
+            "name": "yearly-none-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "yearly-simple-yearly-12-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 120000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 120000
+                }
+            ]
+        },
+        {
+            "name": "yearly-simple-monthly-1.5-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "monthly",
+                    "rate_percent": "1.5",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 180000
+                }
+            ]
+        },
+        {
+            "name": "yearly-reducing-yearly-18-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "18",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 28628,
+                    "interest_minor": 180000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 33781,
+                    "interest_minor": 174847
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 39862,
+                    "interest_minor": 168766
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 47037,
+                    "interest_minor": 161591
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 55503,
+                    "interest_minor": 153125
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 65494,
+                    "interest_minor": 143134
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 77283,
+                    "interest_minor": 131345
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 91194,
+                    "interest_minor": 117434
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 107609,
+                    "interest_minor": 101019
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 126978,
+                    "interest_minor": 81650
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 149834,
+                    "interest_minor": 58794
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 176797,
+                    "interest_minor": 31823
+                }
+            ]
+        },
+        {
+            "name": "yearly-reducing-monthly-2-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "monthly",
+                    "rate_percent": "2",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 19648,
+                    "interest_minor": 240000
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 24364,
+                    "interest_minor": 235284
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 30211,
+                    "interest_minor": 229437
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 37462,
+                    "interest_minor": 222186
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 46452,
+                    "interest_minor": 213196
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 57601,
+                    "interest_minor": 202047
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 71425,
+                    "interest_minor": 188223
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 88567,
+                    "interest_minor": 171081
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 109823,
+                    "interest_minor": 149825
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 136181,
+                    "interest_minor": 123467
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 168864,
+                    "interest_minor": 90784
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 209402,
+                    "interest_minor": 50256
+                }
+            ]
+        },
+        {
+            "name": "yearly-reducing-zero-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "0",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "yearly-fixed-5001-1000000-EGP-x12",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "EGP",
+                "count": 12,
+                "frequency": "yearly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 5001
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2028-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2029-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2030-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2031-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2032-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2033-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2034-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2035-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2036-01-31",
+                    "principal_minor": 83333,
+                    "interest_minor": 416
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2037-01-31",
+                    "principal_minor": 83337,
+                    "interest_minor": 425
+                }
+            ]
+        },
+        {
+            "name": "uneven-100000-x3",
+            "input": {
+                "principal_minor": 100000,
+                "currency": "EGP",
+                "count": 3,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 33333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 33333,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 33334,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "uneven-1000-x7-weekly",
+            "input": {
+                "principal_minor": 1000,
+                "currency": "EGP",
+                "count": 7,
+                "frequency": "weekly",
+                "first_due_on": "2026-12-28",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-12-28",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-01-04",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2027-01-11",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2027-01-18",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-01-25",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2027-02-01",
+                    "principal_minor": 142,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2027-02-08",
+                    "principal_minor": 148,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "uneven-interest-fixed-1000-x3",
+            "input": {
+                "principal_minor": 100000,
+                "currency": "EGP",
+                "count": 3,
+                "frequency": "monthly",
+                "first_due_on": "2026-03-31",
+                "interest": {
+                    "model": "fixed_amount",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": 1000
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 33333,
+                    "interest_minor": 333
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 33333,
+                    "interest_minor": 333
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 33334,
+                    "interest_minor": 334
+                }
+            ]
+        },
+        {
+            "name": "single-installment-no-frequency",
+            "input": {
+                "principal_minor": 250075,
+                "currency": "EGP",
+                "count": 1,
+                "frequency": null,
+                "first_due_on": "2026-05-15",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-05-15",
+                    "principal_minor": 250075,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "single-installment-simple",
+            "input": {
+                "principal_minor": 250075,
+                "currency": "EGP",
+                "count": 1,
+                "frequency": null,
+                "first_due_on": "2026-05-15",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "12",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-05-15",
+                    "principal_minor": 250075,
+                    "interest_minor": 2501
+                }
+            ]
+        },
+        {
+            "name": "leap-day-yearly",
+            "input": {
+                "principal_minor": 999999,
+                "currency": "EGP",
+                "count": 4,
+                "frequency": "yearly",
+                "first_due_on": "2024-02-29",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2024-02-29",
+                    "principal_minor": 249999,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2025-02-28",
+                    "principal_minor": 249999,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 249999,
+                    "interest_minor": 0
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2027-02-28",
+                    "principal_minor": 250002,
+                    "interest_minor": 0
+                }
+            ]
+        },
+        {
+            "name": "quarterly-month-end",
+            "input": {
+                "principal_minor": 1000001,
+                "currency": "EGP",
+                "count": 5,
+                "frequency": "quarterly",
+                "first_due_on": "2026-11-30",
+                "interest": {
+                    "model": "rate",
+                    "method": "simple",
+                    "rate_period": "yearly",
+                    "rate_percent": "7.25",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-11-30",
+                    "principal_minor": 200000,
+                    "interest_minor": 18125
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2027-02-28",
+                    "principal_minor": 200000,
+                    "interest_minor": 18125
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2027-05-30",
+                    "principal_minor": 200000,
+                    "interest_minor": 18125
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2027-08-30",
+                    "principal_minor": 200000,
+                    "interest_minor": 18125
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2027-11-30",
+                    "principal_minor": 200001,
+                    "interest_minor": 18125
+                }
+            ]
+        },
+        {
+            "name": "jpy-zero-decimals",
+            "input": {
+                "principal_minor": 1000000,
+                "currency": "JPY",
+                "count": 7,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "3",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 141789,
+                    "interest_minor": 2500
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 142143,
+                    "interest_minor": 2146
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 142499,
+                    "interest_minor": 1790
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 142855,
+                    "interest_minor": 1434
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 143212,
+                    "interest_minor": 1077
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 143570,
+                    "interest_minor": 719
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 143932,
+                    "interest_minor": 360
+                }
+            ]
+        },
+        {
+            "name": "kwd-three-decimals",
+            "input": {
+                "principal_minor": 1234567,
+                "currency": "KWD",
+                "count": 9,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "5.5",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-01-31",
+                    "principal_minor": 134679,
+                    "interest_minor": 5658
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 135296,
+                    "interest_minor": 5041
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-03-31",
+                    "principal_minor": 135916,
+                    "interest_minor": 4421
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-04-30",
+                    "principal_minor": 136539,
+                    "interest_minor": 3798
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-05-31",
+                    "principal_minor": 137165,
+                    "interest_minor": 3172
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-06-30",
+                    "principal_minor": 137793,
+                    "interest_minor": 2544
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-07-31",
+                    "principal_minor": 138425,
+                    "interest_minor": 1912
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-08-31",
+                    "principal_minor": 139059,
+                    "interest_minor": 1278
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-09-30",
+                    "principal_minor": 139695,
+                    "interest_minor": 640
+                }
+            ]
+        },
+        {
+            "name": "reducing-long-360",
+            "input": {
+                "principal_minor": 150000000,
+                "currency": "EGP",
+                "count": 360,
+                "frequency": "monthly",
+                "first_due_on": "2026-02-28",
+                "interest": {
+                    "model": "rate",
+                    "method": "reducing_balance",
+                    "rate_period": "yearly",
+                    "rate_percent": "9.75",
+                    "fixed_amount_minor": null
+                }
+            },
+            "output": [
+                {
+                    "sequence": 1,
+                    "due_on": "2026-02-28",
+                    "principal_minor": 69982,
+                    "interest_minor": 1218750
+                },
+                {
+                    "sequence": 2,
+                    "due_on": "2026-03-28",
+                    "principal_minor": 70551,
+                    "interest_minor": 1218181
+                },
+                {
+                    "sequence": 3,
+                    "due_on": "2026-04-28",
+                    "principal_minor": 71124,
+                    "interest_minor": 1217608
+                },
+                {
+                    "sequence": 4,
+                    "due_on": "2026-05-28",
+                    "principal_minor": 71702,
+                    "interest_minor": 1217030
+                },
+                {
+                    "sequence": 5,
+                    "due_on": "2026-06-28",
+                    "principal_minor": 72284,
+                    "interest_minor": 1216448
+                },
+                {
+                    "sequence": 6,
+                    "due_on": "2026-07-28",
+                    "principal_minor": 72872,
+                    "interest_minor": 1215860
+                },
+                {
+                    "sequence": 7,
+                    "due_on": "2026-08-28",
+                    "principal_minor": 73464,
+                    "interest_minor": 1215268
+                },
+                {
+                    "sequence": 8,
+                    "due_on": "2026-09-28",
+                    "principal_minor": 74061,
+                    "interest_minor": 1214671
+                },
+                {
+                    "sequence": 9,
+                    "due_on": "2026-10-28",
+                    "principal_minor": 74662,
+                    "interest_minor": 1214070
+                },
+                {
+                    "sequence": 10,
+                    "due_on": "2026-11-28",
+                    "principal_minor": 75269,
+                    "interest_minor": 1213463
+                },
+                {
+                    "sequence": 11,
+                    "due_on": "2026-12-28",
+                    "principal_minor": 75881,
+                    "interest_minor": 1212851
+                },
+                {
+                    "sequence": 12,
+                    "due_on": "2027-01-28",
+                    "principal_minor": 76497,
+                    "interest_minor": 1212235
+                },
+                {
+                    "sequence": 13,
+                    "due_on": "2027-02-28",
+                    "principal_minor": 77119,
+                    "interest_minor": 1211613
+                },
+                {
+                    "sequence": 14,
+                    "due_on": "2027-03-28",
+                    "principal_minor": 77745,
+                    "interest_minor": 1210987
+                },
+                {
+                    "sequence": 15,
+                    "due_on": "2027-04-28",
+                    "principal_minor": 78377,
+                    "interest_minor": 1210355
+                },
+                {
+                    "sequence": 16,
+                    "due_on": "2027-05-28",
+                    "principal_minor": 79014,
+                    "interest_minor": 1209718
+                },
+                {
+                    "sequence": 17,
+                    "due_on": "2027-06-28",
+                    "principal_minor": 79656,
+                    "interest_minor": 1209076
+                },
+                {
+                    "sequence": 18,
+                    "due_on": "2027-07-28",
+                    "principal_minor": 80303,
+                    "interest_minor": 1208429
+                },
+                {
+                    "sequence": 19,
+                    "due_on": "2027-08-28",
+                    "principal_minor": 80955,
+                    "interest_minor": 1207777
+                },
+                {
+                    "sequence": 20,
+                    "due_on": "2027-09-28",
+                    "principal_minor": 81613,
+                    "interest_minor": 1207119
+                },
+                {
+                    "sequence": 21,
+                    "due_on": "2027-10-28",
+                    "principal_minor": 82276,
+                    "interest_minor": 1206456
+                },
+                {
+                    "sequence": 22,
+                    "due_on": "2027-11-28",
+                    "principal_minor": 82945,
+                    "interest_minor": 1205787
+                },
+                {
+                    "sequence": 23,
+                    "due_on": "2027-12-28",
+                    "principal_minor": 83619,
+                    "interest_minor": 1205113
+                },
+                {
+                    "sequence": 24,
+                    "due_on": "2028-01-28",
+                    "principal_minor": 84298,
+                    "interest_minor": 1204434
+                },
+                {
+                    "sequence": 25,
+                    "due_on": "2028-02-28",
+                    "principal_minor": 84983,
+                    "interest_minor": 1203749
+                },
+                {
+                    "sequence": 26,
+                    "due_on": "2028-03-28",
+                    "principal_minor": 85673,
+                    "interest_minor": 1203059
+                },
+                {
+                    "sequence": 27,
+                    "due_on": "2028-04-28",
+                    "principal_minor": 86370,
+                    "interest_minor": 1202362
+                },
+                {
+                    "sequence": 28,
+                    "due_on": "2028-05-28",
+                    "principal_minor": 87071,
+                    "interest_minor": 1201661
+                },
+                {
+                    "sequence": 29,
+                    "due_on": "2028-06-28",
+                    "principal_minor": 87779,
+                    "interest_minor": 1200953
+                },
+                {
+                    "sequence": 30,
+                    "due_on": "2028-07-28",
+                    "principal_minor": 88492,
+                    "interest_minor": 1200240
+                },
+                {
+                    "sequence": 31,
+                    "due_on": "2028-08-28",
+                    "principal_minor": 89211,
+                    "interest_minor": 1199521
+                },
+                {
+                    "sequence": 32,
+                    "due_on": "2028-09-28",
+                    "principal_minor": 89936,
+                    "interest_minor": 1198796
+                },
+                {
+                    "sequence": 33,
+                    "due_on": "2028-10-28",
+                    "principal_minor": 90666,
+                    "interest_minor": 1198066
+                },
+                {
+                    "sequence": 34,
+                    "due_on": "2028-11-28",
+                    "principal_minor": 91403,
+                    "interest_minor": 1197329
+                },
+                {
+                    "sequence": 35,
+                    "due_on": "2028-12-28",
+                    "principal_minor": 92146,
+                    "interest_minor": 1196586
+                },
+                {
+                    "sequence": 36,
+                    "due_on": "2029-01-28",
+                    "principal_minor": 92894,
+                    "interest_minor": 1195838
+                },
+                {
+                    "sequence": 37,
+                    "due_on": "2029-02-28",
+                    "principal_minor": 93649,
+                    "interest_minor": 1195083
+                },
+                {
+                    "sequence": 38,
+                    "due_on": "2029-03-28",
+                    "principal_minor": 94410,
+                    "interest_minor": 1194322
+                },
+                {
+                    "sequence": 39,
+                    "due_on": "2029-04-28",
+                    "principal_minor": 95177,
+                    "interest_minor": 1193555
+                },
+                {
+                    "sequence": 40,
+                    "due_on": "2029-05-28",
+                    "principal_minor": 95951,
+                    "interest_minor": 1192781
+                },
+                {
+                    "sequence": 41,
+                    "due_on": "2029-06-28",
+                    "principal_minor": 96730,
+                    "interest_minor": 1192002
+                },
+                {
+                    "sequence": 42,
+                    "due_on": "2029-07-28",
+                    "principal_minor": 97516,
+                    "interest_minor": 1191216
+                },
+                {
+                    "sequence": 43,
+                    "due_on": "2029-08-28",
+                    "principal_minor": 98308,
+                    "interest_minor": 1190424
+                },
+                {
+                    "sequence": 44,
+                    "due_on": "2029-09-28",
+                    "principal_minor": 99107,
+                    "interest_minor": 1189625
+                },
+                {
+                    "sequence": 45,
+                    "due_on": "2029-10-28",
+                    "principal_minor": 99912,
+                    "interest_minor": 1188820
+                },
+                {
+                    "sequence": 46,
+                    "due_on": "2029-11-28",
+                    "principal_minor": 100724,
+                    "interest_minor": 1188008
+                },
+                {
+                    "sequence": 47,
+                    "due_on": "2029-12-28",
+                    "principal_minor": 101543,
+                    "interest_minor": 1187189
+                },
+                {
+                    "sequence": 48,
+                    "due_on": "2030-01-28",
+                    "principal_minor": 102368,
+                    "interest_minor": 1186364
+                },
+                {
+                    "sequence": 49,
+                    "due_on": "2030-02-28",
+                    "principal_minor": 103199,
+                    "interest_minor": 1185533
+                },
+                {
+                    "sequence": 50,
+                    "due_on": "2030-03-28",
+                    "principal_minor": 104038,
+                    "interest_minor": 1184694
+                },
+                {
+                    "sequence": 51,
+                    "due_on": "2030-04-28",
+                    "principal_minor": 104883,
+                    "interest_minor": 1183849
+                },
+                {
+                    "sequence": 52,
+                    "due_on": "2030-05-28",
+                    "principal_minor": 105735,
+                    "interest_minor": 1182997
+                },
+                {
+                    "sequence": 53,
+                    "due_on": "2030-06-28",
+                    "principal_minor": 106594,
+                    "interest_minor": 1182138
+                },
+                {
+                    "sequence": 54,
+                    "due_on": "2030-07-28",
+                    "principal_minor": 107460,
+                    "interest_minor": 1181272
+                },
+                {
+                    "sequence": 55,
+                    "due_on": "2030-08-28",
+                    "principal_minor": 108334,
+                    "interest_minor": 1180398
+                },
+                {
+                    "sequence": 56,
+                    "due_on": "2030-09-28",
+                    "principal_minor": 109214,
+                    "interest_minor": 1179518
+                },
+                {
+                    "sequence": 57,
+                    "due_on": "2030-10-28",
+                    "principal_minor": 110101,
+                    "interest_minor": 1178631
+                },
+                {
+                    "sequence": 58,
+                    "due_on": "2030-11-28",
+                    "principal_minor": 110996,
+                    "interest_minor": 1177736
+                },
+                {
+                    "sequence": 59,
+                    "due_on": "2030-12-28",
+                    "principal_minor": 111898,
+                    "interest_minor": 1176834
+                },
+                {
+                    "sequence": 60,
+                    "due_on": "2031-01-28",
+                    "principal_minor": 112807,
+                    "interest_minor": 1175925
+                },
+                {
+                    "sequence": 61,
+                    "due_on": "2031-02-28",
+                    "principal_minor": 113723,
+                    "interest_minor": 1175009
+                },
+                {
+                    "sequence": 62,
+                    "due_on": "2031-03-28",
+                    "principal_minor": 114647,
+                    "interest_minor": 1174085
+                },
+                {
+                    "sequence": 63,
+                    "due_on": "2031-04-28",
+                    "principal_minor": 115579,
+                    "interest_minor": 1173153
+                },
+                {
+                    "sequence": 64,
+                    "due_on": "2031-05-28",
+                    "principal_minor": 116518,
+                    "interest_minor": 1172214
+                },
+                {
+                    "sequence": 65,
+                    "due_on": "2031-06-28",
+                    "principal_minor": 117465,
+                    "interest_minor": 1171267
+                },
+                {
+                    "sequence": 66,
+                    "due_on": "2031-07-28",
+                    "principal_minor": 118419,
+                    "interest_minor": 1170313
+                },
+                {
+                    "sequence": 67,
+                    "due_on": "2031-08-28",
+                    "principal_minor": 119381,
+                    "interest_minor": 1169351
+                },
+                {
+                    "sequence": 68,
+                    "due_on": "2031-09-28",
+                    "principal_minor": 120351,
+                    "interest_minor": 1168381
+                },
+                {
+                    "sequence": 69,
+                    "due_on": "2031-10-28",
+                    "principal_minor": 121329,
+                    "interest_minor": 1167403
+                },
+                {
+                    "sequence": 70,
+                    "due_on": "2031-11-28",
+                    "principal_minor": 122315,
+                    "interest_minor": 1166417
+                },
+                {
+                    "sequence": 71,
+                    "due_on": "2031-12-28",
+                    "principal_minor": 123309,
+                    "interest_minor": 1165423
+                },
+                {
+                    "sequence": 72,
+                    "due_on": "2032-01-28",
+                    "principal_minor": 124310,
+                    "interest_minor": 1164422
+                },
+                {
+                    "sequence": 73,
+                    "due_on": "2032-02-28",
+                    "principal_minor": 125321,
+                    "interest_minor": 1163411
+                },
+                {
+                    "sequence": 74,
+                    "due_on": "2032-03-28",
+                    "principal_minor": 126339,
+                    "interest_minor": 1162393
+                },
+                {
+                    "sequence": 75,
+                    "due_on": "2032-04-28",
+                    "principal_minor": 127365,
+                    "interest_minor": 1161367
+                },
+                {
+                    "sequence": 76,
+                    "due_on": "2032-05-28",
+                    "principal_minor": 128400,
+                    "interest_minor": 1160332
+                },
+                {
+                    "sequence": 77,
+                    "due_on": "2032-06-28",
+                    "principal_minor": 129443,
+                    "interest_minor": 1159289
+                },
+                {
+                    "sequence": 78,
+                    "due_on": "2032-07-28",
+                    "principal_minor": 130495,
+                    "interest_minor": 1158237
+                },
+                {
+                    "sequence": 79,
+                    "due_on": "2032-08-28",
+                    "principal_minor": 131555,
+                    "interest_minor": 1157177
+                },
+                {
+                    "sequence": 80,
+                    "due_on": "2032-09-28",
+                    "principal_minor": 132624,
+                    "interest_minor": 1156108
+                },
+                {
+                    "sequence": 81,
+                    "due_on": "2032-10-28",
+                    "principal_minor": 133702,
+                    "interest_minor": 1155030
+                },
+                {
+                    "sequence": 82,
+                    "due_on": "2032-11-28",
+                    "principal_minor": 134788,
+                    "interest_minor": 1153944
+                },
+                {
+                    "sequence": 83,
+                    "due_on": "2032-12-28",
+                    "principal_minor": 135883,
+                    "interest_minor": 1152849
+                },
+                {
+                    "sequence": 84,
+                    "due_on": "2033-01-28",
+                    "principal_minor": 136987,
+                    "interest_minor": 1151745
+                },
+                {
+                    "sequence": 85,
+                    "due_on": "2033-02-28",
+                    "principal_minor": 138100,
+                    "interest_minor": 1150632
+                },
+                {
+                    "sequence": 86,
+                    "due_on": "2033-03-28",
+                    "principal_minor": 139222,
+                    "interest_minor": 1149510
+                },
+                {
+                    "sequence": 87,
+                    "due_on": "2033-04-28",
+                    "principal_minor": 140354,
+                    "interest_minor": 1148378
+                },
+                {
+                    "sequence": 88,
+                    "due_on": "2033-05-28",
+                    "principal_minor": 141494,
+                    "interest_minor": 1147238
+                },
+                {
+                    "sequence": 89,
+                    "due_on": "2033-06-28",
+                    "principal_minor": 142644,
+                    "interest_minor": 1146088
+                },
+                {
+                    "sequence": 90,
+                    "due_on": "2033-07-28",
+                    "principal_minor": 143803,
+                    "interest_minor": 1144929
+                },
+                {
+                    "sequence": 91,
+                    "due_on": "2033-08-28",
+                    "principal_minor": 144971,
+                    "interest_minor": 1143761
+                },
+                {
+                    "sequence": 92,
+                    "due_on": "2033-09-28",
+                    "principal_minor": 146149,
+                    "interest_minor": 1142583
+                },
+                {
+                    "sequence": 93,
+                    "due_on": "2033-10-28",
+                    "principal_minor": 147336,
+                    "interest_minor": 1141396
+                },
+                {
+                    "sequence": 94,
+                    "due_on": "2033-11-28",
+                    "principal_minor": 148533,
+                    "interest_minor": 1140199
+                },
+                {
+                    "sequence": 95,
+                    "due_on": "2033-12-28",
+                    "principal_minor": 149740,
+                    "interest_minor": 1138992
+                },
+                {
+                    "sequence": 96,
+                    "due_on": "2034-01-28",
+                    "principal_minor": 150957,
+                    "interest_minor": 1137775
+                },
+                {
+                    "sequence": 97,
+                    "due_on": "2034-02-28",
+                    "principal_minor": 152183,
+                    "interest_minor": 1136549
+                },
+                {
+                    "sequence": 98,
+                    "due_on": "2034-03-28",
+                    "principal_minor": 153420,
+                    "interest_minor": 1135312
+                },
+                {
+                    "sequence": 99,
+                    "due_on": "2034-04-28",
+                    "principal_minor": 154666,
+                    "interest_minor": 1134066
+                },
+                {
+                    "sequence": 100,
+                    "due_on": "2034-05-28",
+                    "principal_minor": 155923,
+                    "interest_minor": 1132809
+                },
+                {
+                    "sequence": 101,
+                    "due_on": "2034-06-28",
+                    "principal_minor": 157190,
+                    "interest_minor": 1131542
+                },
+                {
+                    "sequence": 102,
+                    "due_on": "2034-07-28",
+                    "principal_minor": 158467,
+                    "interest_minor": 1130265
+                },
+                {
+                    "sequence": 103,
+                    "due_on": "2034-08-28",
+                    "principal_minor": 159755,
+                    "interest_minor": 1128977
+                },
+                {
+                    "sequence": 104,
+                    "due_on": "2034-09-28",
+                    "principal_minor": 161053,
+                    "interest_minor": 1127679
+                },
+                {
+                    "sequence": 105,
+                    "due_on": "2034-10-28",
+                    "principal_minor": 162361,
+                    "interest_minor": 1126371
+                },
+                {
+                    "sequence": 106,
+                    "due_on": "2034-11-28",
+                    "principal_minor": 163680,
+                    "interest_minor": 1125052
+                },
+                {
+                    "sequence": 107,
+                    "due_on": "2034-12-28",
+                    "principal_minor": 165010,
+                    "interest_minor": 1123722
+                },
+                {
+                    "sequence": 108,
+                    "due_on": "2035-01-28",
+                    "principal_minor": 166351,
+                    "interest_minor": 1122381
+                },
+                {
+                    "sequence": 109,
+                    "due_on": "2035-02-28",
+                    "principal_minor": 167703,
+                    "interest_minor": 1121029
+                },
+                {
+                    "sequence": 110,
+                    "due_on": "2035-03-28",
+                    "principal_minor": 169065,
+                    "interest_minor": 1119667
+                },
+                {
+                    "sequence": 111,
+                    "due_on": "2035-04-28",
+                    "principal_minor": 170439,
+                    "interest_minor": 1118293
+                },
+                {
+                    "sequence": 112,
+                    "due_on": "2035-05-28",
+                    "principal_minor": 171824,
+                    "interest_minor": 1116908
+                },
+                {
+                    "sequence": 113,
+                    "due_on": "2035-06-28",
+                    "principal_minor": 173220,
+                    "interest_minor": 1115512
+                },
+                {
+                    "sequence": 114,
+                    "due_on": "2035-07-28",
+                    "principal_minor": 174627,
+                    "interest_minor": 1114105
+                },
+                {
+                    "sequence": 115,
+                    "due_on": "2035-08-28",
+                    "principal_minor": 176046,
+                    "interest_minor": 1112686
+                },
+                {
+                    "sequence": 116,
+                    "due_on": "2035-09-28",
+                    "principal_minor": 177476,
+                    "interest_minor": 1111256
+                },
+                {
+                    "sequence": 117,
+                    "due_on": "2035-10-28",
+                    "principal_minor": 178918,
+                    "interest_minor": 1109814
+                },
+                {
+                    "sequence": 118,
+                    "due_on": "2035-11-28",
+                    "principal_minor": 180372,
+                    "interest_minor": 1108360
+                },
+                {
+                    "sequence": 119,
+                    "due_on": "2035-12-28",
+                    "principal_minor": 181838,
+                    "interest_minor": 1106894
+                },
+                {
+                    "sequence": 120,
+                    "due_on": "2036-01-28",
+                    "principal_minor": 183315,
+                    "interest_minor": 1105417
+                },
+                {
+                    "sequence": 121,
+                    "due_on": "2036-02-28",
+                    "principal_minor": 184804,
+                    "interest_minor": 1103928
+                },
+                {
+                    "sequence": 122,
+                    "due_on": "2036-03-28",
+                    "principal_minor": 186306,
+                    "interest_minor": 1102426
+                },
+                {
+                    "sequence": 123,
+                    "due_on": "2036-04-28",
+                    "principal_minor": 187820,
+                    "interest_minor": 1100912
+                },
+                {
+                    "sequence": 124,
+                    "due_on": "2036-05-28",
+                    "principal_minor": 189346,
+                    "interest_minor": 1099386
+                },
+                {
+                    "sequence": 125,
+                    "due_on": "2036-06-28",
+                    "principal_minor": 190884,
+                    "interest_minor": 1097848
+                },
+                {
+                    "sequence": 126,
+                    "due_on": "2036-07-28",
+                    "principal_minor": 192435,
+                    "interest_minor": 1096297
+                },
+                {
+                    "sequence": 127,
+                    "due_on": "2036-08-28",
+                    "principal_minor": 193999,
+                    "interest_minor": 1094733
+                },
+                {
+                    "sequence": 128,
+                    "due_on": "2036-09-28",
+                    "principal_minor": 195575,
+                    "interest_minor": 1093157
+                },
+                {
+                    "sequence": 129,
+                    "due_on": "2036-10-28",
+                    "principal_minor": 197164,
+                    "interest_minor": 1091568
+                },
+                {
+                    "sequence": 130,
+                    "due_on": "2036-11-28",
+                    "principal_minor": 198766,
+                    "interest_minor": 1089966
+                },
+                {
+                    "sequence": 131,
+                    "due_on": "2036-12-28",
+                    "principal_minor": 200381,
+                    "interest_minor": 1088351
+                },
+                {
+                    "sequence": 132,
+                    "due_on": "2037-01-28",
+                    "principal_minor": 202009,
+                    "interest_minor": 1086723
+                },
+                {
+                    "sequence": 133,
+                    "due_on": "2037-02-28",
+                    "principal_minor": 203650,
+                    "interest_minor": 1085082
+                },
+                {
+                    "sequence": 134,
+                    "due_on": "2037-03-28",
+                    "principal_minor": 205305,
+                    "interest_minor": 1083427
+                },
+                {
+                    "sequence": 135,
+                    "due_on": "2037-04-28",
+                    "principal_minor": 206973,
+                    "interest_minor": 1081759
+                },
+                {
+                    "sequence": 136,
+                    "due_on": "2037-05-28",
+                    "principal_minor": 208655,
+                    "interest_minor": 1080077
+                },
+                {
+                    "sequence": 137,
+                    "due_on": "2037-06-28",
+                    "principal_minor": 210350,
+                    "interest_minor": 1078382
+                },
+                {
+                    "sequence": 138,
+                    "due_on": "2037-07-28",
+                    "principal_minor": 212059,
+                    "interest_minor": 1076673
+                },
+                {
+                    "sequence": 139,
+                    "due_on": "2037-08-28",
+                    "principal_minor": 213782,
+                    "interest_minor": 1074950
+                },
+                {
+                    "sequence": 140,
+                    "due_on": "2037-09-28",
+                    "principal_minor": 215519,
+                    "interest_minor": 1073213
+                },
+                {
+                    "sequence": 141,
+                    "due_on": "2037-10-28",
+                    "principal_minor": 217270,
+                    "interest_minor": 1071462
+                },
+                {
+                    "sequence": 142,
+                    "due_on": "2037-11-28",
+                    "principal_minor": 219036,
+                    "interest_minor": 1069696
+                },
+                {
+                    "sequence": 143,
+                    "due_on": "2037-12-28",
+                    "principal_minor": 220815,
+                    "interest_minor": 1067917
+                },
+                {
+                    "sequence": 144,
+                    "due_on": "2038-01-28",
+                    "principal_minor": 222609,
+                    "interest_minor": 1066123
+                },
+                {
+                    "sequence": 145,
+                    "due_on": "2038-02-28",
+                    "principal_minor": 224418,
+                    "interest_minor": 1064314
+                },
+                {
+                    "sequence": 146,
+                    "due_on": "2038-03-28",
+                    "principal_minor": 226241,
+                    "interest_minor": 1062491
+                },
+                {
+                    "sequence": 147,
+                    "due_on": "2038-04-28",
+                    "principal_minor": 228080,
+                    "interest_minor": 1060652
+                },
+                {
+                    "sequence": 148,
+                    "due_on": "2038-05-28",
+                    "principal_minor": 229933,
+                    "interest_minor": 1058799
+                },
+                {
+                    "sequence": 149,
+                    "due_on": "2038-06-28",
+                    "principal_minor": 231801,
+                    "interest_minor": 1056931
+                },
+                {
+                    "sequence": 150,
+                    "due_on": "2038-07-28",
+                    "principal_minor": 233684,
+                    "interest_minor": 1055048
+                },
+                {
+                    "sequence": 151,
+                    "due_on": "2038-08-28",
+                    "principal_minor": 235583,
+                    "interest_minor": 1053149
+                },
+                {
+                    "sequence": 152,
+                    "due_on": "2038-09-28",
+                    "principal_minor": 237497,
+                    "interest_minor": 1051235
+                },
+                {
+                    "sequence": 153,
+                    "due_on": "2038-10-28",
+                    "principal_minor": 239427,
+                    "interest_minor": 1049305
+                },
+                {
+                    "sequence": 154,
+                    "due_on": "2038-11-28",
+                    "principal_minor": 241372,
+                    "interest_minor": 1047360
+                },
+                {
+                    "sequence": 155,
+                    "due_on": "2038-12-28",
+                    "principal_minor": 243333,
+                    "interest_minor": 1045399
+                },
+                {
+                    "sequence": 156,
+                    "due_on": "2039-01-28",
+                    "principal_minor": 245310,
+                    "interest_minor": 1043422
+                },
+                {
+                    "sequence": 157,
+                    "due_on": "2039-02-28",
+                    "principal_minor": 247304,
+                    "interest_minor": 1041428
+                },
+                {
+                    "sequence": 158,
+                    "due_on": "2039-03-28",
+                    "principal_minor": 249313,
+                    "interest_minor": 1039419
+                },
+                {
+                    "sequence": 159,
+                    "due_on": "2039-04-28",
+                    "principal_minor": 251339,
+                    "interest_minor": 1037393
+                },
+                {
+                    "sequence": 160,
+                    "due_on": "2039-05-28",
+                    "principal_minor": 253381,
+                    "interest_minor": 1035351
+                },
+                {
+                    "sequence": 161,
+                    "due_on": "2039-06-28",
+                    "principal_minor": 255439,
+                    "interest_minor": 1033293
+                },
+                {
+                    "sequence": 162,
+                    "due_on": "2039-07-28",
+                    "principal_minor": 257515,
+                    "interest_minor": 1031217
+                },
+                {
+                    "sequence": 163,
+                    "due_on": "2039-08-28",
+                    "principal_minor": 259607,
+                    "interest_minor": 1029125
+                },
+                {
+                    "sequence": 164,
+                    "due_on": "2039-09-28",
+                    "principal_minor": 261716,
+                    "interest_minor": 1027016
+                },
+                {
+                    "sequence": 165,
+                    "due_on": "2039-10-28",
+                    "principal_minor": 263843,
+                    "interest_minor": 1024889
+                },
+                {
+                    "sequence": 166,
+                    "due_on": "2039-11-28",
+                    "principal_minor": 265987,
+                    "interest_minor": 1022745
+                },
+                {
+                    "sequence": 167,
+                    "due_on": "2039-12-28",
+                    "principal_minor": 268148,
+                    "interest_minor": 1020584
+                },
+                {
+                    "sequence": 168,
+                    "due_on": "2040-01-28",
+                    "principal_minor": 270326,
+                    "interest_minor": 1018406
+                },
+                {
+                    "sequence": 169,
+                    "due_on": "2040-02-28",
+                    "principal_minor": 272523,
+                    "interest_minor": 1016209
+                },
+                {
+                    "sequence": 170,
+                    "due_on": "2040-03-28",
+                    "principal_minor": 274737,
+                    "interest_minor": 1013995
+                },
+                {
+                    "sequence": 171,
+                    "due_on": "2040-04-28",
+                    "principal_minor": 276969,
+                    "interest_minor": 1011763
+                },
+                {
+                    "sequence": 172,
+                    "due_on": "2040-05-28",
+                    "principal_minor": 279220,
+                    "interest_minor": 1009512
+                },
+                {
+                    "sequence": 173,
+                    "due_on": "2040-06-28",
+                    "principal_minor": 281488,
+                    "interest_minor": 1007244
+                },
+                {
+                    "sequence": 174,
+                    "due_on": "2040-07-28",
+                    "principal_minor": 283775,
+                    "interest_minor": 1004957
+                },
+                {
+                    "sequence": 175,
+                    "due_on": "2040-08-28",
+                    "principal_minor": 286081,
+                    "interest_minor": 1002651
+                },
+                {
+                    "sequence": 176,
+                    "due_on": "2040-09-28",
+                    "principal_minor": 288406,
+                    "interest_minor": 1000326
+                },
+                {
+                    "sequence": 177,
+                    "due_on": "2040-10-28",
+                    "principal_minor": 290749,
+                    "interest_minor": 997983
+                },
+                {
+                    "sequence": 178,
+                    "due_on": "2040-11-28",
+                    "principal_minor": 293111,
+                    "interest_minor": 995621
+                },
+                {
+                    "sequence": 179,
+                    "due_on": "2040-12-28",
+                    "principal_minor": 295493,
+                    "interest_minor": 993239
+                },
+                {
+                    "sequence": 180,
+                    "due_on": "2041-01-28",
+                    "principal_minor": 297894,
+                    "interest_minor": 990838
+                },
+                {
+                    "sequence": 181,
+                    "due_on": "2041-02-28",
+                    "principal_minor": 300314,
+                    "interest_minor": 988418
+                },
+                {
+                    "sequence": 182,
+                    "due_on": "2041-03-28",
+                    "principal_minor": 302754,
+                    "interest_minor": 985978
+                },
+                {
+                    "sequence": 183,
+                    "due_on": "2041-04-28",
+                    "principal_minor": 305214,
+                    "interest_minor": 983518
+                },
+                {
+                    "sequence": 184,
+                    "due_on": "2041-05-28",
+                    "principal_minor": 307694,
+                    "interest_minor": 981038
+                },
+                {
+                    "sequence": 185,
+                    "due_on": "2041-06-28",
+                    "principal_minor": 310194,
+                    "interest_minor": 978538
+                },
+                {
+                    "sequence": 186,
+                    "due_on": "2041-07-28",
+                    "principal_minor": 312714,
+                    "interest_minor": 976018
+                },
+                {
+                    "sequence": 187,
+                    "due_on": "2041-08-28",
+                    "principal_minor": 315255,
+                    "interest_minor": 973477
+                },
+                {
+                    "sequence": 188,
+                    "due_on": "2041-09-28",
+                    "principal_minor": 317816,
+                    "interest_minor": 970916
+                },
+                {
+                    "sequence": 189,
+                    "due_on": "2041-10-28",
+                    "principal_minor": 320399,
+                    "interest_minor": 968333
+                },
+                {
+                    "sequence": 190,
+                    "due_on": "2041-11-28",
+                    "principal_minor": 323002,
+                    "interest_minor": 965730
+                },
+                {
+                    "sequence": 191,
+                    "due_on": "2041-12-28",
+                    "principal_minor": 325626,
+                    "interest_minor": 963106
+                },
+                {
+                    "sequence": 192,
+                    "due_on": "2042-01-28",
+                    "principal_minor": 328272,
+                    "interest_minor": 960460
+                },
+                {
+                    "sequence": 193,
+                    "due_on": "2042-02-28",
+                    "principal_minor": 330939,
+                    "interest_minor": 957793
+                },
+                {
+                    "sequence": 194,
+                    "due_on": "2042-03-28",
+                    "principal_minor": 333628,
+                    "interest_minor": 955104
+                },
+                {
+                    "sequence": 195,
+                    "due_on": "2042-04-28",
+                    "principal_minor": 336339,
+                    "interest_minor": 952393
+                },
+                {
+                    "sequence": 196,
+                    "due_on": "2042-05-28",
+                    "principal_minor": 339072,
+                    "interest_minor": 949660
+                },
+                {
+                    "sequence": 197,
+                    "due_on": "2042-06-28",
+                    "principal_minor": 341827,
+                    "interest_minor": 946905
+                },
+                {
+                    "sequence": 198,
+                    "due_on": "2042-07-28",
+                    "principal_minor": 344604,
+                    "interest_minor": 944128
+                },
+                {
+                    "sequence": 199,
+                    "due_on": "2042-08-28",
+                    "principal_minor": 347404,
+                    "interest_minor": 941328
+                },
+                {
+                    "sequence": 200,
+                    "due_on": "2042-09-28",
+                    "principal_minor": 350226,
+                    "interest_minor": 938506
+                },
+                {
+                    "sequence": 201,
+                    "due_on": "2042-10-28",
+                    "principal_minor": 353072,
+                    "interest_minor": 935660
+                },
+                {
+                    "sequence": 202,
+                    "due_on": "2042-11-28",
+                    "principal_minor": 355941,
+                    "interest_minor": 932791
+                },
+                {
+                    "sequence": 203,
+                    "due_on": "2042-12-28",
+                    "principal_minor": 358833,
+                    "interest_minor": 929899
+                },
+                {
+                    "sequence": 204,
+                    "due_on": "2043-01-28",
+                    "principal_minor": 361748,
+                    "interest_minor": 926984
+                },
+                {
+                    "sequence": 205,
+                    "due_on": "2043-02-28",
+                    "principal_minor": 364687,
+                    "interest_minor": 924045
+                },
+                {
+                    "sequence": 206,
+                    "due_on": "2043-03-28",
+                    "principal_minor": 367651,
+                    "interest_minor": 921081
+                },
+                {
+                    "sequence": 207,
+                    "due_on": "2043-04-28",
+                    "principal_minor": 370638,
+                    "interest_minor": 918094
+                },
+                {
+                    "sequence": 208,
+                    "due_on": "2043-05-28",
+                    "principal_minor": 373649,
+                    "interest_minor": 915083
+                },
+                {
+                    "sequence": 209,
+                    "due_on": "2043-06-28",
+                    "principal_minor": 376685,
+                    "interest_minor": 912047
+                },
+                {
+                    "sequence": 210,
+                    "due_on": "2043-07-28",
+                    "principal_minor": 379746,
+                    "interest_minor": 908986
+                },
+                {
+                    "sequence": 211,
+                    "due_on": "2043-08-28",
+                    "principal_minor": 382831,
+                    "interest_minor": 905901
+                },
+                {
+                    "sequence": 212,
+                    "due_on": "2043-09-28",
+                    "principal_minor": 385942,
+                    "interest_minor": 902790
+                },
+                {
+                    "sequence": 213,
+                    "due_on": "2043-10-28",
+                    "principal_minor": 389077,
+                    "interest_minor": 899655
+                },
+                {
+                    "sequence": 214,
+                    "due_on": "2043-11-28",
+                    "principal_minor": 392239,
+                    "interest_minor": 896493
+                },
+                {
+                    "sequence": 215,
+                    "due_on": "2043-12-28",
+                    "principal_minor": 395426,
+                    "interest_minor": 893306
+                },
+                {
+                    "sequence": 216,
+                    "due_on": "2044-01-28",
+                    "principal_minor": 398638,
+                    "interest_minor": 890094
+                },
+                {
+                    "sequence": 217,
+                    "due_on": "2044-02-28",
+                    "principal_minor": 401877,
+                    "interest_minor": 886855
+                },
+                {
+                    "sequence": 218,
+                    "due_on": "2044-03-28",
+                    "principal_minor": 405143,
+                    "interest_minor": 883589
+                },
+                {
+                    "sequence": 219,
+                    "due_on": "2044-04-28",
+                    "principal_minor": 408434,
+                    "interest_minor": 880298
+                },
+                {
+                    "sequence": 220,
+                    "due_on": "2044-05-28",
+                    "principal_minor": 411753,
+                    "interest_minor": 876979
+                },
+                {
+                    "sequence": 221,
+                    "due_on": "2044-06-28",
+                    "principal_minor": 415098,
+                    "interest_minor": 873634
+                },
+                {
+                    "sequence": 222,
+                    "due_on": "2044-07-28",
+                    "principal_minor": 418471,
+                    "interest_minor": 870261
+                },
+                {
+                    "sequence": 223,
+                    "due_on": "2044-08-28",
+                    "principal_minor": 421871,
+                    "interest_minor": 866861
+                },
+                {
+                    "sequence": 224,
+                    "due_on": "2044-09-28",
+                    "principal_minor": 425299,
+                    "interest_minor": 863433
+                },
+                {
+                    "sequence": 225,
+                    "due_on": "2044-10-28",
+                    "principal_minor": 428754,
+                    "interest_minor": 859978
+                },
+                {
+                    "sequence": 226,
+                    "due_on": "2044-11-28",
+                    "principal_minor": 432238,
+                    "interest_minor": 856494
+                },
+                {
+                    "sequence": 227,
+                    "due_on": "2044-12-28",
+                    "principal_minor": 435750,
+                    "interest_minor": 852982
+                },
+                {
+                    "sequence": 228,
+                    "due_on": "2045-01-28",
+                    "principal_minor": 439290,
+                    "interest_minor": 849442
+                },
+                {
+                    "sequence": 229,
+                    "due_on": "2045-02-28",
+                    "principal_minor": 442860,
+                    "interest_minor": 845872
+                },
+                {
+                    "sequence": 230,
+                    "due_on": "2045-03-28",
+                    "principal_minor": 446458,
+                    "interest_minor": 842274
+                },
+                {
+                    "sequence": 231,
+                    "due_on": "2045-04-28",
+                    "principal_minor": 450085,
+                    "interest_minor": 838647
+                },
+                {
+                    "sequence": 232,
+                    "due_on": "2045-05-28",
+                    "principal_minor": 453742,
+                    "interest_minor": 834990
+                },
+                {
+                    "sequence": 233,
+                    "due_on": "2045-06-28",
+                    "principal_minor": 457429,
+                    "interest_minor": 831303
+                },
+                {
+                    "sequence": 234,
+                    "due_on": "2045-07-28",
+                    "principal_minor": 461146,
+                    "interest_minor": 827586
+                },
+                {
+                    "sequence": 235,
+                    "due_on": "2045-08-28",
+                    "principal_minor": 464892,
+                    "interest_minor": 823840
+                },
+                {
+                    "sequence": 236,
+                    "due_on": "2045-09-28",
+                    "principal_minor": 468670,
+                    "interest_minor": 820062
+                },
+                {
+                    "sequence": 237,
+                    "due_on": "2045-10-28",
+                    "principal_minor": 472478,
+                    "interest_minor": 816254
+                },
+                {
+                    "sequence": 238,
+                    "due_on": "2045-11-28",
+                    "principal_minor": 476316,
+                    "interest_minor": 812416
+                },
+                {
+                    "sequence": 239,
+                    "due_on": "2045-12-28",
+                    "principal_minor": 480186,
+                    "interest_minor": 808546
+                },
+                {
+                    "sequence": 240,
+                    "due_on": "2046-01-28",
+                    "principal_minor": 484088,
+                    "interest_minor": 804644
+                },
+                {
+                    "sequence": 241,
+                    "due_on": "2046-02-28",
+                    "principal_minor": 488021,
+                    "interest_minor": 800711
+                },
+                {
+                    "sequence": 242,
+                    "due_on": "2046-03-28",
+                    "principal_minor": 491986,
+                    "interest_minor": 796746
+                },
+                {
+                    "sequence": 243,
+                    "due_on": "2046-04-28",
+                    "principal_minor": 495984,
+                    "interest_minor": 792748
+                },
+                {
+                    "sequence": 244,
+                    "due_on": "2046-05-28",
+                    "principal_minor": 500014,
+                    "interest_minor": 788718
+                },
+                {
+                    "sequence": 245,
+                    "due_on": "2046-06-28",
+                    "principal_minor": 504076,
+                    "interest_minor": 784656
+                },
+                {
+                    "sequence": 246,
+                    "due_on": "2046-07-28",
+                    "principal_minor": 508172,
+                    "interest_minor": 780560
+                },
+                {
+                    "sequence": 247,
+                    "due_on": "2046-08-28",
+                    "principal_minor": 512301,
+                    "interest_minor": 776431
+                },
+                {
+                    "sequence": 248,
+                    "due_on": "2046-09-28",
+                    "principal_minor": 516463,
+                    "interest_minor": 772269
+                },
+                {
+                    "sequence": 249,
+                    "due_on": "2046-10-28",
+                    "principal_minor": 520659,
+                    "interest_minor": 768073
+                },
+                {
+                    "sequence": 250,
+                    "due_on": "2046-11-28",
+                    "principal_minor": 524890,
+                    "interest_minor": 763842
+                },
+                {
+                    "sequence": 251,
+                    "due_on": "2046-12-28",
+                    "principal_minor": 529155,
+                    "interest_minor": 759577
+                },
+                {
+                    "sequence": 252,
+                    "due_on": "2047-01-28",
+                    "principal_minor": 533454,
+                    "interest_minor": 755278
+                },
+                {
+                    "sequence": 253,
+                    "due_on": "2047-02-28",
+                    "principal_minor": 537788,
+                    "interest_minor": 750944
+                },
+                {
+                    "sequence": 254,
+                    "due_on": "2047-03-28",
+                    "principal_minor": 542158,
+                    "interest_minor": 746574
+                },
+                {
+                    "sequence": 255,
+                    "due_on": "2047-04-28",
+                    "principal_minor": 546563,
+                    "interest_minor": 742169
+                },
+                {
+                    "sequence": 256,
+                    "due_on": "2047-05-28",
+                    "principal_minor": 551004,
+                    "interest_minor": 737728
+                },
+                {
+                    "sequence": 257,
+                    "due_on": "2047-06-28",
+                    "principal_minor": 555481,
+                    "interest_minor": 733251
+                },
+                {
+                    "sequence": 258,
+                    "due_on": "2047-07-28",
+                    "principal_minor": 559994,
+                    "interest_minor": 728738
+                },
+                {
+                    "sequence": 259,
+                    "due_on": "2047-08-28",
+                    "principal_minor": 564544,
+                    "interest_minor": 724188
+                },
+                {
+                    "sequence": 260,
+                    "due_on": "2047-09-28",
+                    "principal_minor": 569131,
+                    "interest_minor": 719601
+                },
+                {
+                    "sequence": 261,
+                    "due_on": "2047-10-28",
+                    "principal_minor": 573755,
+                    "interest_minor": 714977
+                },
+                {
+                    "sequence": 262,
+                    "due_on": "2047-11-28",
+                    "principal_minor": 578417,
+                    "interest_minor": 710315
+                },
+                {
+                    "sequence": 263,
+                    "due_on": "2047-12-28",
+                    "principal_minor": 583116,
+                    "interest_minor": 705616
+                },
+                {
+                    "sequence": 264,
+                    "due_on": "2048-01-28",
+                    "principal_minor": 587854,
+                    "interest_minor": 700878
+                },
+                {
+                    "sequence": 265,
+                    "due_on": "2048-02-28",
+                    "principal_minor": 592630,
+                    "interest_minor": 696102
+                },
+                {
+                    "sequence": 266,
+                    "due_on": "2048-03-28",
+                    "principal_minor": 597446,
+                    "interest_minor": 691286
+                },
+                {
+                    "sequence": 267,
+                    "due_on": "2048-04-28",
+                    "principal_minor": 602300,
+                    "interest_minor": 686432
+                },
+                {
+                    "sequence": 268,
+                    "due_on": "2048-05-28",
+                    "principal_minor": 607193,
+                    "interest_minor": 681539
+                },
+                {
+                    "sequence": 269,
+                    "due_on": "2048-06-28",
+                    "principal_minor": 612127,
+                    "interest_minor": 676605
+                },
+                {
+                    "sequence": 270,
+                    "due_on": "2048-07-28",
+                    "principal_minor": 617100,
+                    "interest_minor": 671632
+                },
+                {
+                    "sequence": 271,
+                    "due_on": "2048-08-28",
+                    "principal_minor": 622114,
+                    "interest_minor": 666618
+                },
+                {
+                    "sequence": 272,
+                    "due_on": "2048-09-28",
+                    "principal_minor": 627169,
+                    "interest_minor": 661563
+                },
+                {
+                    "sequence": 273,
+                    "due_on": "2048-10-28",
+                    "principal_minor": 632265,
+                    "interest_minor": 656467
+                },
+                {
+                    "sequence": 274,
+                    "due_on": "2048-11-28",
+                    "principal_minor": 637402,
+                    "interest_minor": 651330
+                },
+                {
+                    "sequence": 275,
+                    "due_on": "2048-12-28",
+                    "principal_minor": 642581,
+                    "interest_minor": 646151
+                },
+                {
+                    "sequence": 276,
+                    "due_on": "2049-01-28",
+                    "principal_minor": 647802,
+                    "interest_minor": 640930
+                },
+                {
+                    "sequence": 277,
+                    "due_on": "2049-02-28",
+                    "principal_minor": 653065,
+                    "interest_minor": 635667
+                },
+                {
+                    "sequence": 278,
+                    "due_on": "2049-03-28",
+                    "principal_minor": 658371,
+                    "interest_minor": 630361
+                },
+                {
+                    "sequence": 279,
+                    "due_on": "2049-04-28",
+                    "principal_minor": 663721,
+                    "interest_minor": 625011
+                },
+                {
+                    "sequence": 280,
+                    "due_on": "2049-05-28",
+                    "principal_minor": 669113,
+                    "interest_minor": 619619
+                },
+                {
+                    "sequence": 281,
+                    "due_on": "2049-06-28",
+                    "principal_minor": 674550,
+                    "interest_minor": 614182
+                },
+                {
+                    "sequence": 282,
+                    "due_on": "2049-07-28",
+                    "principal_minor": 680031,
+                    "interest_minor": 608701
+                },
+                {
+                    "sequence": 283,
+                    "due_on": "2049-08-28",
+                    "principal_minor": 685556,
+                    "interest_minor": 603176
+                },
+                {
+                    "sequence": 284,
+                    "due_on": "2049-09-28",
+                    "principal_minor": 691126,
+                    "interest_minor": 597606
+                },
+                {
+                    "sequence": 285,
+                    "due_on": "2049-10-28",
+                    "principal_minor": 696741,
+                    "interest_minor": 591991
+                },
+                {
+                    "sequence": 286,
+                    "due_on": "2049-11-28",
+                    "principal_minor": 702402,
+                    "interest_minor": 586330
+                },
+                {
+                    "sequence": 287,
+                    "due_on": "2049-12-28",
+                    "principal_minor": 708109,
+                    "interest_minor": 580623
+                },
+                {
+                    "sequence": 288,
+                    "due_on": "2050-01-28",
+                    "principal_minor": 713863,
+                    "interest_minor": 574869
+                },
+                {
+                    "sequence": 289,
+                    "due_on": "2050-02-28",
+                    "principal_minor": 719663,
+                    "interest_minor": 569069
+                },
+                {
+                    "sequence": 290,
+                    "due_on": "2050-03-28",
+                    "principal_minor": 725510,
+                    "interest_minor": 563222
+                },
+                {
+                    "sequence": 291,
+                    "due_on": "2050-04-28",
+                    "principal_minor": 731405,
+                    "interest_minor": 557327
+                },
+                {
+                    "sequence": 292,
+                    "due_on": "2050-05-28",
+                    "principal_minor": 737348,
+                    "interest_minor": 551384
+                },
+                {
+                    "sequence": 293,
+                    "due_on": "2050-06-28",
+                    "principal_minor": 743339,
+                    "interest_minor": 545393
+                },
+                {
+                    "sequence": 294,
+                    "due_on": "2050-07-28",
+                    "principal_minor": 749378,
+                    "interest_minor": 539354
+                },
+                {
+                    "sequence": 295,
+                    "due_on": "2050-08-28",
+                    "principal_minor": 755467,
+                    "interest_minor": 533265
+                },
+                {
+                    "sequence": 296,
+                    "due_on": "2050-09-28",
+                    "principal_minor": 761605,
+                    "interest_minor": 527127
+                },
+                {
+                    "sequence": 297,
+                    "due_on": "2050-10-28",
+                    "principal_minor": 767793,
+                    "interest_minor": 520939
+                },
+                {
+                    "sequence": 298,
+                    "due_on": "2050-11-28",
+                    "principal_minor": 774031,
+                    "interest_minor": 514701
+                },
+                {
+                    "sequence": 299,
+                    "due_on": "2050-12-28",
+                    "principal_minor": 780320,
+                    "interest_minor": 508412
+                },
+                {
+                    "sequence": 300,
+                    "due_on": "2051-01-28",
+                    "principal_minor": 786661,
+                    "interest_minor": 502071
+                },
+                {
+                    "sequence": 301,
+                    "due_on": "2051-02-28",
+                    "principal_minor": 793052,
+                    "interest_minor": 495680
+                },
+                {
+                    "sequence": 302,
+                    "due_on": "2051-03-28",
+                    "principal_minor": 799496,
+                    "interest_minor": 489236
+                },
+                {
+                    "sequence": 303,
+                    "due_on": "2051-04-28",
+                    "principal_minor": 805992,
+                    "interest_minor": 482740
+                },
+                {
+                    "sequence": 304,
+                    "due_on": "2051-05-28",
+                    "principal_minor": 812540,
+                    "interest_minor": 476192
+                },
+                {
+                    "sequence": 305,
+                    "due_on": "2051-06-28",
+                    "principal_minor": 819142,
+                    "interest_minor": 469590
+                },
+                {
+                    "sequence": 306,
+                    "due_on": "2051-07-28",
+                    "principal_minor": 825798,
+                    "interest_minor": 462934
+                },
+                {
+                    "sequence": 307,
+                    "due_on": "2051-08-28",
+                    "principal_minor": 832507,
+                    "interest_minor": 456225
+                },
+                {
+                    "sequence": 308,
+                    "due_on": "2051-09-28",
+                    "principal_minor": 839271,
+                    "interest_minor": 449461
+                },
+                {
+                    "sequence": 309,
+                    "due_on": "2051-10-28",
+                    "principal_minor": 846091,
+                    "interest_minor": 442641
+                },
+                {
+                    "sequence": 310,
+                    "due_on": "2051-11-28",
+                    "principal_minor": 852965,
+                    "interest_minor": 435767
+                },
+                {
+                    "sequence": 311,
+                    "due_on": "2051-12-28",
+                    "principal_minor": 859895,
+                    "interest_minor": 428837
+                },
+                {
+                    "sequence": 312,
+                    "due_on": "2052-01-28",
+                    "principal_minor": 866882,
+                    "interest_minor": 421850
+                },
+                {
+                    "sequence": 313,
+                    "due_on": "2052-02-28",
+                    "principal_minor": 873925,
+                    "interest_minor": 414807
+                },
+                {
+                    "sequence": 314,
+                    "due_on": "2052-03-28",
+                    "principal_minor": 881026,
+                    "interest_minor": 407706
+                },
+                {
+                    "sequence": 315,
+                    "due_on": "2052-04-28",
+                    "principal_minor": 888184,
+                    "interest_minor": 400548
+                },
+                {
+                    "sequence": 316,
+                    "due_on": "2052-05-28",
+                    "principal_minor": 895401,
+                    "interest_minor": 393331
+                },
+                {
+                    "sequence": 317,
+                    "due_on": "2052-06-28",
+                    "principal_minor": 902676,
+                    "interest_minor": 386056
+                },
+                {
+                    "sequence": 318,
+                    "due_on": "2052-07-28",
+                    "principal_minor": 910010,
+                    "interest_minor": 378722
+                },
+                {
+                    "sequence": 319,
+                    "due_on": "2052-08-28",
+                    "principal_minor": 917404,
+                    "interest_minor": 371328
+                },
+                {
+                    "sequence": 320,
+                    "due_on": "2052-09-28",
+                    "principal_minor": 924858,
+                    "interest_minor": 363874
+                },
+                {
+                    "sequence": 321,
+                    "due_on": "2052-10-28",
+                    "principal_minor": 932373,
+                    "interest_minor": 356359
+                },
+                {
+                    "sequence": 322,
+                    "due_on": "2052-11-28",
+                    "principal_minor": 939948,
+                    "interest_minor": 348784
+                },
+                {
+                    "sequence": 323,
+                    "due_on": "2052-12-28",
+                    "principal_minor": 947585,
+                    "interest_minor": 341147
+                },
+                {
+                    "sequence": 324,
+                    "due_on": "2053-01-28",
+                    "principal_minor": 955284,
+                    "interest_minor": 333448
+                },
+                {
+                    "sequence": 325,
+                    "due_on": "2053-02-28",
+                    "principal_minor": 963046,
+                    "interest_minor": 325686
+                },
+                {
+                    "sequence": 326,
+                    "due_on": "2053-03-28",
+                    "principal_minor": 970871,
+                    "interest_minor": 317861
+                },
+                {
+                    "sequence": 327,
+                    "due_on": "2053-04-28",
+                    "principal_minor": 978759,
+                    "interest_minor": 309973
+                },
+                {
+                    "sequence": 328,
+                    "due_on": "2053-05-28",
+                    "principal_minor": 986711,
+                    "interest_minor": 302021
+                },
+                {
+                    "sequence": 329,
+                    "due_on": "2053-06-28",
+                    "principal_minor": 994728,
+                    "interest_minor": 294004
+                },
+                {
+                    "sequence": 330,
+                    "due_on": "2053-07-28",
+                    "principal_minor": 1002811,
+                    "interest_minor": 285921
+                },
+                {
+                    "sequence": 331,
+                    "due_on": "2053-08-28",
+                    "principal_minor": 1010958,
+                    "interest_minor": 277774
+                },
+                {
+                    "sequence": 332,
+                    "due_on": "2053-09-28",
+                    "principal_minor": 1019172,
+                    "interest_minor": 269560
+                },
+                {
+                    "sequence": 333,
+                    "due_on": "2053-10-28",
+                    "principal_minor": 1027453,
+                    "interest_minor": 261279
+                },
+                {
+                    "sequence": 334,
+                    "due_on": "2053-11-28",
+                    "principal_minor": 1035801,
+                    "interest_minor": 252931
+                },
+                {
+                    "sequence": 335,
+                    "due_on": "2053-12-28",
+                    "principal_minor": 1044217,
+                    "interest_minor": 244515
+                },
+                {
+                    "sequence": 336,
+                    "due_on": "2054-01-28",
+                    "principal_minor": 1052701,
+                    "interest_minor": 236031
+                },
+                {
+                    "sequence": 337,
+                    "due_on": "2054-02-28",
+                    "principal_minor": 1061255,
+                    "interest_minor": 227477
+                },
+                {
+                    "sequence": 338,
+                    "due_on": "2054-03-28",
+                    "principal_minor": 1069877,
+                    "interest_minor": 218855
+                },
+                {
+                    "sequence": 339,
+                    "due_on": "2054-04-28",
+                    "principal_minor": 1078570,
+                    "interest_minor": 210162
+                },
+                {
+                    "sequence": 340,
+                    "due_on": "2054-05-28",
+                    "principal_minor": 1087333,
+                    "interest_minor": 201399
+                },
+                {
+                    "sequence": 341,
+                    "due_on": "2054-06-28",
+                    "principal_minor": 1096168,
+                    "interest_minor": 192564
+                },
+                {
+                    "sequence": 342,
+                    "due_on": "2054-07-28",
+                    "principal_minor": 1105074,
+                    "interest_minor": 183658
+                },
+                {
+                    "sequence": 343,
+                    "due_on": "2054-08-28",
+                    "principal_minor": 1114053,
+                    "interest_minor": 174679
+                },
+                {
+                    "sequence": 344,
+                    "due_on": "2054-09-28",
+                    "principal_minor": 1123105,
+                    "interest_minor": 165627
+                },
+                {
+                    "sequence": 345,
+                    "due_on": "2054-10-28",
+                    "principal_minor": 1132230,
+                    "interest_minor": 156502
+                },
+                {
+                    "sequence": 346,
+                    "due_on": "2054-11-28",
+                    "principal_minor": 1141429,
+                    "interest_minor": 147303
+                },
+                {
+                    "sequence": 347,
+                    "due_on": "2054-12-28",
+                    "principal_minor": 1150704,
+                    "interest_minor": 138028
+                },
+                {
+                    "sequence": 348,
+                    "due_on": "2055-01-28",
+                    "principal_minor": 1160053,
+                    "interest_minor": 128679
+                },
+                {
+                    "sequence": 349,
+                    "due_on": "2055-02-28",
+                    "principal_minor": 1169478,
+                    "interest_minor": 119254
+                },
+                {
+                    "sequence": 350,
+                    "due_on": "2055-03-28",
+                    "principal_minor": 1178980,
+                    "interest_minor": 109752
+                },
+                {
+                    "sequence": 351,
+                    "due_on": "2055-04-28",
+                    "principal_minor": 1188560,
+                    "interest_minor": 100172
+                },
+                {
+                    "sequence": 352,
+                    "due_on": "2055-05-28",
+                    "principal_minor": 1198217,
+                    "interest_minor": 90515
+                },
+                {
+                    "sequence": 353,
+                    "due_on": "2055-06-28",
+                    "principal_minor": 1207952,
+                    "interest_minor": 80780
+                },
+                {
+                    "sequence": 354,
+                    "due_on": "2055-07-28",
+                    "principal_minor": 1217767,
+                    "interest_minor": 70965
+                },
+                {
+                    "sequence": 355,
+                    "due_on": "2055-08-28",
+                    "principal_minor": 1227661,
+                    "interest_minor": 61071
+                },
+                {
+                    "sequence": 356,
+                    "due_on": "2055-09-28",
+                    "principal_minor": 1237636,
+                    "interest_minor": 51096
+                },
+                {
+                    "sequence": 357,
+                    "due_on": "2055-10-28",
+                    "principal_minor": 1247692,
+                    "interest_minor": 41040
+                },
+                {
+                    "sequence": 358,
+                    "due_on": "2055-11-28",
+                    "principal_minor": 1257829,
+                    "interest_minor": 30903
+                },
+                {
+                    "sequence": 359,
+                    "due_on": "2055-12-28",
+                    "principal_minor": 1268049,
+                    "interest_minor": 20683
+                },
+                {
+                    "sequence": 360,
+                    "due_on": "2056-01-28",
+                    "principal_minor": 1277539,
+                    "interest_minor": 10380
+                }
+            ]
+        },
+        {
+            "name": "refused-zero-installments",
+            "input": {
+                "principal_minor": 100000,
+                "currency": "EGP",
+                "count": 0,
+                "frequency": "monthly",
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "error": {
+                "type": "InvalidArgumentException"
+            }
+        },
+        {
+            "name": "refused-many-without-frequency",
+            "input": {
+                "principal_minor": 100000,
+                "currency": "EGP",
+                "count": 2,
+                "frequency": null,
+                "first_due_on": "2026-01-31",
+                "interest": {
+                    "model": "none",
+                    "method": null,
+                    "rate_period": null,
+                    "rate_percent": null,
+                    "fixed_amount_minor": null
+                }
+            },
+            "error": {
+                "type": "InvalidArgumentException"
+            }
+        }
+    ]
+}

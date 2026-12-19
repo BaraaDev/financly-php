@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'subtitle' => 'One list of everyone you deal with: friends, family, customers, suppliers and partners.',
+    'add' => 'Add person or organization',
+    'edit' => 'Edit',
+    'search' => 'Search by name, phone or email',
+    'role' => 'Role',
+    'all_roles' => 'All roles',
+    'show_archived' => 'Archived',
+    'name' => 'Name',
+    'kind' => 'Type',
+    'roles' => 'Roles',
+    'contact' => 'Contact',
+    'phone' => 'Phone',
+    'email' => 'Email',
+    'archive' => 'Archive',
+    'restore' => 'Restore',
+    'archived' => 'Archived. You can find it under "Archived".',
+    'saved' => 'Saved.',
+    'empty_title' => 'No people or organizations yet',
+    'empty_text' => 'Add the people you deal with financially, to link them to debts and invoices later.',
+    'no_results' => 'No results for ":term"',
+    'no_results_text' => 'Try another word or show archived ones.',
+    'duplicate_title' => 'This may already exist',
+    'duplicate_text' => 'A similar name or phone exists: :names. Save anyway?',
+    'save_anyway' => 'Save anyway',
+];

@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'title' => 'Categories',
+    'subtitle' => 'Organize income and spending into main and sub-categories',
+    'tabs' => ['expense' => 'Spending', 'income' => 'Income'],
+    'add' => 'Add category',
+    'add_sub' => 'Add sub-category',
+    'edit' => 'Edit category',
+    'archive' => 'Archive',
+    'restore' => 'Restore',
+    'delete' => 'Delete',
+    'show_archived' => 'Show archived',
+    'archived' => 'Archived',
+    'name_ar' => 'Arabic name',
+    'name_en' => 'English name',
+    'parent' => 'Under',
+    'no_parent' => 'Main category',
+    'icon' => 'Icon',
+    'cost_behavior' => 'Spending type',
+    'save' => 'Save category',
+    'cancel' => 'Cancel',
+    'saved' => 'Category saved',
+    'archived_toast' => 'Category archived',
+    'restored_toast' => 'Category restored',
+    'deleted_toast' => 'Category deleted',
+    'archive_title' => 'Archive ":name"?',
+    'archive_text' => 'It will not be offered for new transactions, and past transactions keep it. Its sub-categories are archived too.',
+    'empty' => 'No categories here.',
+    'errors' => [
+        'has_history' => 'This category is in use, so it cannot be deleted. You can archive it instead.',
+    ],
+];
