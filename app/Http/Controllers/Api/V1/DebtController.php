@@ -14,6 +14,7 @@ use App\Models\Workspace;
 use App\Support\Finance\Clock;
 use App\Support\Finance\DebtSummary;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -41,7 +42,7 @@ class DebtController extends Controller
             ->when($filters['currency'] ?? null, fn (Builder $query, string $currency) => $query->where('debts.currency', $currency));
 
         $debts = (clone $scope)
-            ->with(['party', 'moneyAccount', 'installments', 'allInstallments', 'payments'])
+            ->with(['party', 'moneyAccount', 'installments' => fn (HasMany $installments) => $installments->chaperone('debt'), 'allInstallments', 'payments.moneyAccount'])
             ->when($filters['direction'] ?? null, fn (Builder $query, string $direction) => $query->where('direction', $direction))
             ->tap(fn (Builder $query) => match ($filters['status'] ?? null) {
                 'overdue' => DebtSummary::whereOverdue($query, Clock::today()),
@@ -63,7 +64,7 @@ class DebtController extends Controller
     {
         Gate::authorize('view', $debt);
 
-        return DebtResource::make($debt->load(['party', 'moneyAccount', 'installments.debt', 'payments.moneyAccount', 'followUps.creator']));
+        return DebtResource::make($debt->load(['party', 'moneyAccount', 'installments' => fn (HasMany $installments) => $installments->chaperone('debt'), 'payments.moneyAccount', 'followUps.creator']));
     }
 
     /**
@@ -79,7 +80,7 @@ class DebtController extends Controller
             $request->file('documents', []),
         );
 
-        $response = DebtResource::make($debt->load(['party', 'moneyAccount', 'installments.debt', 'payments']))->response();
+        $response = DebtResource::make($debt->load(['party', 'moneyAccount', 'installments' => fn (HasMany $installments) => $installments->chaperone('debt'), 'payments.moneyAccount']))->response();
 
         return $debt->wasRecentlyCreated
             ? $response->setStatusCode(201)

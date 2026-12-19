@@ -50,10 +50,14 @@ class AccountBalances
         $rates = app(ExchangeRates::class);
         $base = $this->workspace->base_currency;
 
-        return $accounts->mapWithKeys(function (MoneyAccount $account) use ($totals, $rates, $base): array {
+        $ratesByCurrency = $accounts->pluck('currency')->unique()->mapWithKeys(fn (string $currency): array => [
+            $currency => $rates->latestOnOrBefore($this->workspace, $currency, $base, $this->asOf),
+        ]);
+
+        return $accounts->mapWithKeys(function (MoneyAccount $account) use ($totals, $ratesByCurrency, $base): array {
             $row = $totals->get($account->ledger_account_id);
             $balance = Money::ofMinor((int) ($row->balance_minor ?? 0), $account->currency);
-            $rate = $rates->latestOnOrBefore($this->workspace, $account->currency, $base, $this->asOf);
+            $rate = $ratesByCurrency->get($account->currency);
 
             return [$account->id => new AccountBalance(
                 account: $account,

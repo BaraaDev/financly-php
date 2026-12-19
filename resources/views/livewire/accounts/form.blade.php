@@ -1,5 +1,6 @@
 <div>
     <x-dialog name="account-form" :title="$form->editingId ? __('accounts.edit') : __('accounts.add')">
+        @if ($opened)
         <form wire:submit="save" class="flex flex-col gap-4">
             @unless ($form->editingId)
                 <fieldset class="flex flex-col gap-2">
@@ -53,5 +54,6 @@
                 <x-button type="submit">{{ __('accounts.save') }}</x-button>
             </div>
         </form>
+        @endif
     </x-dialog>
 </div>

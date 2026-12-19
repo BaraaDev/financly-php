@@ -26,6 +26,11 @@ class Form extends Component
 
     public MoneyAccountForm $form;
 
+    /**
+     * The form, and the currencies it lists, render only after the dialog is first opened.
+     */
+    public bool $opened = false;
+
     #[On('open-account-form')]
     public function open(?string $account = null): void
     {
@@ -41,6 +46,7 @@ class Form extends Component
             $this->form->currency = $this->workspace->base_currency;
         }
 
+        $this->opened = true;
         $this->dispatch('open-dialog', 'account-form');
     }
 

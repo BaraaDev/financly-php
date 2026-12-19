@@ -70,12 +70,15 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(Workspace::class, 'default_workspace_id');
     }
 
+    /**
+     * Remembered for the rest of the request: policies, resources and middleware all ask for it.
+     */
     public function activeMembershipIn(Workspace $workspace): ?Membership
     {
-        return $this->memberships()
+        return once(fn (): ?Membership => $this->memberships()
             ->where('workspace_id', $workspace->id)
             ->where('status', MembershipStatus::Active)
-            ->first();
+            ->first());
     }
 
     public function hasTwoFactorEnabled(): bool

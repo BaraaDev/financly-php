@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Once;
 
 #[Fillable([
     'workspace_id', 'user_id', 'invited_email', 'role', 'status', 'invitation_token_hash',
@@ -22,6 +23,19 @@ class Membership extends Model
 {
     /** @use HasFactory<MembershipFactory> */
     use Auditable, HasFactory;
+
+    /**
+     * A changed membership forgets the lookups remembered for this request (User::activeMembershipIn).
+     */
+    protected static function booted(): void
+    {
+        static::saved(function (): void {
+            Once::flush();
+        });
+        static::deleted(function (): void {
+            Once::flush();
+        });
+    }
 
     /**
      * Get the attributes that should be cast.

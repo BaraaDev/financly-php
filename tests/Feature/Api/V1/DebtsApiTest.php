@@ -9,6 +9,7 @@ use App\Models\MoneyAccount;
 use App\Models\Party;
 use App\Models\Workspace;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 
 beforeEach(function () {
@@ -110,4 +111,22 @@ it('answers 403 without permission and 404 for another workspace', function () {
 
     Sanctum::actingAs($this->workspace->owner);
     $this->getJson("{$this->base}/debts/{$debt->ulid}")->assertNotFound();
+});
+
+it('lists debts with the same number of queries however many installments they have', function () {
+    $queriesFor = function (): int {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->getJson("{$this->base}/debts")->assertOk();
+
+        return count(DB::getQueryLog());
+    };
+
+    lend($this->workspace, $this->ahmed, '1200', $this->nbe, installments: 2);
+    $few = $queriesFor();
+
+    lend($this->workspace, $this->ahmed, '12000', $this->nbe, installments: 12);
+    lend($this->workspace, $this->ahmed, '6000', $this->nbe, installments: 6);
+
+    expect($queriesFor())->toBe($few);
 });

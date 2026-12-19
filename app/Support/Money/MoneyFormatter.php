@@ -7,6 +7,7 @@ use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Brick\Money\Context\CustomContext;
 use Brick\Money\Money;
+use Illuminate\Support\Collection;
 
 /**
  * Formats money with Latin digits and grouping in both languages, so digit order never flips (FR-024).
@@ -75,12 +76,18 @@ class MoneyFormatter
     }
 
     /**
-     * The currency label in the current language: "ج.م" or "EGP". Each currency is read once per request.
+     * The currency label in the current language: "ج.م" or "EGP".
      */
     public static function currencyLabel(string $code): string
     {
-        $currency = once(fn (): ?Currency => Currency::query()->find($code));
+        return self::currency($code)?->symbol() ?? $code;
+    }
 
-        return $currency?->symbol() ?? $code;
+    /**
+     * A currency by its code. The whole short list is read once per request, so labels never cost a query each.
+     */
+    public static function currency(string $code): ?Currency
+    {
+        return once(fn (): Collection => Currency::query()->get()->keyBy('code'))->get($code);
     }
 }

@@ -6,6 +6,7 @@
 
 <div>
     <x-dialog name="debt-payment" :title="__('debts.payment.title_'.$direction)">
+        @if ($opened)
         <form wire:submit="save" class="flex flex-col gap-4">
             <p class="text-sm text-ink-secondary">{{ $debt->party->name }} · {{ $debt->title }} · {{ __('debts.payment.remaining', ['amount' => MoneyFormatter::number($debt->remaining()).' '.MoneyFormatter::currencyLabel($debt->currency)]) }}</p>
 
@@ -44,5 +45,6 @@
                 <x-button variant="secondary" x-on:click="$dispatch('close-dialog')">{{ __('debts.close.cancel') }}</x-button>
             </div>
         </form>
+        @endif
     </x-dialog>
 </div>

@@ -4,7 +4,9 @@ namespace App\Http\Resources;
 
 use App\Models\MoneyAccount;
 use App\Models\RecurringOccurrence;
+use App\Models\Workspace;
 use App\Support\Finance\AccountBalance;
+use App\Support\Finance\DashboardFigures;
 use Brick\Money\Money;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -66,19 +68,32 @@ class DashboardResource extends JsonResource
                 'value' => MoneyJson::of($row['value']),
             ], $figures['top_categories'])),
             'accounts' => $this->when($canAccounts, fn () => MoneyAccountResource::collection($figures['accounts'])),
-            'latest_transactions' => $this->when($canTransactions, fn () => TransactionResource::collection($figures['latest_transactions']->take(5)->load(['party', 'recurringRule', 'attachments', 'creator']))),
-            'waiting_occurrences' => $this->when($canTransactions, fn (): array => $figures['waiting_occurrences']->map(fn (RecurringOccurrence $occurrence): array => [
-                'id' => $occurrence->id,
-                'rule' => $occurrence->rule->ulid,
-                'due_on' => $occurrence->due_on->toDateString(),
-                'kind' => $occurrence->rule->template['kind'],
-                'description' => $occurrence->rule->template['description'],
-                'amount' => MoneyJson::of(Money::of(
-                    $occurrence->rule->template['amount'],
-                    MoneyAccount::query()->where('ulid', $occurrence->rule->template['money_account'])->value('currency') ?? $figures['base_currency'],
-                )),
-            ])->values()->all()),
+            'latest_transactions' => $this->when($canTransactions, fn () => TransactionResource::collection($figures['latest_transactions']->take(5)->load(['category.parent', 'party', 'recurringRule', 'attachments', 'creator']))),
+            'waiting_occurrences' => $this->when($canTransactions, fn (): array => $this->waitingOccurrences($request->route('workspace'), $figures['base_currency'])),
             'coming_soon' => $figures['coming_soon'],
         ];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function waitingOccurrences(Workspace $workspace, string $baseCurrency): array
+    {
+        $occurrences = DashboardFigures::waitingOccurrences($workspace);
+        $currencies = $occurrences->isEmpty() ? collect() : MoneyAccount::query()
+            ->whereIn('ulid', $occurrences->map(fn (RecurringOccurrence $occurrence): ?string => $occurrence->rule->template['money_account'] ?? null)->filter()->unique()->values())
+            ->pluck('currency', 'ulid');
+
+        return $occurrences->map(fn (RecurringOccurrence $occurrence): array => [
+            'id' => $occurrence->id,
+            'rule' => $occurrence->rule->ulid,
+            'due_on' => $occurrence->due_on->toDateString(),
+            'kind' => $occurrence->rule->template['kind'],
+            'description' => $occurrence->rule->template['description'],
+            'amount' => MoneyJson::of(Money::of(
+                $occurrence->rule->template['amount'],
+                $currencies->get($occurrence->rule->template['money_account']) ?? $baseCurrency,
+            )),
+        ])->values()->all();
     }
 }

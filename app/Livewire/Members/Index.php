@@ -139,6 +139,7 @@ class Index extends Component
     public function members(): Collection
     {
         return $this->workspace->memberships()
+            ->chaperone('workspace')
             ->with('user')
             ->where('status', MembershipStatus::Active)
             ->orderByRaw('user_id = ? desc', [$this->workspace->owner_id])

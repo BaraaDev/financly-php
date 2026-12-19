@@ -3,7 +3,6 @@
 namespace App\Support\Finance;
 
 use App\Enums\LedgerAccountType;
-use App\Ledger\LedgerPoster;
 use App\Models\Category;
 use App\Models\JournalLine;
 use App\Models\MoneyAccount;
@@ -14,6 +13,7 @@ use Brick\Math\RoundingMode;
 use Brick\Money\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Every dashboard number, read from the ledger, for the web page and the API alike (FR-025, FR-026, specs/004 research R7).
@@ -36,7 +36,6 @@ class DashboardFigures
      *     top_categories: list<array{category: Category, value: Money}>,
      *     accounts: Collection<int, AccountBalance>,
      *     latest_transactions: Collection<int, Transaction>,
-     *     waiting_occurrences: Collection<int, RecurringOccurrence>,
      *     has_accounts: bool,
      *     coming_soon: list<string>
      * }
@@ -61,7 +60,7 @@ class DashboardFigures
         $sixMonthExpenses = array_reduce($chart, fn (Money $sum, array $point): Money => $sum->plus($point['expenses']), Money::zero($currency));
 
         $netWorth = self::netWorth($workspace, $asOf, $balances);
-        $previousNetWorth = self::netWorth($workspace, $month->subDay(), AccountBalances::for($workspace, $month->subDay())->all());
+        $previousNetWorth = self::netWorth($workspace, $month->subDay(), AccountBalances::for($workspace, $month->subDay())->of($balances->map(fn (AccountBalance $balance): MoneyAccount => $balance->account)));
 
         return [
             'month' => $month,
@@ -91,25 +90,49 @@ class DashboardFigures
             'average_expenses_6m' => $sixMonthExpenses->dividedBy(6, RoundingMode::HalfEven),
             'top_categories' => self::topCategoriesFrom($workspace, $movements->where('month', $month->format('Y-m'))),
             'accounts' => $active->values(),
-            'latest_transactions' => Transaction::query()
-                ->withoutGlobalScope('workspace')
-                ->where('workspace_id', $workspace->id)
-                ->with(['moneyAccount', 'toMoneyAccount', 'category'])
-                ->whereDate('occurred_on', '<=', $asOf->toDateString())
-                ->orderByDesc('occurred_on')
-                ->orderByDesc('id')
-                ->limit(20)
-                ->get(),
-            'waiting_occurrences' => RecurringOccurrence::query()
-                ->withoutGlobalScope('workspace')
-                ->where('workspace_id', $workspace->id)
-                ->waiting()
-                ->with('rule')
-                ->orderBy('due_on')
-                ->get(),
-            'has_accounts' => MoneyAccount::query()->withoutGlobalScope('workspace')->where('workspace_id', $workspace->id)->exists(),
+            'latest_transactions' => self::latestTransactions($workspace, $asOf, $balances),
+            'has_accounts' => $balances->isNotEmpty(),
             'coming_soon' => ['debts', 'budget', 'goals'],
         ];
+    }
+
+    /**
+     * Occurrences of recurring transactions waiting for approval, oldest first.
+     *
+     * @return Collection<int, RecurringOccurrence>
+     */
+    public static function waitingOccurrences(Workspace $workspace): Collection
+    {
+        return RecurringOccurrence::query()
+            ->withoutGlobalScope('workspace')
+            ->where('workspace_id', $workspace->id)
+            ->waiting()
+            ->with('rule')
+            ->orderBy('due_on')
+            ->get();
+    }
+
+    /**
+     * The latest twenty transactions, their accounts taken from the balances already read.
+     *
+     * @param  Collection<int, AccountBalance>  $balances  keyed by money account id
+     * @return Collection<int, Transaction>
+     */
+    private static function latestTransactions(Workspace $workspace, CarbonImmutable $asOf, Collection $balances): Collection
+    {
+        return Transaction::query()
+            ->withoutGlobalScope('workspace')
+            ->where('workspace_id', $workspace->id)
+            ->with('category')
+            ->whereDate('occurred_on', '<=', $asOf->toDateString())
+            ->orderByDesc('occurred_on')
+            ->orderByDesc('id')
+            ->limit(20)
+            ->get()
+            ->each(function (Transaction $transaction) use ($balances): void {
+                $transaction->setRelation('moneyAccount', $balances->get($transaction->money_account_id)?->account);
+                $transaction->setRelation('toMoneyAccount', $balances->get($transaction->to_money_account_id)?->account);
+            });
     }
 
     /**
@@ -119,14 +142,13 @@ class DashboardFigures
      */
     public static function netWorth(Workspace $workspace, CarbonImmutable $asOf, Collection $balances): Money
     {
-        $trial = app(LedgerPoster::class)->trialBalance($workspace, $asOf);
-        $minor = 0;
-
-        foreach ($trial->rows as $row) {
-            if (in_array($row['account']->type, [LedgerAccountType::Asset, LedgerAccountType::Liability], true)) {
-                $minor += $row['debit_minor'] - $row['credit_minor'];
-            }
-        }
+        $minor = (int) JournalLine::query()
+            ->join('journal_entries', 'journal_entries.id', '=', 'journal_lines.journal_entry_id')
+            ->join('ledger_accounts', 'ledger_accounts.id', '=', 'journal_lines.ledger_account_id')
+            ->where('journal_lines.workspace_id', $workspace->id)
+            ->whereIn('ledger_accounts.type', [LedgerAccountType::Asset->value, LedgerAccountType::Liability->value])
+            ->whereDate('journal_entries.posted_on', '<=', $asOf->toDateString())
+            ->sum(DB::raw("case when journal_lines.side = 'debit' then journal_lines.base_amount_minor else -journal_lines.base_amount_minor end"));
 
         return $balances->reduce(
             fn (Money $sum, AccountBalance $balance): Money => $sum->plus($balance->unrealizedDifference() ?? Money::zero($workspace->base_currency)),

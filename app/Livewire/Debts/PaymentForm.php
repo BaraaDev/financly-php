@@ -48,6 +48,11 @@ class PaymentForm extends Component
 
     public ?string $ledgerError = null;
 
+    /**
+     * The form, and the accounts it lists, render only after the dialog is first opened.
+     */
+    public bool $opened = false;
+
     #[On('open-debt-payment')]
     public function open(?string $debt = null): void
     {
@@ -67,6 +72,7 @@ class PaymentForm extends Component
         $this->note = '';
         $this->ledgerError = null;
         $this->client_request_id = (string) Str::uuid();
+        $this->opened = true;
 
         $this->dispatch('open-dialog', 'debt-payment');
     }

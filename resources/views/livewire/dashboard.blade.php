@@ -56,7 +56,7 @@
                 <h1 class="text-[26px] leading-tight font-light sm:text-[32px]">{{ __($hour < 12 ? 'dashboard.greeting_morning' : 'dashboard.greeting_evening', ['name' => \Illuminate\Support\Str::before($user->name, ' ')]) }}</h1>
                 <x-pill class="h-7 bg-raised px-3 font-normal">{{ __('dashboard.summary_of', ['month' => $month->translatedFormat('F')]) }}</x-pill>
             </div>
-            <span class="text-xs text-ink-muted">{{ __('dashboard.currency_note', ['currency' => \App\Models\Currency::query()->find($base)?->name() ?? $base]) }}</span>
+            <span class="text-xs text-ink-muted">{{ __('dashboard.currency_note', ['currency' => \App\Support\Money\MoneyFormatter::currency($base)?->name() ?? $base]) }}</span>
         </div>
         </div>
 

@@ -8,6 +8,7 @@ use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Dated exchange rates of a workspace. A rate applies to its exact day; the inverse pair is used when needed (FR-021, FR-023).
@@ -46,8 +47,11 @@ class ExchangeRates
             return new DatedRate(BigDecimal::one(), CarbonImmutable::parse($on->toDateString()));
         }
 
-        $direct = $this->latest($workspace, $from, $to, $on);
-        $inverse = $this->latest($workspace, $to, $from, $on);
+        $latest = $this->latest($workspace, $from, $to, $on)
+            ->unionAll($this->latest($workspace, $to, $from, $on))
+            ->get();
+        $direct = $latest->firstWhere('from_currency', $from);
+        $inverse = $latest->firstWhere('from_currency', $to);
 
         if ($direct !== null && ($inverse === null || $direct->effective_on->gte($inverse->effective_on))) {
             return new DatedRate(BigDecimal::of($direct->rate)->toScale(self::SCALE, RoundingMode::HalfEven), $direct->effective_on);
@@ -60,7 +64,10 @@ class ExchangeRates
         return null;
     }
 
-    private function latest(Workspace $workspace, string $from, string $to, CarbonInterface $on): ?ExchangeRate
+    /**
+     * @return Builder<ExchangeRate>
+     */
+    private function latest(Workspace $workspace, string $from, string $to, CarbonInterface $on): Builder
     {
         return ExchangeRate::query()
             ->withoutGlobalScope('workspace')
@@ -69,7 +76,7 @@ class ExchangeRates
             ->where('to_currency', $to)
             ->whereDate('effective_on', '<=', $on->toDateString())
             ->orderByDesc('effective_on')
-            ->first();
+            ->limit(1);
     }
 
     private function find(Workspace $workspace, string $from, string $to, CarbonInterface $on): ?ExchangeRate
