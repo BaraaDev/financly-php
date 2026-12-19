@@ -104,6 +104,9 @@ class Form extends Component
 
     public ?string $ledgerError = null;
 
+    /** Whether the dialog was opened in this page; until then nothing of the form is drawn. */
+    public bool $opened = false;
+
     #[On('open-debt-form')]
     public function open(?string $direction = null, ?string $party = null): void
     {
@@ -121,6 +124,7 @@ class Form extends Component
         $this->origin = $this->accounts->isEmpty() ? DebtOrigin::ExistingBalance->value : DebtOrigin::AccountMovement->value;
         $this->client_request_id = (string) Str::uuid();
 
+        $this->opened = true;
         $this->dispatch('open-dialog', 'debt-form');
     }
 

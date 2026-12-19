@@ -65,7 +65,7 @@
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- The phone's top bar: where you are, and the avatar that opens the menu (language, appearance and sign-out live there). --}}
             <header @class(['sticky top-0 z-30 h-16 items-center gap-3 bg-canvas/85 px-4 backdrop-blur-md sm:px-8 lg:hidden', 'flex' => ! ($bare ?? false), 'hidden' => $bare ?? false])>
-                <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5">
+                <a href="{{ route('home') }}" wire:navigate class="flex min-w-0 items-center gap-2.5">
                     <x-logo class="size-9 shrink-0" />
                     <span class="flex min-w-0 flex-col gap-0.5 leading-tight">
                         <span class="truncate text-[15px] font-bold text-ink">{{ $workspace?->name ?? 'Financly' }}</span>

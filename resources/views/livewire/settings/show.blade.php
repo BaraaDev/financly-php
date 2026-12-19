@@ -1,7 +1,7 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-5">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <h1 class="text-[30px] font-light">{{ __('settings.title') }}</h1>
-        <x-button variant="secondary" :href="route('settings.security')">{{ __('settings.security') }}</x-button>
+        <x-button variant="secondary" :href="route('settings.security')" wire:navigate>{{ __('settings.security') }}</x-button>
     </div>
 
     <form wire:submit="save" class="flex flex-col gap-5">
@@ -45,7 +45,7 @@
                 <span class="font-bold">{{ __('categories.title') }}</span>
                 <span class="text-sm text-ink-secondary">{{ __('categories.subtitle') }}</span>
             </span>
-            <x-button variant="secondary" :href="route('categories.index', $defaultWorkspace)">{{ __('nav.categories') }}</x-button>
+            <x-button variant="secondary" :href="route('categories.index', $defaultWorkspace)" wire:navigate>{{ __('nav.categories') }}</x-button>
         </x-card>
     @endif
 </div>

@@ -11,6 +11,7 @@ use App\Models\Transaction;
 use App\Models\Workspace;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -188,3 +189,18 @@ it('offers a category search only when the list is long', function (string $type
     'a business with the extended categories' => ['business', true],
     'a personal workspace' => ['personal', false],
 ]);
+
+it('reads nothing for the form until it is opened', function () {
+    $workspace = Workspace::factory()->personal()->create();
+    $nbe = MoneyAccount::factory()->for($workspace)->bank()->create(['name' => 'البنك الأهلي']);
+    enterAs($workspace, $workspace->owner);
+
+    $component = Livewire::actingAs($workspace->owner)->test(Form::class, ['workspace' => $workspace]);
+
+    DB::enableQueryLog();
+    $component->call('$refresh');
+    expect(collect(DB::getQueryLog())->pluck('query')->filter(fn (string $sql): bool => str_contains($sql, 'money_accounts')))->toBeEmpty();
+    $component->assertDontSee($nbe->name);
+
+    $component->call('open')->assertSee($nbe->name);
+});

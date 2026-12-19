@@ -6,7 +6,7 @@
 
 {{-- Brand and workspace stay on top, settings and the user card at the foot; the links between them scroll when they do not fit (accountant mode adds a whole group). --}}
 <div class="flex h-full flex-col gap-1.5 px-4 pt-2 pb-6 lg:pt-6">
-    <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 px-2 pb-4 max-lg:hidden">
+    <a href="{{ route('home') }}" wire:navigate class="flex shrink-0 items-center gap-2.5 px-2 pb-4 max-lg:hidden">
         <x-logo class="size-8" />
         <span class="text-xl font-bold text-ink" dir="ltr">Financly</span>
     </a>
@@ -29,7 +29,7 @@
             @foreach ($group['items'] as $item)
                 <a
                     href="{{ $item['url'] }}"
-                    wire:navigate
+                    wire:navigate.hover
                     @if ($item['active']) aria-current="page" @endif
                     @class([$navItem, $navActive => $item['active'], $navIdle => ! $item['active']])
                 >
@@ -45,7 +45,7 @@
 
     <div class="flex shrink-0 flex-col gap-2">
         @if (Route::has('settings'))
-            <a href="{{ route('settings') }}" wire:navigate @class([$navItem, $navActive => request()->routeIs('settings*'), $navIdle => ! request()->routeIs('settings*')])>
+            <a href="{{ route('settings') }}" wire:navigate.hover @class([$navItem, $navActive => request()->routeIs('settings*'), $navIdle => ! request()->routeIs('settings*')])>
                 <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
                 {{ __('nav.settings') }}
             </a>

@@ -64,6 +64,9 @@ class Form extends Component
 
     public bool $comparing = false;
 
+    /** Whether the dialog was opened in this page; until then nothing of the form is drawn. */
+    public bool $opened = false;
+
     #[On('open-transaction-form')]
     public function open(string $kind = 'expense', ?string $transaction = null, ?string $account = null, ?int $occurrence = null): void
     {
@@ -86,6 +89,7 @@ class Form extends Component
             );
         }
 
+        $this->opened = true;
         $this->dispatch('open-dialog', 'transaction-form');
     }
 

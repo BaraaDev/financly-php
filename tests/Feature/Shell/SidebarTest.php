@@ -33,5 +33,5 @@ it('marks the current item as active', function () {
     $html = $this->actingAs($workspace->owner)->get(route('accounts.index', $workspace))->assertOk()->getContent();
     $link = preg_quote('href="'.route('accounts.index', $workspace).'"', '/');
 
-    expect(preg_match('/'.$link.'\s+wire:navigate\s+aria-current="page"/', $html))->toBe(1);
+    expect(preg_match('/'.$link.'\s+wire:navigate(\.hover)?\s+aria-current="page"/', $html))->toBe(1);
 });
