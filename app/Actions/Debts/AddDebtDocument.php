@@ -35,14 +35,14 @@ class AddDebtDocument
 
             $ulid = Str::lower((string) Str::ulid());
             $extension = strtolower($file->extension() ?: $file->getClientOriginalExtension() ?: 'bin');
-            $path = $file->storeAs('attachments/'.$debt->workspace->ulid, "{$ulid}.{$extension}", AddAttachment::DISK);
+            $path = $file->storeAs('attachments/'.$debt->workspace->ulid, "{$ulid}.{$extension}", AddAttachment::disk());
 
             return Attachment::query()->forceCreate([
                 'ulid' => $ulid,
                 'workspace_id' => $debt->workspace_id,
                 'attachable_type' => $debt->getMorphClass(),
                 'attachable_id' => $debt->id,
-                'disk' => AddAttachment::DISK,
+                'disk' => AddAttachment::disk(),
                 'path' => $path,
                 'original_name' => mb_substr($file->getClientOriginalName(), 0, 255),
                 'mime_type' => $file->getMimeType() ?? 'application/octet-stream',

@@ -80,3 +80,16 @@ it('hides receipts from members without the view permission', function () {
 
     $this->actingAs($officer)->get(route('attachments.show', [$workspace, $attachment]))->assertForbidden();
 });
+
+it('stores receipts on the default disk so production keeps them in the Cloud bucket', function () {
+    config(['filesystems.default' => 'bucket']);
+    Storage::fake('bucket');
+    $workspace = Workspace::factory()->personal()->create();
+    $expense = record(MoneyAccount::factory()->for($workspace)->bank()->create(), TransactionKind::Expense, '50', category($workspace, 'groceries'));
+
+    $attachment = app(AddAttachment::class)->handle($expense, UploadedFile::fake()->image('receipt.jpg'), $workspace->owner);
+
+    expect($attachment->disk)->toBe('bucket');
+    Storage::disk('bucket')->assertExists($attachment->path);
+    Storage::disk('local')->assertMissing($attachment->path);
+});

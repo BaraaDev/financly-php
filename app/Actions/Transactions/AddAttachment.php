@@ -14,7 +14,13 @@ class AddAttachment
 {
     public const MAX_PER_TRANSACTION = 5;
 
-    public const DISK = 'local';
+    /**
+     * The environment's default disk: local in development, the private Cloud bucket in production.
+     */
+    public static function disk(): string
+    {
+        return config('filesystems.default');
+    }
 
     /**
      * Store a receipt on the private disk under the workspace's folder (FR-012).
@@ -37,14 +43,14 @@ class AddAttachment
 
             $ulid = Str::lower((string) Str::ulid());
             $extension = strtolower($file->extension() ?: $file->getClientOriginalExtension() ?: 'bin');
-            $path = $file->storeAs('attachments/'.$transaction->workspace->ulid, "{$ulid}.{$extension}", self::DISK);
+            $path = $file->storeAs('attachments/'.$transaction->workspace->ulid, "{$ulid}.{$extension}", self::disk());
 
             $attachment = Attachment::query()->forceCreate([
                 'ulid' => $ulid,
                 'workspace_id' => $transaction->workspace_id,
                 'attachable_type' => $transaction->getMorphClass(),
                 'attachable_id' => $transaction->id,
-                'disk' => self::DISK,
+                'disk' => self::disk(),
                 'path' => $path,
                 'original_name' => mb_substr($file->getClientOriginalName(), 0, 255),
                 'mime_type' => $file->getMimeType() ?? 'application/octet-stream',
