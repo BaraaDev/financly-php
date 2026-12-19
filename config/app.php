@@ -69,6 +69,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Blocked Clients
+    |--------------------------------------------------------------------------
+    |
+    | Addresses refused before a session is started, so automated traffic
+    | neither keeps the app awake longer than needed nor fills the cache.
+    | A comma-separated list, e.g. BLOCKED_IPS="203.0.113.7,198.51.100.2".
+    |
+    */
+
+    'blocked_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('BLOCKED_IPS', ''))))),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |

@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\StaleTransaction;
+use App\Http\Middleware\BlockClients;
 use App\Http\Middleware\EnsureWorkspaceMember;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrackUserSession;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'workspace.member' => EnsureWorkspaceMember::class,
         ]);
 
+        $middleware->prepend(BlockClients::class);
         $middleware->web(append: [SetLocale::class, TrackUserSession::class]);
         $middleware->api(append: [SetLocale::class]);
 
