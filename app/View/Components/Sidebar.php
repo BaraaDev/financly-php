@@ -18,7 +18,7 @@ class Sidebar extends Component
 {
     public ?Workspace $workspace;
 
-    /** @var list<array{title: string, items: list<array{label: string, url: string, icon: string, active: bool}>}> */
+    /** @var list<array{title: string, items: list<array{label: string, url: string, icon: string, active: bool, exact: bool}>}> */
     public array $groups;
 
     public function __construct()
@@ -27,13 +27,33 @@ class Sidebar extends Component
         $this->groups = $this->workspace ? $this->buildGroups($this->workspace) : [];
     }
 
+    /**
+     * Names the desktop sidebar kept across wire:navigate visits. Anything the sidebar shows changes the name,
+     * so a new workspace, language, role or set of links draws it afresh, while plain page visits reuse it.
+     */
+    public static function persistKey(bool $bare = false): string
+    {
+        $sidebar = new self;
+        $links = array_map(fn (array $group): array => [$group['title'], array_column($group['items'], 'url')], $sidebar->groups);
+
+        return 'sidebar-'.md5((string) json_encode([
+            app()->getLocale(),
+            $bare,
+            auth()->user()?->name,
+            auth()->user()?->appearance,
+            app(CurrentWorkspace::class)->membership()?->role,
+            $sidebar->workspace?->only(['ulid', 'name', 'base_currency', 'archived_at']),
+            $links,
+        ]));
+    }
+
     public function render(): View|Closure|string
     {
         return view('components.sidebar');
     }
 
     /**
-     * @return list<array{title: string, items: list<array{label: string, url: string, icon: string, active: bool}>}>
+     * @return list<array{title: string, items: list<array{label: string, url: string, icon: string, active: bool, exact: bool}>}>
      */
     private function buildGroups(Workspace $workspace): array
     {
@@ -80,6 +100,7 @@ class Sidebar extends Component
                     'url' => route($route, ['workspace' => $workspace]),
                     'icon' => $icon,
                     'active' => request()->routeIs($route) || request()->routeIs(str_replace('.index', '.*', $route)),
+                    'exact' => ! str_ends_with($route, '.index'),
                 ];
             }
 

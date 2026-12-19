@@ -34,3 +34,20 @@ it('follows the device in system mode', function () {
 
     signedInVisit($workspace, 'dashboard', appearance: 'system')->assertScript($isDark, false);
 });
+
+it('keeps the sidebar in place between pages and moves the current link', function () {
+    $workspace = Workspace::factory()->personal()->create();
+    $current = "[...document.querySelectorAll('aside.lg\\\\:block nav > a[aria-current=page]')].map((link) => new URL(link.href).pathname)";
+
+    $page = signedInVisit($workspace, 'dashboard');
+    $page->script("document.querySelector('aside.lg\\\\:block').dataset.kept = 'yes'");
+
+    $page->click(sidebarLink('/transactions'))
+        ->assertPathEndsWith('/transactions')
+        ->assertScript("document.querySelector('aside.lg\\\\:block').dataset.kept", 'yes')
+        ->assertScript($current, ['/w/'.$workspace->ulid.'/transactions'])
+        ->click(sidebarLink('/w/'.$workspace->ulid))
+        ->assertScript("document.querySelector('aside.lg\\\\:block').dataset.kept", 'yes')
+        ->assertScript($current, ['/w/'.$workspace->ulid])
+        ->assertNoJavascriptErrors();
+});

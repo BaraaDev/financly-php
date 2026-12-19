@@ -35,9 +35,12 @@
 
     <div x-data="{ menuOpen: false }" x-on:open-menu.window="menuOpen = true" x-on:keydown.escape.window="menuOpen = false" class="flex min-h-[calc(100vh-4px)]">
         {{-- Desktop sidebar (pages may opt out with the "bare" layout flag, e.g. onboarding, artboard 34) --}}
-        <aside @class(['hidden w-[264px] shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto', 'lg:block' => ! ($bare ?? false)])>
-            <x-sidebar />
-        </aside>
+        {{-- Kept as it is across wire:navigate visits, so only the page changes; the current link is marked in the browser (wire:current). --}}
+        @persist(\App\View\Components\Sidebar::persistKey($bare ?? false))
+            <aside @class(['hidden w-[264px] shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto', 'lg:block' => ! ($bare ?? false)])>
+                <x-sidebar />
+            </aside>
+        @endpersist
 
         {{-- Phone and tablet: the rest of the menu is a sheet that rises from the bottom, opened by the last tab of the bottom bar or by the avatar. --}}
         <div x-show="menuOpen" x-cloak class="fixed inset-0 z-40 lg:hidden">
