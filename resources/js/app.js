@@ -605,3 +605,50 @@ document.addEventListener('livewire:init', () => {
         requestAnimationFrame(() => el.querySelectorAll('select, input[type="date"]').forEach((field) => field.dispatchEvent(new CustomEvent('field-sync'))));
     });
 });
+
+/**
+ * Faster page visits. Links marked wire:navigate.hover fetch their page while the pointer rests on them; a finger
+ * starts that fetch on touch, before the tap ends. A page fetched early is shown only if nothing was saved since:
+ * after a change (a Livewire request) the visit loads the page afresh instead of showing the older copy.
+ */
+document.addEventListener('livewire:init', () => {
+    const fetchedAt = {};
+    let changedAt = 0;
+    const keyOf = (url) => url.pathname + url.search + url.hash;
+
+    window.Livewire.hook('navigate.request', ({ uri }) => {
+        fetchedAt[uri] = performance.now();
+    });
+
+    window.Livewire.interceptRequest(({ onSuccess }) => {
+        onSuccess(() => {
+            changedAt = performance.now();
+        });
+    });
+
+    document.addEventListener('livewire:navigate', (event) => {
+        const { url, history } = event.detail;
+        const key = keyOf(url);
+
+        // Livewire keeps an early copy for 30 seconds after it arrives, and uses it once.
+        const early = fetchedAt[key] !== undefined && performance.now() - fetchedAt[key] < 40000;
+
+        if (! history && early && fetchedAt[key] < changedAt) {
+            event.preventDefault();
+            delete fetchedAt[key];
+            window.location.assign(url.href);
+        }
+    });
+
+    document.addEventListener('livewire:navigated', () => {
+        delete fetchedAt[keyOf(new URL(window.location.href))];
+    });
+
+    document.addEventListener('touchstart', (event) => {
+        const link = event.target.closest?.('a[wire\\:navigate\\.hover]');
+
+        if (link) {
+            link.dispatchEvent(new MouseEvent('mouseenter'));
+        }
+    }, { passive: true, capture: true });
+});

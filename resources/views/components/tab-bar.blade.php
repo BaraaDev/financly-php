@@ -19,7 +19,7 @@
                 <span data-part="traveller" class="pointer-events-none absolute inset-y-1 hidden group-data-moving/tabs:block {{ $pill }}" aria-hidden="true"></span>
 
                 @foreach ($tabs as $item)
-                    <a href="{{ $item['url'] }}" wire:navigate data-tab x-on:click="go($event)" @if ($item['active']) aria-current="page" data-active @endif class="{{ $tab }}">
+                    <a href="{{ $item['url'] }}" wire:navigate.hover data-tab x-on:click="go($event)" @if ($item['active']) aria-current="page" data-active @endif class="{{ $tab }}">
                         <span class="{{ $ownPill }}" aria-hidden="true"></span>
                         <svg data-icon class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $item['icon'] }}"/></svg>
                         <span class="{{ $label }}">{{ $item['label'] }}</span>

@@ -33,7 +33,7 @@
                     <input id="dashboard-search" type="search" name="q" placeholder="{{ __('dashboard.search') }}" class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none placeholder:text-ink-muted">
                 </form>
                 {{-- On phones the search is one tap away, on the transactions page. --}}
-                <a href="{{ route('transactions.index', $workspace) }}" wire:navigate aria-label="{{ __('dashboard.search') }}" class="{{ $toolClass }} flex w-11 items-center justify-center sm:hidden">
+                <a href="{{ route('transactions.index', $workspace) }}" wire:navigate.hover aria-label="{{ __('dashboard.search') }}" class="{{ $toolClass }} flex w-11 items-center justify-center sm:hidden">
                     <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
                 </a>
             @endif
@@ -67,7 +67,7 @@
                     @can('create', \App\Models\MoneyAccount::class)
                         <x-slot:action>
                             @if ($workspace->isOwnedBy($user) && ! $workspace->hasLedgerEntries())
-                                <x-button :href="route('onboarding.first-account', $workspace)" wire:navigate>{{ __('dashboard.add_account') }}</x-button>
+                                <x-button :href="route('onboarding.first-account', $workspace)" wire:navigate.hover>{{ __('dashboard.add_account') }}</x-button>
                             @else
                                 <x-button x-on:click="$dispatch('open-account-form')">{{ __('dashboard.add_account') }}</x-button>
                             @endif
@@ -214,7 +214,7 @@
                                     @php($sign = ['income' => '+', 'expense' => '−'][$transaction->kind->value] ?? '')
                                     <tr wire:key="latest-{{ $transaction->ulid }}" class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 border-t border-subtle px-6 py-3 sm:table-row">
                                         <td class="col-span-2 col-start-1 row-start-1 min-w-0 sm:max-w-[280px] sm:px-6 sm:py-3.5">
-                                            <a href="{{ route('transactions.show', [$workspace, $transaction]) }}" wire:navigate class="block truncate font-bold text-ink">{{ $transaction->description }}</a>
+                                            <a href="{{ route('transactions.show', [$workspace, $transaction]) }}" wire:navigate.hover class="block truncate font-bold text-ink">{{ $transaction->description }}</a>
                                         </td>
                                         <td class="col-start-1 row-start-2 text-xs sm:px-3 sm:py-3.5 sm:text-sm">
                                             @if ($transaction->isTransfer())
@@ -251,7 +251,7 @@
                     <div class="flex items-center justify-between gap-3 pb-2">
                         <h2 class="text-lg">{{ __('dashboard.accounts') }}</h2>
                         @if (Route::has('accounts.index'))
-                            <a href="{{ route('accounts.index', $workspace) }}" wire:navigate class="{{ $cardLink }}">{{ __('dashboard.manage') }}</a>
+                            <a href="{{ route('accounts.index', $workspace) }}" wire:navigate.hover class="{{ $cardLink }}">{{ __('dashboard.manage') }}</a>
                         @endif
                     </div>
                     @forelse ($figures['accounts']->filter(fn ($balance) => $balance->countsAsAvailable()) as $balance)

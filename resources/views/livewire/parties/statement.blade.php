@@ -14,7 +14,7 @@
     </style>
 
     <nav class="flex items-center gap-2 text-sm" aria-label="breadcrumb">
-        <a href="{{ route('debts.index', $workspace) }}" wire:navigate class="font-bold text-positive">{{ __('debts.show.breadcrumb') }}</a>
+        <a href="{{ route('debts.index', $workspace) }}" wire:navigate.hover class="font-bold text-positive">{{ __('debts.show.breadcrumb') }}</a>
         <span class="text-ink-muted" aria-hidden="true">›</span>
         <span class="truncate text-ink-body">{{ $party->name }}</span>
     </nav>
@@ -55,7 +55,7 @@
                             <td class="col-start-1 row-start-2 text-xs text-ink-muted sm:px-5 sm:py-3 sm:text-sm sm:text-ink">{{ $date($row['date']) }}</td>
                             <td class="col-start-2 row-start-2 min-w-0 truncate text-xs sm:px-3 sm:py-3 sm:text-sm">
                                 @if ($row['debt'] && ! $row['debt']->trashed())
-                                    <a href="{{ route('debts.show', [$workspace, $row['debt']]) }}" wire:navigate class="font-bold text-positive">{{ $row['debt']->title }}</a>
+                                    <a href="{{ route('debts.show', [$workspace, $row['debt']]) }}" wire:navigate.hover class="font-bold text-positive">{{ $row['debt']->title }}</a>
                                 @else
                                     {{ $row['debt']?->title }}
                                 @endif

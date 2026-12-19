@@ -5,7 +5,7 @@
 
 {{-- Brand and workspace stay on top, settings and the user card at the foot; the links between them scroll when they do not fit (accountant mode adds a whole group). --}}
 <div class="flex h-full flex-col gap-1.5 px-4 pt-2 pb-6 lg:pt-6">
-    <a href="{{ route('home') }}" wire:navigate class="flex shrink-0 items-center gap-2.5 px-2 pb-4 max-lg:hidden">
+    <a href="{{ route('home') }}" wire:navigate.hover class="flex shrink-0 items-center gap-2.5 px-2 pb-4 max-lg:hidden">
         <x-logo class="size-8" />
         <span class="text-xl font-bold text-ink" dir="ltr">Financly</span>
     </a>

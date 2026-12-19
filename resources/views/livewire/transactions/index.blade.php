@@ -70,7 +70,7 @@
                     @endforeach
                 </x-select>
                 @if (Route::has('categories.index'))
-                    <a href="{{ route('categories.index', $workspace) }}" wire:navigate class="text-sm font-bold text-positive">{{ __('transactions.manage_categories') }}</a>
+                    <a href="{{ route('categories.index', $workspace) }}" wire:navigate.hover class="text-sm font-bold text-positive">{{ __('transactions.manage_categories') }}</a>
                 @endif
             </div>
         @endif

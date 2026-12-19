@@ -10,7 +10,7 @@
 <x-card class="flex flex-col gap-4" data-card="debts">
     <div class="flex items-center justify-between gap-3">
         <h2 class="text-lg">{{ __('dashboard.debts') }}</h2>
-        <a href="{{ route('debts.index', $workspace) }}" wire:navigate class="{{ $cardLink }}">{{ __('dashboard.details') }}</a>
+        <a href="{{ route('debts.index', $workspace) }}" wire:navigate.hover class="{{ $cardLink }}">{{ __('dashboard.details') }}</a>
     </div>
 
     <div class="grid grid-cols-2 gap-3">
@@ -30,7 +30,7 @@
     </div>
 
     @if ($overdue)
-        <a href="{{ route('debts.show', [$workspace, $overdue['debt']]) }}" wire:navigate class="flex items-center gap-2 rounded-2xl bg-danger-bg px-4 py-3 text-sm font-bold text-danger">
+        <a href="{{ route('debts.show', [$workspace, $overdue['debt']]) }}" wire:navigate.hover class="flex items-center gap-2 rounded-2xl bg-danger-bg px-4 py-3 text-sm font-bold text-danger">
             <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>
             {{ __('debts.dashboard.most_overdue_'.$overdue['debt']->direction->value, [
                 'party' => $overdue['debt']->party->name,
@@ -46,7 +46,7 @@
                 $debt = $installment->debt;
                 $amount = $installment->remaining($debt->currency);
             @endphp
-            <a wire:key="upcoming-{{ $installment->id }}" href="{{ route('debts.show', [$workspace, $debt]) }}" wire:navigate class="flex items-center justify-between gap-3 border-b border-subtle py-2.5 last:border-b-0">
+            <a wire:key="upcoming-{{ $installment->id }}" href="{{ route('debts.show', [$workspace, $debt]) }}" wire:navigate.hover class="flex items-center justify-between gap-3 border-b border-subtle py-2.5 last:border-b-0">
                 <span class="flex min-w-0 flex-col">
                     <span class="truncate text-sm font-bold text-ink">{{ $debt->party->name }} · {{ $debt->title }}</span>
                     <span class="text-xs text-ink-secondary">{{ $debt->direction->label() }} · {{ $installment->due_on->locale($locale)->translatedFormat('j F') }}</span>

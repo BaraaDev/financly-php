@@ -34,7 +34,7 @@
 
 <tr wire:key="transaction-{{ $transaction->ulid }}" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 border-b border-subtle px-4 py-3 last:border-b-0 hover:bg-raised/40 sm:table-row sm:p-0">
     <td class="min-w-0 sm:max-w-[360px] sm:px-5 sm:py-3">
-        <a href="{{ route('transactions.show', [$workspace, $transaction]) }}" wire:navigate class="flex items-center gap-3">
+        <a href="{{ route('transactions.show', [$workspace, $transaction]) }}" wire:navigate.hover class="flex items-center gap-3">
             <span @class([
                 'flex size-11 shrink-0 items-center justify-center rounded-xl',
                 'bg-positive-bg text-positive' => $kind === 'income',

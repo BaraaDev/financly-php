@@ -13,7 +13,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="flex min-w-0 flex-col gap-1">
             @if (Route::has('transactions.index'))
-                <a href="{{ route('transactions.index', $workspace) }}" wire:navigate class="text-sm font-bold text-positive">{{ __('transactions.back') }}</a>
+                <a href="{{ route('transactions.index', $workspace) }}" wire:navigate.hover class="text-sm font-bold text-positive">{{ __('transactions.back') }}</a>
             @endif
             <h1 class="break-words text-[30px] font-light">{{ $transaction->description }}</h1>
             <span class="text-[15px] text-ink-secondary">{{ $transaction->occurred_on->locale(app()->getLocale())->translatedFormat('l j F Y') }}</span>

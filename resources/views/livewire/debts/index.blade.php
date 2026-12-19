@@ -128,7 +128,7 @@
                         @endphp
                         <tr wire:key="debt-{{ $debt->ulid }}" @class(['group grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b border-subtle px-4 py-3.5 last:border-b-0 sm:table-row sm:p-0', 'bg-danger-bg/50' => $overdue, 'hover:bg-raised/60' => ! $overdue])>
                             <td class="col-start-1 row-start-1 min-w-0 sm:px-5 sm:py-4">
-                                <a href="{{ route('debts.show', [$workspace, $debt]) }}" wire:navigate class="flex items-center gap-3">
+                                <a href="{{ route('debts.show', [$workspace, $debt]) }}" wire:navigate.hover class="flex items-center gap-3">
                                     @include('livewire.debts.partials.avatar', ['debt' => $debt])
                                     <span class="flex min-w-0 flex-col">
                                         <span class="truncate text-[15px] font-bold text-ink">{{ $debt->party->name }}</span>

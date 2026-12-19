@@ -78,7 +78,7 @@
                         <span class="text-sm text-ink-secondary">{{ __('accounts.current_balance') }}</span>
                     </div>
                     @if (Route::has('transactions.index'))
-                        <a href="{{ route('transactions.index', ['workspace' => $workspace, 'account' => $selected->account->ulid]) }}" wire:navigate class="text-sm font-bold text-positive">{{ __('accounts.all_movements') }}</a>
+                        <a href="{{ route('transactions.index', ['workspace' => $workspace, 'account' => $selected->account->ulid]) }}" wire:navigate.hover class="text-sm font-bold text-positive">{{ __('accounts.all_movements') }}</a>
                     @endif
                 </div>
 

@@ -12,7 +12,7 @@
     <div x-show="open" x-cloak x-transition.opacity.duration.150ms x-on:click.outside="open = false"
         class="absolute inset-x-0 top-full z-30 mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-raised p-2 shadow-lg">
         @foreach ($this->workspaces as $item)
-            <a href="{{ route('dashboard', $item) }}" wire:navigate wire:key="ws-{{ $item->id }}" @class([
+            <a href="{{ route('dashboard', $item) }}" wire:navigate.hover wire:key="ws-{{ $item->id }}" @class([
                 'flex items-center gap-2.5 rounded-full px-3 py-2 text-sm hover:bg-subtle',
                 'bg-positive-bg font-bold' => $item->is($workspace),
                 'opacity-60' => $item->isArchived(),
@@ -29,6 +29,6 @@
             <input type="checkbox" wire:model.live="showArchived" class="accent-brand"> {{ __('workspaces.show_archived') }}
         </label>
 
-        <a href="{{ route('workspaces.create') }}" wire:navigate class="rounded-full border border-dashed border-line-strong px-3 py-2 text-center text-sm font-bold text-ink">+ {{ __('workspaces.new') }}</a>
+        <a href="{{ route('workspaces.create') }}" wire:navigate.hover class="rounded-full border border-dashed border-line-strong px-3 py-2 text-center text-sm font-bold text-ink">+ {{ __('workspaces.new') }}</a>
     </div>
 </div>

@@ -40,7 +40,7 @@
 
 <div class="flex flex-col gap-5">
     <nav class="flex items-center gap-2 text-sm" aria-label="breadcrumb">
-        <a href="{{ route('debts.index', $workspace) }}" wire:navigate class="font-bold text-positive">{{ __('debts.show.breadcrumb') }}</a>
+        <a href="{{ route('debts.index', $workspace) }}" wire:navigate.hover class="font-bold text-positive">{{ __('debts.show.breadcrumb') }}</a>
         <span class="text-ink-muted" aria-hidden="true">›</span>
         <span class="truncate text-ink-body">{{ $debt->party->name }} · {{ $debt->title }}</span>
     </nav>

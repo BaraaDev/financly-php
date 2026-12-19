@@ -51,3 +51,22 @@ it('keeps the sidebar in place between pages and moves the current link', functi
         ->assertScript($current, ['/w/'.$workspace->ulid])
         ->assertNoJavascriptErrors();
 });
+
+it('shows a page fetched early only when nothing changed since', function () {
+    $workspace = Workspace::factory()->personal()->create();
+
+    $page = signedInVisit($workspace, 'dashboard');
+    $page->script('window.samePage = true');
+    $page->hover(sidebarLink('/parties'))->wait(0.5)
+        ->click(sidebarLink('/parties'))
+        ->assertPathEndsWith('/parties')
+        ->assertScript('window.samePage === true', true);
+
+    $page->hover(sidebarLink('/accounts'))->wait(0.5);
+    $page->script('Livewire.all()[0].$wire.$refresh()');
+    $page->wait(0.5)
+        ->click(sidebarLink('/accounts'))
+        ->assertPathEndsWith('/accounts')
+        ->assertScript('window.samePage === undefined', true)
+        ->assertNoJavascriptErrors();
+});

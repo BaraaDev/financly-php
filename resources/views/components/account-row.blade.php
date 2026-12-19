@@ -36,7 +36,7 @@
 @endphp
 
 <{{ $tag }}
-    @if ($href) href="{{ $href }}" wire:navigate @endif
+    @if ($href) href="{{ $href }}" wire:navigate.hover @endif
     @if ($selected) aria-current="true" @endif
     {{ $attributes->class([
         'flex items-center gap-3.5',
