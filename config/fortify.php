@@ -141,12 +141,14 @@ return [
     | These settings configure Fortify's passkey (WebAuthn) support. Passkeys
     | allow users to sign in without needing to remember credentials since
     | they use public-key cryptography - making them immune to breaches.
+    | PASSKEY_ALLOWED_ORIGINS lists every address the app is opened from
+    | (comma separated), such as a subdomain that serves the same site.
     |
     */
 
     'passkeys' => [
         'relying_party_id' => parse_url(config('app.url'), PHP_URL_HOST),
-        'allowed_origins' => [config('app.url')],
+        'allowed_origins' => array_values(array_filter(array_map('trim', explode(',', (string) env('PASSKEY_ALLOWED_ORIGINS', config('app.url')))))),
         'timeout' => 60000,
     ],
 
