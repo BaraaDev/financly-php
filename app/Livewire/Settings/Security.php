@@ -12,12 +12,14 @@ use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\GenerateNewRecoveryCodes;
 use Laravel\Fortify\Contracts\UpdatesUserPasswords;
+use Laravel\Passkeys\Actions\DeletePasskey;
+use Laravel\Passkeys\Passkey;
 use Laravel\Sanctum\PersonalAccessToken;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 /**
- * Settings › Security: password, two-step verification, web sessions and mobile devices (FR-003 to FR-005).
+ * Settings › Security: password, two-step verification, passkeys, web sessions and mobile devices (FR-003 to FR-005).
  */
 class Security extends Component
 {
@@ -99,6 +101,39 @@ class Security extends Component
     }
 
     /**
+     * Ask the browser to create a passkey (fingerprint, face or device PIN), named after this browser and system.
+     */
+    public function addPasskey(): void
+    {
+        if ($this->redirectIfPasswordNotConfirmed()) {
+            return;
+        }
+
+        $this->dispatch('register-passkey', name: $this->describeAgent((string) request()->userAgent()));
+    }
+
+    /**
+     * Refresh the list after the browser registered a passkey through Fortify's route.
+     */
+    public function passkeyAdded(): void
+    {
+        unset($this->passkeys);
+        $this->dispatch('toast', message: __('settings.passkey_added'));
+    }
+
+    public function deletePasskey(DeletePasskey $delete, int $passkeyId): void
+    {
+        if ($this->redirectIfPasswordNotConfirmed()) {
+            return;
+        }
+
+        $delete(Auth::user(), Auth::user()->passkeys()->findOrFail($passkeyId));
+
+        unset($this->passkeys);
+        $this->dispatch('toast', message: __('settings.passkey_removed'));
+    }
+
+    /**
      * End one of the user's other web sessions.
      */
     public function endSession(SessionRegistry $registry, string $sessionId): void
@@ -135,6 +170,15 @@ class Security extends Component
                 'current' => $id === session()->getId(),
             ])
             ->values();
+    }
+
+    /**
+     * @return Collection<int, Passkey>
+     */
+    #[Computed]
+    public function passkeys(): Collection
+    {
+        return Auth::user()->passkeys()->latest()->get();
     }
 
     /**

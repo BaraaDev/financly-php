@@ -36,6 +36,7 @@ return [
     'two_factor_use_code' => 'Use the app code',
     'two_factor_sign_in' => 'Sign in with two-step verification',
     'two_factor_sign_in_hint' => 'Enter the 6-digit code from your authenticator app, or a recovery code.',
+    'passkey_sign_in' => 'Sign in with fingerprint',
     'recovery_code' => 'Recovery code',
     'confirm_title' => 'Confirm your password',
     'confirm_text' => 'This is a sensitive area. Enter your password to continue.',

@@ -652,3 +652,66 @@ document.addEventListener('livewire:init', () => {
         }
     }, { passive: true, capture: true });
 });
+
+/**
+ * Passkeys (fingerprint, face or device PIN) through the browser's WebAuthn API and Fortify's passkey routes.
+ * Both resolve to null when the person cancels the prompt, and throw a message the page can show otherwise.
+ */
+const passkeyRequest = async (method, url, body) => {
+    const response = await fetch(url, {
+        method,
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+        },
+        body: body ? JSON.stringify(body) : undefined,
+        credentials: 'same-origin',
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (! response.ok) {
+        throw new Error(Object.values(data.errors ?? {})[0]?.[0] ?? data.message ?? response.statusText);
+    }
+
+    return data;
+};
+
+const cancelled = (error) => error?.name === 'NotAllowedError' || error?.name === 'AbortError';
+
+window.passkeysSupported = () => typeof window.PublicKeyCredential?.parseCreationOptionsFromJSON === 'function';
+
+window.registerPasskey = async (name) => {
+    const { options } = await passkeyRequest('GET', '/user/passkeys/options');
+
+    try {
+        const credential = await navigator.credentials.create({ publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(options) });
+
+        return await passkeyRequest('POST', '/user/passkeys', { name, credential: credential.toJSON() });
+    } catch (error) {
+        if (cancelled(error)) {
+            return null;
+        }
+
+        throw error;
+    }
+};
+
+window.signInWithPasskey = async (remember = false) => {
+    const { options } = await passkeyRequest('GET', '/passkeys/login/options');
+
+    try {
+        const credential = await navigator.credentials.get({ publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options) });
+        const { redirect } = await passkeyRequest('POST', '/passkeys/login', { credential: credential.toJSON(), remember });
+
+        window.location.assign(redirect);
+
+        return redirect;
+    } catch (error) {
+        if (cancelled(error)) {
+            return null;
+        }
+
+        throw error;
+    }
+};

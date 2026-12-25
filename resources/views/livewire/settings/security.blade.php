@@ -49,6 +49,34 @@
         @endif
     </x-card>
 
+    <x-card class="flex flex-col gap-4"
+        x-data="{ supported: window.passkeysSupported?.() ?? false, busy: false, error: '' }"
+        x-on:register-passkey.window="busy = true; error = ''; window.registerPasskey($event.detail.name).then((added) => added && $wire.passkeyAdded()).catch((failure) => error = failure.message).finally(() => busy = false)">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+                <h2 class="text-lg">{{ __('settings.passkeys') }}</h2>
+                <p class="text-sm text-ink-secondary">{{ __('settings.passkeys_text') }}</p>
+            </div>
+            @if ($this->passkeys->isNotEmpty())
+                <x-pill tone="positive" icon="check">{{ __('settings.enabled') }}</x-pill>
+            @endif
+        </div>
+
+        @foreach ($this->passkeys as $passkey)
+            <div wire:key="passkey-{{ $passkey->id }}" class="flex flex-wrap items-center gap-3 border-b border-subtle py-3 last:border-b-0">
+                <div class="flex min-w-[200px] flex-1 flex-col gap-1">
+                    <span class="font-bold">{{ $passkey->name }}</span>
+                    <span class="text-sm text-ink-muted">{{ $passkey->last_used_at ? __('settings.last_used', ['time' => $passkey->last_used_at->diffForHumans()]) : __('settings.never_used') }}</span>
+                </div>
+                <x-button variant="danger-soft" size="sm" wire:click="deletePasskey({{ $passkey->id }})">{{ __('settings.remove_passkey') }}</x-button>
+            </div>
+        @endforeach
+
+        <p x-show="! supported" x-cloak class="text-sm text-ink-muted">{{ __('settings.passkeys_unsupported') }}</p>
+        <p x-show="error" x-text="error" x-cloak class="text-sm text-danger"></p>
+        <x-button x-show="supported" wire:click="addPasskey" x-bind:disabled="busy" class="self-start">{{ __('settings.add_passkey') }}</x-button>
+    </x-card>
+
     <x-card class="flex flex-col gap-2">
         <h2 class="pb-2 text-lg">{{ __('settings.sessions') }}</h2>
         @forelse ($this->sessions as $session)

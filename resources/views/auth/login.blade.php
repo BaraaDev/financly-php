@@ -31,5 +31,13 @@
         <x-button type="submit" size="lg">{{ __('auth_ui.sign_in') }}</x-button>
     </form>
 
+    <div x-data="{ supported: window.passkeysSupported?.() ?? false, busy: false, error: '' }" x-show="supported" x-cloak class="flex flex-col gap-2">
+        <button type="button" x-bind:disabled="busy" x-on:click="busy = true; error = ''; window.signInWithPasskey(document.querySelector('[name=remember]')?.checked ?? false).catch((failure) => error = failure.message).finally(() => busy = false)" class="flex h-11 items-center justify-center gap-2 rounded-full border border-line-strong text-sm font-bold text-ink hover:bg-raised disabled:opacity-60">
+            <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v4M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12c0 3 .5 5 2 7M17 16.5c-.3 1.3-.8 2.4-1.5 3.5M12 4a8 8 0 0 0-8 8c0 1.2.1 2.3.4 3.3M20 12a8 8 0 0 0-3-6.2"/></svg>
+            {{ __('auth_ui.passkey_sign_in') }}
+        </button>
+        <p x-show="error" x-text="error" class="text-sm text-danger"></p>
+    </div>
+
     <x-alert tone="info">{{ __('auth_ui.security_note') }}</x-alert>
 </x-layouts::guest>
