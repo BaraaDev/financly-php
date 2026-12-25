@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ApplePayPaymentController;
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuthTokenController;
 use App\Http\Controllers\Api\V1\CategoryController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Api\V1\PartyController;
 use App\Http\Controllers\Api\V1\PartyStatementController;
 use App\Http\Controllers\Api\V1\TransactionController;
 use App\Http\Controllers\Api\V1\WorkspaceController;
+use App\Http\Middleware\RefuseLimitedTokens;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
@@ -21,7 +23,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         ->middleware('throttle:login')
         ->name('auth.token.store');
 
-    Route::middleware('auth:sanctum')->group(function (): void {
+    // The one route a token made under Settings › Apple Pay opens. The iPhone's Shortcuts app posts each payment here.
+    Route::post('workspaces/{workspace}/apple-pay', [ApplePayPaymentController::class, 'store'])
+        ->middleware(['auth:sanctum', 'workspace.member'])
+        ->name('apple-pay.store');
+
+    Route::middleware(['auth:sanctum', RefuseLimitedTokens::class])->group(function (): void {
         Route::delete('auth/token', [AuthTokenController::class, 'destroy'])->name('auth.token.destroy');
         Route::get('me', MeController::class)->name('me');
 

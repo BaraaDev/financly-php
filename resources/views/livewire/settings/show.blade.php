@@ -48,4 +48,14 @@
             <x-button variant="secondary" :href="route('categories.index', $defaultWorkspace)" wire:navigate.hover>{{ __('nav.categories') }}</x-button>
         </x-card>
     @endif
+
+    @if ($defaultWorkspace)
+        <x-card class="flex flex-wrap items-center justify-between gap-3">
+            <span class="flex flex-col gap-1">
+                <span class="font-bold">{{ __('apple_pay.title') }}</span>
+                <span class="text-sm text-ink-secondary">{{ __('apple_pay.settings_text') }}</span>
+            </span>
+            <x-button variant="secondary" :href="route('apple-pay.setup', $defaultWorkspace)" wire:navigate.hover>{{ __('apple_pay.set_up') }}</x-button>
+        </x-card>
+    @endif
 </div>

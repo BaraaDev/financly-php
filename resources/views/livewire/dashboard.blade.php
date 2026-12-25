@@ -60,6 +60,13 @@
         </div>
         </div>
 
+        @if ($this->pendingApplePay > 0)
+            <x-alert tone="warning">
+                {{ trans_choice('apple_pay.pending_notice', $this->pendingApplePay, ['count' => $this->pendingApplePay]) }}
+                <a href="{{ route('apple-pay.setup', $workspace) }}" wire:navigate.hover class="font-bold underline">{{ __('apple_pay.review') }}</a>
+            </x-alert>
+        @endif
+
         @if ($canAccounts && ! $figures['has_accounts'])
             <x-card>
                 <x-empty-state :title="__('dashboard.empty_title')" icon="M3 6h18v12H3zM3 10h18M16 15h2">

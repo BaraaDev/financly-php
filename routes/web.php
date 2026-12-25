@@ -5,6 +5,7 @@ use App\Http\Controllers\PartyStatementExportController;
 use App\Http\Controllers\PreferencesController;
 use App\Http\Controllers\TransactionExportController;
 use App\Livewire\Accounts\Index as Accounts;
+use App\Livewire\ApplePay\Setup as ApplePaySetup;
 use App\Livewire\Audit\Index as AuditLog;
 use App\Livewire\Categories\Index as Categories;
 use App\Livewire\Currencies\Rates;
@@ -73,6 +74,7 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
         Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])->name('attachments.show');
         Route::livewire('/members', Members::class)->name('members.index');
         Route::livewire('/exchange-rates', Rates::class)->name('currencies.rates');
+        Route::livewire('/apple-pay', ApplePaySetup::class)->name('apple-pay.setup');
         Route::livewire('/parties', Parties::class)->name('parties.index');
         Route::livewire('/ledger', Entries::class)->name('ledger.entries');
         Route::livewire('/ledger/trial-balance', TrialBalance::class)->name('ledger.trial-balance');

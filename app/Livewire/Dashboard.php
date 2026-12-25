@@ -2,7 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Models\ApplePayPayment;
 use App\Models\DebtInstallment;
+use App\Models\Transaction;
 use App\Models\Workspace;
 use App\Support\Finance\Clock;
 use App\Support\Finance\DashboardFigures;
@@ -55,6 +57,15 @@ class Dashboard extends Component
     public function figures(): array
     {
         return DashboardFigures::for($this->workspace, $this->selectedMonth);
+    }
+
+    /**
+     * How many Apple Pay payments wait for their account, for members who may record them.
+     */
+    #[Computed]
+    public function pendingApplePay(): int
+    {
+        return auth()->user()->can('create', Transaction::class) ? ApplePayPayment::query()->pending()->count() : 0;
     }
 
     /**
