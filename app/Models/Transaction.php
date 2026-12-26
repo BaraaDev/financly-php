@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable([
     'workspace_id', 'kind', 'occurred_on', 'amount_minor', 'currency', 'money_account_id', 'to_money_account_id',
     'to_amount_minor', 'to_currency', 'category_id', 'party_id', 'description', 'note', 'rate', 'base_amount_minor',
-    'base_currency', 'journal_entry_id', 'recurring_rule_id', 'client_request_id', 'version', 'attachments_count',
+    'base_currency', 'journal_entry_id', 'recurring_rule_id', 'client_request_id', 'request_fingerprint', 'version', 'attachments_count',
     'created_by', 'updated_by',
 ])]
 class Transaction extends Model

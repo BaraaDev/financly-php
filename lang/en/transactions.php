@@ -89,6 +89,9 @@ return [
     'default_transfer_description' => 'Transfer to :account',
     'export_headers' => ['date' => 'Date', 'kind' => 'Type', 'description' => 'Description', 'category' => 'Category', 'account' => 'Account', 'to_account' => 'To account', 'party' => 'Party', 'amount' => 'Amount', 'currency' => 'Currency', 'base_amount' => 'Base amount', 'base_currency' => 'Base currency', 'note' => 'Note'],
     'errors' => [
+        'idempotency_conflict' => 'This request ID belongs to a different submission.',
+        'reconciliation_required' => 'Check the original submission before continuing.',
+        'workspace_archived' => 'This workspace is archived.',
         'stale' => 'This transaction changed after you opened it. Show the latest version, then edit.',
         'same_account' => 'Choose two different accounts for a transfer.',
         'too_many_attachments' => 'A transaction can have at most 5 attachments.',

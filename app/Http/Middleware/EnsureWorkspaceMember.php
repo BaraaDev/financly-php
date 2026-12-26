@@ -37,6 +37,14 @@ class EnsureWorkspaceMember
         app(CurrentWorkspace::class)->set($workspace, $membership->load('denials'));
         $user->unsetRelation('roles')->unsetRelation('permissions');
 
-        return $next($request);
+        try {
+            if ($request->is('api/*') && ! $request->isMethodSafe() && $workspace->isArchived()) {
+                return response()->json(['message' => __('transactions.errors.workspace_archived'), 'code' => 'workspace_archived'], 403);
+            }
+
+            return $next($request);
+        } finally {
+            setPermissionsTeamId(null);
+        }
     }
 }

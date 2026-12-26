@@ -12,6 +12,7 @@ use App\Rules\ValidMoney;
 use App\Support\CurrentWorkspace;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class StoreTransactionRequest extends FormRequest
@@ -28,8 +29,11 @@ class StoreTransactionRequest extends FormRequest
      */
     public function rules(): array
     {
+        $key = $this->input('client_request_id');
+        $replay = Str::isUuid($key) && Transaction::withTrashed()->where('workspace_id', $this->route('workspace')->id)->where('client_request_id', $key)->exists();
+
         return [
-            ...self::rulesFor($this->all()),
+            ...self::rulesFor($this->all(), $replay),
             'repeat' => [$this->input('kind') === TransactionKind::Transfer->value ? 'prohibited' : 'nullable', 'array'],
             ...($this->filled('repeat') ? self::repeatRules('repeat.', 'occurred_on', keyed: true) : []),
             'client_request_id' => ['required', 'uuid'],
@@ -51,7 +55,7 @@ class StoreTransactionRequest extends FormRequest
      * @param  array<string, mixed>  $input
      * @return array<string, array<mixed>>
      */
-    public static function rulesFor(array $input): array
+    public static function rulesFor(array $input, bool $replay = false): array
     {
         $workspaceId = app(CurrentWorkspace::class)->workspace()?->id;
         $kind = TransactionKind::tryFrom((string) ($input['kind'] ?? ''));
@@ -60,7 +64,7 @@ class StoreTransactionRequest extends FormRequest
         $destination = self::account($input['to_money_account'] ?? null);
         $differentCurrencies = $isTransfer && $source !== null && $destination !== null && $source->currency !== $destination->currency;
 
-        $activeAccount = Rule::exists('money_accounts', 'ulid')->where('workspace_id', $workspaceId)->whereNull('archived_at');
+        $activeAccount = Rule::exists('money_accounts', 'ulid')->where('workspace_id', $workspaceId)->unless($replay, fn ($rule) => $rule->whereNull('archived_at'));
 
         return [
             'kind' => ['required', Rule::enum(TransactionKind::class)],
@@ -71,8 +75,7 @@ class StoreTransactionRequest extends FormRequest
                 ? ['nullable']
                 : ['required', 'string', Rule::exists('categories', 'ulid')
                     ->where('workspace_id', $workspaceId)
-                    ->whereNull('archived_at')
-                    ->where('kind', $kind?->categoryKind()?->value)],
+                    ->unless($replay, fn ($rule) => $rule->whereNull('archived_at')->where('kind', $kind?->categoryKind()?->value))],
             'party' => ['nullable', 'string', Rule::exists('parties', 'ulid')->where('workspace_id', $workspaceId)],
             'description' => ['nullable', 'string', 'max:160'],
             'note' => ['nullable', 'string', 'max:2000'],
@@ -81,7 +84,7 @@ class StoreTransactionRequest extends FormRequest
                 : ['nullable'],
             'to_amount' => $differentCurrencies
                 ? ['required', new ValidMoney($destination->currency)]
-                : ['nullable'],
+                : ['nullable', new ValidMoney($source?->currency ?? 'EGP', allowZero: true)],
         ];
     }
 

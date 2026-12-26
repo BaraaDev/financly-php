@@ -52,6 +52,12 @@ class ValidMoney implements ValidationRule
             return;
         }
 
+        if ($money->getMinorAmount()->isGreaterThan('9007199254740991')) {
+            $fail('validation.money.invalid')->translate();
+
+            return;
+        }
+
         if (! $this->allowZero && $money->isZero()) {
             $fail('validation.money.positive')->translate();
         }

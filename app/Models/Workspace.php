@@ -104,6 +104,42 @@ class Workspace extends Model
         return $this->hasMany(JournalEntry::class)->withoutGlobalScope('workspace');
     }
 
+    /** @return HasMany<Transaction, $this> */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /** @return HasMany<Attachment, $this> */
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(Attachment::class);
+    }
+
+    /** @return HasMany<Debt, $this> */
+    public function debts(): HasMany
+    {
+        return $this->hasMany(Debt::class);
+    }
+
+    /** @return HasMany<DebtPayment, $this> */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(DebtPayment::class);
+    }
+
+    /** @return HasMany<Party, $this> */
+    public function parties(): HasMany
+    {
+        return $this->hasMany(Party::class);
+    }
+
+    /** @return HasMany<MoneyAccount, $this> */
+    public function moneyAccounts(): HasMany
+    {
+        return $this->hasMany(MoneyAccount::class);
+    }
+
     public function hasLedgerEntries(): bool
     {
         return $this->journalEntries()->exists();

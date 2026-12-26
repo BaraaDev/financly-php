@@ -9,6 +9,7 @@ use App\Actions\Recurring\SkipOccurrence;
 use App\Actions\Transactions\TransactionData;
 use App\Enums\OccurrenceStatus;
 use App\Enums\TransactionKind;
+use App\Exceptions\ReplayConflict;
 use App\Models\MoneyAccount;
 use App\Models\RecurringOccurrence;
 use App\Models\RecurringRule;
@@ -166,6 +167,6 @@ it('does not start a second rule when the request is repeated after its first en
     $first = $start();
     $first->delete();
 
-    expect($start()->id)->toBe($first->id)
+    expect(fn () => $start())->toThrow(fn (ReplayConflict $conflict) => expect($conflict->reason)->toBe('reconciliation_required'))
         ->and(RecurringRule::query()->withoutGlobalScopes()->where('workspace_id', $this->workspace->id)->count())->toBe(1);
 });

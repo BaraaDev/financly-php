@@ -70,7 +70,7 @@ trait Auditable
      */
     protected function auditableValues(array $attributes): array
     {
-        $excluded = array_merge(['created_at', 'updated_at'], $this->getHidden());
+        $excluded = array_merge(['created_at', 'updated_at', 'request_fingerprint'], $this->getHidden());
 
         return Arr::except($attributes, $excluded);
     }

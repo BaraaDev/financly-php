@@ -9,6 +9,7 @@ use App\Models\RecurringRule;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Support\Finance\RequestFingerprint;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
@@ -24,14 +25,15 @@ class RecordTransaction
      * Repeating a client request id returns the first transaction instead of recording again (FR-032).
      * The returned model's wasRecentlyCreated is false for a replay.
      */
-    public function handle(Workspace $workspace, TransactionData $data, ?User $actor = null, ?string $clientRequestId = null, ?RecurringRule $recurringRule = null): Transaction
+    public function handle(Workspace $workspace, TransactionData $data, ?User $actor = null, ?string $clientRequestId = null, ?RecurringRule $recurringRule = null, ?array $repeat = null): Transaction
     {
-        if ($clientRequestId !== null && ($existing = $this->findByRequestId($workspace, $clientRequestId)) !== null) {
+        $fingerprint = $clientRequestId !== null ? RequestFingerprint::transaction($data, $actor?->id, $repeat) : null;
+        if ($clientRequestId !== null && ($existing = $this->replay($workspace, $clientRequestId, $fingerprint)) !== null) {
             return $existing;
         }
 
         try {
-            return DB::transaction(function () use ($workspace, $data, $actor, $clientRequestId, $recurringRule): Transaction {
+            return DB::transaction(function () use ($workspace, $data, $actor, $clientRequestId, $recurringRule, $fingerprint): Transaction {
                 $transaction = Transaction::query()->create([
                     ...$data->attributes(),
                     'workspace_id' => $workspace->id,
@@ -40,6 +42,7 @@ class RecordTransaction
                     'base_currency' => $workspace->base_currency,
                     'recurring_rule_id' => $recurringRule?->id,
                     'client_request_id' => $clientRequestId,
+                    'request_fingerprint' => $fingerprint,
                     'version' => 1,
                     'attachments_count' => 0,
                     'created_by' => $actor?->id,
@@ -50,8 +53,8 @@ class RecordTransaction
                 return $transaction;
             });
         } catch (UniqueConstraintViolationException $exception) {
-            return $clientRequestId !== null
-                ? $this->findByRequestId($workspace, $clientRequestId) ?? throw $exception
+            return $clientRequestId !== null && RequestFingerprint::isKeyViolation($exception, 'transactions')
+                ? $this->replay($workspace, $clientRequestId, $fingerprint) ?? throw $exception
                 : throw $exception;
         }
     }
@@ -74,13 +77,18 @@ class RecordTransaction
         return $entry;
     }
 
-    private function findByRequestId(Workspace $workspace, string $clientRequestId): ?Transaction
+    public function replay(Workspace $workspace, string $clientRequestId, string $fingerprint): ?Transaction
     {
-        return Transaction::query()
+        $existing = Transaction::query()
             ->withoutGlobalScope('workspace')
             ->withTrashed()
             ->where('workspace_id', $workspace->id)
             ->where('client_request_id', $clientRequestId)
             ->first();
+        if ($existing !== null) {
+            RequestFingerprint::verify($existing, $fingerprint);
+        }
+
+        return $existing;
     }
 }

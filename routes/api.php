@@ -32,7 +32,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::delete('auth/token', [AuthTokenController::class, 'destroy'])->name('auth.token.destroy');
         Route::get('me', MeController::class)->name('me');
 
-        Route::prefix('workspaces/{workspace}')->middleware('workspace.member')->group(function (): void {
+        Route::prefix('workspaces/{workspace}')->middleware('workspace.member')->scopeBindings()->group(function (): void {
             Route::get('/', [WorkspaceController::class, 'show'])->name('workspaces.show');
             Route::get('exchange-rates', ExchangeRateController::class)->name('exchange-rates.show');
             Route::get('parties', [PartyController::class, 'index'])->name('parties.index');

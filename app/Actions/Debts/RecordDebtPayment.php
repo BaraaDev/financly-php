@@ -11,6 +11,7 @@ use App\Models\DebtPayment;
 use App\Models\MoneyAccount;
 use App\Models\User;
 use App\Support\Finance\PaymentAllocator;
+use App\Support\Finance\RequestFingerprint;
 use Brick\Money\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -38,17 +39,19 @@ class RecordDebtPayment
         ?User $actor = null,
         ?string $clientRequestId = null,
     ): DebtPayment {
-        if ($clientRequestId !== null && ($existing = $this->findByRequestId($debt, $clientRequestId)) !== null) {
+        $fingerprint = $clientRequestId !== null ? RequestFingerprint::payment($actor?->id, $debt, $paidOn, $amount, $account, $accountAmount, $note) : null;
+        if ($clientRequestId !== null && ($existing = $this->replay($debt, $clientRequestId, $fingerprint)) !== null) {
             return $existing;
         }
-
-        if ($debt->isClosed()) {
-            throw ValidationException::withMessages(['debt' => __('debts.errors.closed')]);
-        }
-
         try {
-            return DB::transaction(function () use ($debt, $amount, $paidOn, $account, $accountAmount, $note, $actor, $clientRequestId): DebtPayment {
+            return DB::transaction(function () use ($debt, $amount, $paidOn, $account, $accountAmount, $note, $actor, $clientRequestId, $fingerprint): DebtPayment {
                 $current = self::lock($debt);
+                if ($clientRequestId !== null && ($existing = $this->replay($current, $clientRequestId, $fingerprint)) !== null) {
+                    return $existing;
+                }
+                if ($current->isClosed()) {
+                    throw ValidationException::withMessages(['debt' => __('debts.errors.closed')]);
+                }
                 $allocations = PaymentAllocator::allocate($current, $amount->getMinorAmount()->toInt());
 
                 $payment = DebtPayment::query()->create([
@@ -62,6 +65,7 @@ class RecordDebtPayment
                     'account_amount_minor' => $account->currency !== $current->currency ? $accountAmount?->getMinorAmount()->toInt() : null,
                     'note' => $note,
                     'client_request_id' => $clientRequestId,
+                    'request_fingerprint' => $fingerprint,
                     'created_by' => $actor?->id,
                 ]);
 
@@ -78,8 +82,8 @@ class RecordDebtPayment
                 return $payment;
             });
         } catch (UniqueConstraintViolationException $exception) {
-            return $clientRequestId !== null
-                ? $this->findByRequestId($debt, $clientRequestId) ?? throw $exception
+            return $clientRequestId !== null && RequestFingerprint::isKeyViolation($exception, 'debt_payments')
+                ? $this->replay($debt, $clientRequestId, $fingerprint) ?? throw $exception
                 : throw $exception;
         }
     }
@@ -115,13 +119,18 @@ class RecordDebtPayment
         }
     }
 
-    private function findByRequestId(Debt $debt, string $clientRequestId): ?DebtPayment
+    private function replay(Debt $debt, string $clientRequestId, string $fingerprint): ?DebtPayment
     {
-        return DebtPayment::query()
+        $existing = DebtPayment::query()
             ->withoutGlobalScope('workspace')
             ->withTrashed()
             ->where('workspace_id', $debt->workspace_id)
             ->where('client_request_id', $clientRequestId)
             ->first();
+        if ($existing !== null) {
+            RequestFingerprint::verify($existing, $fingerprint);
+        }
+
+        return $existing;
     }
 }

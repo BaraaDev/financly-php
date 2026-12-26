@@ -35,13 +35,16 @@ class TransactionController extends Controller
     {
         Gate::authorize('viewAny', Transaction::class);
 
-        $filters = TransactionFilters::fromArray($request->validate(TransactionFilters::rules()));
+        $lookup = $request->has('client_request_id');
+        $filters = $lookup
+            ? new TransactionFilters(clientRequestId: $request->validate(['client_request_id' => ['required', 'uuid']])['client_request_id'])
+            : TransactionFilters::fromArray($request->validate(TransactionFilters::rules()));
 
         $transactions = $filters->query($workspace)
             ->with(self::RELATIONS)
             ->orderByDesc('occurred_on')
             ->orderByDesc('id')
-            ->cursorPaginate(25);
+            ->cursorPaginate(25, cursorName: $lookup ? 'lookup_cursor' : 'cursor');
 
         return TransactionResource::collection($transactions)->additional(['meta' => [
             'summary' => array_map(MoneyJson::of(...), $filters->summary($workspace)),

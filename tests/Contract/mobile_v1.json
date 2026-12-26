@@ -1,0 +1,5 @@
+{
+  "profile": {"id": 1, "name": "Member", "email": "member@example.test", "workspaces": [], "two_factor_enabled": false},
+  "transaction": {"id": "01jdd000000000000000000001", "kind": "expense", "amount": {"amount": "12.50", "amount_minor": 1250, "currency": "EGP"}, "version": 1, "history": [], "attachments": [], "can": {"update": true, "delete": true}},
+  "debt": {"id": "01jdd000000000000000000002", "direction": "i_owe", "remaining": {"amount": "100.00", "amount_minor": 10000, "currency": "EGP"}, "installments": [], "payments": [], "can": {"pay": true}}
+}
