@@ -20,6 +20,7 @@ class DebtPaymentResource extends JsonResource
     {
         return [
             'id' => $this->ulid,
+            'client_request_id' => $this->client_request_id,
             'kind' => $this->kind->value,
             'paid_on' => $this->paid_on->toDateString(),
             'amount' => MoneyJson::of($this->amount),

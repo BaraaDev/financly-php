@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 #[Fillable([
     'workspace_id', 'debt_id', 'kind', 'paid_on', 'amount_minor', 'currency', 'money_account_id', 'account_amount_minor',
-    'note', 'journal_entry_id', 'client_request_id', 'created_by',
+    'note', 'journal_entry_id', 'client_request_id', 'request_fingerprint', 'created_by',
 ])]
 class DebtPayment extends Model
 {

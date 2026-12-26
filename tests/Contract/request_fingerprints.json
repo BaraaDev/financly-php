@@ -1,0 +1,87 @@
+[
+  {
+    "fields": [
+      "transaction",
+      "42",
+      "expense",
+      "2026-12-26",
+      "01jdd000000000000000000001",
+      "EGP",
+      "124000",
+      null,
+      null,
+      "01jdd000000000000000000002",
+      null,
+      "مصروف",
+      "سطر 🍎",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "expected": "v1:3d9953b6d5422969ca994b4b82cb3c181de0417049dac1f07e97c9d7679f6d10"
+  },
+  {
+    "fields": [
+      "payment",
+      "42",
+      "01jdd000000000000000000001",
+      "2026-12-26",
+      "12345",
+      "01jdd000000000000000000002",
+      "12345",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaب"
+    ],
+    "expected": "v1:6ed2bfac1ec43a4be2aa4335c1a1b31ff1b824564654b1fbb144807960175bf0"
+  },
+  {
+    "fields": [
+      "transaction",
+      "42",
+      "expense",
+      "2026-12-26",
+      "01jdd000000000000000000001",
+      "EGP",
+      "124000",
+      null,
+      null,
+      "01jdd000000000000000000002",
+      null,
+      "مصروف",
+      "",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "expected": "v1:3972dc0a7ddac5f9a15c583c144411b376d2425c1a8565080f5ff5057881d11c"
+  },
+  {
+    "fields": [
+      "transaction",
+      "42",
+      "expense",
+      "2026-12-26",
+      "01jdd000000000000000000001",
+      "EGP",
+      "124000",
+      null,
+      null,
+      "01jdd000000000000000000002",
+      null,
+      "مصروف",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "expected": "v1:3972dc0a7ddac5f9a15c583c144411b376d2425c1a8565080f5ff5057881d11c"
+  }
+]

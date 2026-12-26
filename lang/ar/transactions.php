@@ -89,6 +89,9 @@ return [
     'default_transfer_description' => 'تحويل إلى :account',
     'export_headers' => ['date' => 'التاريخ', 'kind' => 'النوع', 'description' => 'الوصف', 'category' => 'التصنيف', 'account' => 'الحساب', 'to_account' => 'إلى حساب', 'party' => 'الطرف', 'amount' => 'المبلغ', 'currency' => 'العملة', 'base_amount' => 'المبلغ بالعملة الأساسية', 'base_currency' => 'العملة الأساسية', 'note' => 'ملاحظة'],
     'errors' => [
+        'idempotency_conflict' => 'معرّف الطلب مرتبط بعملية مختلفة.',
+        'reconciliation_required' => 'راجع العملية الأصلية قبل المتابعة.',
+        'workspace_archived' => 'مساحة العمل مؤرشفة.',
         'stale' => 'تغيّرت هذه المعاملة بعد أن فتحتها. اعرض النسخة الأحدث ثم عدّل.',
         'same_account' => 'اختر حسابين مختلفين للتحويل.',
         'too_many_attachments' => 'يمكن إرفاق 5 ملفات على الأكثر بالمعاملة.',

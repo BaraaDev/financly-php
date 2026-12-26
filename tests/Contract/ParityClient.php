@@ -121,14 +121,25 @@ final class ParityClient
     /**
      * The parts of a response that the contract compares (contracts/parity.md "API endpoints").
      *
-     * @return array{status: int, content_type: string, location: ?string, body: mixed}
+     * @param  list<string>  $headers
+     * @return array{status: int, content_type: string, location: ?string, headers: array<string, string>, body: mixed}
      */
-    public static function comparable(Response $response): array
+    public static function comparable(Response $response, array $headers = ['Idempotent-Replayed']): array
     {
+        if ($response->successful() && ! str_contains(strtolower($response->header('Content-Type')), 'json') && $response->status() !== 204) {
+            $headers[] = 'Cache-Control';
+        }
+
+        $selected = [];
+        foreach ($headers as $name) {
+            $selected[$name] = $response->header($name);
+        }
+
         return [
             'status' => $response->status(),
             'content_type' => strtolower(trim(explode(';', $response->header('Content-Type'))[0])),
             'location' => $response->header('Location') ?: null,
+            'headers' => $selected,
             'body' => str_contains(strtolower($response->header('Content-Type')), 'json') ? $response->json() : $response->body(),
         ];
     }

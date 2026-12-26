@@ -34,6 +34,7 @@ final readonly class TransactionFilters
         public bool $recurring = false,
         public bool $attachments = false,
         public ?string $q = null,
+        public ?string $clientRequestId = null,
     ) {}
 
     /**
@@ -91,6 +92,10 @@ final readonly class TransactionFilters
     public function query(?Workspace $workspace = null, bool $withKind = true): Builder
     {
         $query = Transaction::query()->when($workspace, fn (Builder $query) => $query->where('transactions.workspace_id', $workspace->id));
+
+        if ($this->clientRequestId !== null) {
+            return $query->where('transactions.client_request_id', $this->clientRequestId);
+        }
 
         $query->when($this->from, fn (Builder $query) => $query->whereDate('transactions.occurred_on', '>=', $this->from->toDateString()))
             ->when($this->to, fn (Builder $query) => $query->whereDate('transactions.occurred_on', '<=', $this->to->toDateString()))
