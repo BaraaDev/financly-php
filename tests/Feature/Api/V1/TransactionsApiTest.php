@@ -129,6 +129,9 @@ it('refuses members without permission exactly as the web does', function () {
     Sanctum::actingAs($viewer);
 
     $this->postJson("/api/v1/workspaces/{$family->ulid}/transactions", expensePayload($family, $account))->assertForbidden();
+    $this->assertDatabaseMissing('transactions', ['workspace_id' => $family->id]);
+    $this->assertDatabaseMissing('journal_entries', ['workspace_id' => $family->id]);
+
     $this->getJson("/api/v1/workspaces/{$family->ulid}/transactions")->assertOk();
 
     Sanctum::actingAs(User::factory()->create());

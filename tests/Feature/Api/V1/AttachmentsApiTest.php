@@ -31,6 +31,24 @@ it('uploads, downloads and removes receipts within the limits', function () {
     expect($expense->refresh()->attachments_count)->toBe(0);
 });
 
+it('returns 422 without storing a receipt when the file type is unsupported', function () {
+    Storage::fake('local');
+    $workspace = Workspace::factory()->personal()->create();
+    $account = MoneyAccount::factory()->for($workspace)->bank()->create();
+    $expense = record($account, TransactionKind::Expense, '100', category($workspace, 'groceries'));
+    Sanctum::actingAs($workspace->owner);
+
+    $this->post("/api/v1/workspaces/{$workspace->ulid}/transactions/{$expense->ulid}/attachments", [
+        'file' => UploadedFile::fake()->create('notes.zip', 10, 'application/zip'),
+    ], ['Accept' => 'application/json'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('file');
+
+    Storage::disk('local')->assertEmpty();
+    $this->assertDatabaseCount('attachments', 0);
+    expect($expense->refresh()->attachments_count)->toBe(0);
+});
+
 it('never serves a receipt to another workspace', function () {
     Storage::fake('local');
     $workspace = Workspace::factory()->personal()->create();
